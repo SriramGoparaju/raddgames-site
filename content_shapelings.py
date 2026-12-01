@@ -1,6 +1,7 @@
 """The words on the Shapelings website (build.py lays them out)."""
 
-UPDATED = "14 November 2026"
+UPDATED = "1 December 2026"          # terms and privacy
+DELETE_UPDATED = "14 November 2026"
 SUPPORT_EMAIL = "sriramgoparaju99@gmail.com"   # support@<domain> once the site has its own domain
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.shapelings.app"
 APP_STORE_URL = ""                             # set on launch day (App Store Connect app id)

@@ -17,6 +17,15 @@ COUNTRY = "India"
 YEAR = "2026"
 MOVED = "26 November 2026"                # the day the legal pages moved to raddgames.com
 
+# Legal pages revised after the move, to match the apps (approved 1 December 2026: _command-post/projects/legal-updates-2026-12-01.md). The end note on each page says so.
+LEGAL_REVISED = {
+    "inkbloom": {"terms": "1 December 2026", "privacy": "1 December 2026"},
+    "lumiwire": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
+    "shapelings": {"terms": "1 December 2026", "privacy": "1 December 2026"},
+    "loopo": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
+}
+
+
 # AdMob's line for every Radd Games app (one publisher account).
 APP_ADS = "google.com, pub-8395918704114267, DIRECT, f08c47fec0942fa0"
 
@@ -148,7 +157,7 @@ GAMES = [
         "rules": sh.RULES,
         "faq": sh.FAQ,
         "delete_label": "Delete your data",
-        "legal_dates": {"privacy": sh.UPDATED, "terms": sh.UPDATED, "delete-account": sh.UPDATED},
+        "legal_dates": {"privacy": sh.UPDATED, "terms": sh.UPDATED, "delete-account": sh.DELETE_UPDATED},
     },
     {
         "slug": "loopo",

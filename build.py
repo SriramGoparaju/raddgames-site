@@ -694,7 +694,9 @@ def legal(g, name):
         for k, v in fill.items():
             b = b.replace(k, v)
         assert "{{" not in b, (s, name, re.findall(r"\{\{[^}]*\}\}", b))
-        b += f'\n<p class="moved">This page moved to raddgames.com on {C.MOVED}. Only the contact address and the publisher\'s name (Radd) changed.</p>'
+        revised = C.LEGAL_REVISED.get(s, {}).get(name)
+        b += (f'\n<p class="moved">This page moved to raddgames.com on {C.MOVED}, when only the contact address and the publisher\'s name (Radd) changed.'
+              + (f' It was updated on {revised} to match the app.' if revised else '') + '</p>')
         label = {"privacy": "privacy policy", "terms": "terms of use", "delete-account": delete_label(g).lower()}[name]
         descs = {"privacy": f'What {g["name"]} collects, why, who handles it, and what you can do about it.',
                  "terms": f'The terms for using {g["name"]}.',

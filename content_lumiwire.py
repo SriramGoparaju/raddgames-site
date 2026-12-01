@@ -13,7 +13,7 @@ SHOP_LIVE = True
 
 FEATURES = [
     ("One answer, always", "Every board is proven by a solver to have exactly one solution, with every obstacle in place. Nothing is hidden and nothing is random, so careful thinking always gets you there."),
-    ("Eight chapters, eight new ideas", "Dead chips, cut traces, fuses, relays, soldered traces, bridges, vias and wrap-around edges, each introduced gently on an easy board with a one-line tip."),
+    ("Ten chapters, nine new ideas", "Dead chips, cut traces, fuses, relays, soldered traces, bridges, vias, wrap-around edges and keyed cells, each introduced gently on an easy board with a one-line tip. The last chapter puts them all together."),
     ("Stars for style, not speed", "Draw every wire in one stroke for three stars. In the Journey the clock never counts."),
     ("A Daily that doesn't nag", "One board a day, the same for everyone, with a leaderboard if you want it. No streak counter on the home screen, and nothing lost for missing a day."),
     ("Blitz when you have a minute", "Sixty seconds of tiny boards. A board drawn in one stroke per wire adds two seconds. Daily and weekly leaderboards for the competitive."),
@@ -30,7 +30,7 @@ RULES = [
     "Wires run along the grid, never diagonally. They never cross each other and never pass through another pair's socket.",
     "Drag through another wire to cut it: the cut part springs back. Drag from the middle of one of your wires to re-route it from there.",
     "The board is complete when every pair is joined and every cell is covered.",
-    "Undo, Redo and Clear sit under the board. There are no wrong moves, no lives and no time limit in the Journey.",
+    "Undo, Hint and Clear sit under the board. There are no wrong moves, no lives and no time limit in the Journey.",
 ]
 
 OBSTACLES = [
@@ -58,6 +58,9 @@ OBSTACLES = [
     {"name": "Wrap-around edges", "chapter": 8, "level": 371, "image": "obstacle-wrap",
      "rule": "On a board with dashed side edges, a wire leaving the right edge comes back in on the left, and the other way round.",
      "alt": "A solved light board with dashed left and right edges and small arrows where wires leave one side and enter the other."},
+    {"name": "Keyed cells", "chapter": 9, "level": 401, "image": "obstacle-keyed",
+     "rule": "A cell that shows one pair's colour and symbol from the start. Only that pair's wire may cover it.",
+     "alt": "A board with two cells marked with one pair's colour and symbol; that pair's wire runs through both."},
 ]
 
 STARS = [
@@ -66,7 +69,7 @@ STARS = [
 ]
 
 MODES = [
-    ("Journey", "The main road: 400 levels in eight chapters. Levels climb gently, every sixth one is a Challenge, and each chapter ends with a boss."),
+    ("Journey", "The main road: 500 levels in ten chapters. Levels climb gently, every sixth one is a Challenge, and each chapter ends with a boss."),
     ("Daily", "One board a day for everyone, new at 00:00 UTC, using only obstacles you have already met. The timer stays hidden unless you switch it on; your time goes to the Daily leaderboard. Past days wait in the calendar."),
     ("Blitz", "Opens after Journey level 10. Solve as many tiny boards as you can in 60 seconds: 4×4, then 5×5, then 6×6. A board drawn in one stroke per wire adds two seconds. Everyone gets the same boards each day."),
 ]
@@ -80,6 +83,8 @@ CHAPTERS = [
     ("Deep Core", 251, 300, "soldered traces"),
     ("Quantum", 301, 350, "bridges"),
     ("Nebula", 351, 400, "vias and wrap-around edges"),
+    ("Cryo Lab", 401, 450, "keyed cells, on boards up to 12×12"),
+    ("Singularity", 451, 500, "everything together, on the biggest boards"),
 ]
 
 FAQ = [
@@ -103,16 +108,16 @@ FAQ = [
      "Yes. Every level, the Daily and Blitz play without a connection. Your results and your saved progress go up the next time you're online. The leaderboards need a connection to show."),
     ("Can I move my progress to a new phone?",
      "Not yet. Lumiwire has no sign-in: your progress is saved against an anonymous account that belongs to the app on your phone, and there is nothing we could look it up by on another phone."
-     + (" Purchases are different: Remove Ads comes back on any phone signed in to the same store account." if SHOP_LIVE else "")),
+     + (" Purchases are different: Remove Ads, and the starter bundle's Copper trace, come back on any phone signed in to the same store account." if SHOP_LIVE else "")),
     ("What does Reset progress do?",
      "Settings → Reset progress starts the Journey over, on your phone and in your cloud save: stars and levels go back to the beginning. Your Daily and Blitz records stay. It asks twice, and it can't be undone."),
 ] + ([
     ("Will an ad interrupt a board?",
-     "Never. Ads come between levels: an Ad break after every third Journey level from level 6 (or after a Blitz round), with a short card first, and never within two minutes of another ad. Every other ad plays only when you ask for one, for a hint or extra coins. Remove Ads, a one-time purchase, ends the Ad breaks; the ads you choose stay available."),
+     "Never. Ads come between levels: an Ad break after every third Journey level from level 6 (or after a Blitz round), with a short card first, and never within two minutes of another ad. Every other ad plays only when you ask for one: for a hint, a skip, extra coins or extra Blitz time. Remove Ads, a one-time purchase, ends the Ad breaks; the ads you choose stay available."),
     ("How do I restore a purchase?",
-     "Open the Shop or Settings and tap Restore purchases, on a phone signed in to the same Google Play or App Store account you bought with. Remove Ads comes back. Coin packs are spent when you buy them, so restoring doesn't add them again."),
+     "Open the Shop or Settings and tap Restore purchases, on a phone signed in to the same Google Play or App Store account you bought with. Remove Ads and the starter bundle's Copper trace come back. Coin packs are spent when you buy them, so restoring doesn't add them again."),
     ("How do I change my ad privacy choices?",
-     "Where the law requires Google's consent form (for example in the EEA and the UK), Settings shows Privacy options, which reopens it. On iPhone you can change whether apps may track you in Settings → Privacy & Security → Tracking. On Android you can reset or delete your advertising ID in your phone's settings."),
+     "Where the law requires Google's consent form (for example in the EEA and the UK), Settings shows Privacy choices, which reopens it. On iPhone you can change whether apps may track you in Settings → Privacy & Security → Tracking. On Android you can reset or delete your advertising ID in your phone's settings."),
 ] if SHOP_LIVE else []) + [
     ("I'm colour-blind. Can I play?",
      "Yes. Every pair has its own symbol as well as its colour (circle, square, triangle and so on), so no board depends on telling colours apart, and the wire colours are tuned to stay distinct for the common kinds of colour blindness."),

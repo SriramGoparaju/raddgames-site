@@ -20,13 +20,15 @@ Where things live:
 Launch day for a game: set play_live / appstore_live (and appstore_url) in content.py, rebuild, push.
 Needs Python 3.9+ and Pillow.
 """
-import html, json, os, re, shutil, sys
+import html, importlib, json, os, re, shutil, sys
 from urllib.parse import quote
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import content as C
+import guides.inkbloom as GI
+import purchases as P
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 OUT = os.path.abspath(args[0]) if args else os.path.join(ROOT, "docs")
@@ -245,7 +247,7 @@ def phone(g, key, alt, cls="", lazy=True):
 def subnav(g, current):
     """The game's own row of pages, under the studio header. The same on every page of every game."""
     s = g["slug"]
-    items = [("", "Overview"), ("how-to-play/", "How to play"), ("support/", "Support"), ("privacy/", "Privacy"),
+    items = [("", "Overview"), ("how-to-play/", "How to play"), ("purchases/", "Purchases"), ("support/", "Support"), ("privacy/", "Privacy"),
              ("terms/", "Terms"), ("delete-account/", delete_label(g))]
     lis = "".join(f'<li><a href="{u(s + "/" + t)}"{CURRENT if t == current else ""}>{e(label)}</a></li>' for t, label in items)
     return f'''<div class="subnav"><div class="wrap">
@@ -413,7 +415,8 @@ def tester_band(g):
 
 def link_cards(g):
     s = g["slug"]
-    items = [("how-to-play/", "How to play", "The rules, in plain words."), ("support/", "Support", "Common questions, and how to reach us."),
+    items = [("how-to-play/", "How to play", "The rules, in plain words."), ("purchases/", "Purchases", "What you can buy, and what it does."),
+             ("support/", "Support", "Common questions, and how to reach us."),
              ("privacy/", "Privacy policy", "What the game collects, and why."), ("terms/", "Terms of use", "The agreement for playing."),
              ("delete-account/", delete_label(g), "Remove what the game stores about you.")]
     return '<div class="links">' + "".join(f'<a href="{u(s + "/" + t)}"><b>{e(a)}</b><span>{e(b)}</span></a>' for t, a, b in items) + "</div>"
@@ -478,14 +481,17 @@ def how_to(g):
                 return "".join(f'<a class="game-card" href="{u(s + "/how-to-play/" + x["slug"] + "/")}"><span class="{x["tagcls"]}">{e(x["tag"])}</span><h3>{x["name"]}</h3>{x["vig"]}<p>{x["essence"]}</p></a>'
                                for x in games if x["tag"] == tag)
             body = f'''{subnav(g, "how-to-play/")}
-{page_head("How to play", "How to play Inkbloom", "Rules, controls and tips for all eleven Inkbloom games.")}
+{page_head("How to play", "How to play Inkbloom", "Rules, controls and tips for all eleven Inkbloom games, and for each one a step-by-step guide in pictures.")}
 <section class="section"><div class="wrap"><div class="sec-head"><h2 class="h2">On every daily page</h2><p>These five appear every day.</p></div><div class="games">{cards("On every daily page")}</div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><h2 class="h2">Taking turns</h2><p>These six rotate onto the daily page, and all of them are always in the Library.</p></div><div class="games">{cards("Rotates onto the page")}</div></div></section>
-<section class="section"><div class="wrap"><div class="band"><div><h2 class="h3">Hints</h2><p>Every game has a hint for when you're stuck. Hints cost ink drops, which you earn by playing; with Inkbloom Plus they're unlimited. Library practice puzzles are untimed and unranked, so take as long as you like.</p></div></div></div></section>'''
+<section class="section"><div class="wrap"><div class="band"><div><h2 class="h3">Hints</h2><p>Every game except Sun &amp; Moon has a hint for when you're stuck. Hints cost ink drops, which you earn by playing; with Inkbloom Plus they're unlimited. Library practice puzzles are untimed and unranked, so take as long as you like.</p></div></div></div></section>'''
             return dict(title="How to play Inkbloom: Radd Games", desc="Rules, controls and tips for all eleven Inkbloom games: nonogram, sudoku, word search, cross math, block puzzle and more.",
                         body=body, game=s, og=f"og/{s}.png")
         parts = [f'<h1>How to play {e(g["name"])}</h1>', f'<p class="lede">{e(g["tagline"])}</p>', '<h2>The rules</h2>',
                  '<ol class="steps">' + "".join(f"<li><span>{e(r)}</span></li>" for r in g["rules"]) + "</ol>"]
+        mod = other_guide(s)
+        if mod:
+            parts.append(guide_cta(u(f"{s}/how-to-play/guide/"), mod.guide(asset_url), s))
         if s == "lumiwire":
             parts.append("<h2>Stars</h2><ul>" + "".join(f"<li><strong>{n} stars.</strong> {e(t)}</li>" for n, t in g["stars"]) + "</ul>")
             parts.append("<h2>Three ways to play</h2>" + "".join(f"<h3>{e(n)}</h3><p>{e(t)}</p>" for n, t in g["modes"]))
@@ -513,12 +519,147 @@ def inkbloom_game(g, games, i):
         inner = read("pages", "inkbloom", "games", x["slug"] + ".html")
         prev = f'<a href="{u("inkbloom/how-to-play/" + games[i - 1]["slug"] + "/")}">← {games[i - 1]["name"]}</a>' if i > 0 else "<span></span>"
         nxt = f'<a href="{u("inkbloom/how-to-play/" + games[i + 1]["slug"] + "/")}">{games[i + 1]["name"]} →</a>' if i < len(games) - 1 else "<span></span>"
+        gd = GI.guide(x)
+        href = u(f'inkbloom/how-to-play/{x["slug"]}/guide/')
+        head_end = inner.index("</section>") + len("</section>")
+        inner = (inner[:head_end] + "\n  " + guide_cta(href, gd, "inkbloom") + inner[head_end:]
+                 + f'<p class="guide-more"><a href="{href}">See these tips played out, step by step <span class="arr">→</span></a></p>')
         inner = (f'<p class="crumb muted"><a href="{u("inkbloom/how-to-play/")}">How to play Inkbloom</a> / {x["name"]}</p>'
                  + inner + f'<nav class="next-prev" aria-label="Other games">{prev}{nxt}</nav>')
         return prose_page(g, "how-to-play/", inner, f'How to play {html.unescape(x["name"])} in Inkbloom: Radd Games',
                           f'{html.unescape(x["name"])} in Inkbloom: {html.unescape(x["essence"])} Rules, controls and tips.')
     return build
 
+
+
+# ---------------------------------------------------------------- step-by-step guides
+# A real puzzle solved one picture at a time, then the tricks: see guides/__init__.py and guides/AUTHORING.md.
+CTA_LINE = {"inkbloom": "A real puzzle solved in {n} pictures{t}, with the reason for every move.",
+            "lumiwire": "A real level solved in {n} pictures{t}, with the reason for every wire.",
+            "shapelings": "A real level solved in {n} pictures{t}, with the reason for every piece.",
+            "loopo": "A run played in {n} pictures{t}, with the thinking behind every loop."}
+
+
+def other_guide(slug):
+    """guides/<slug>.py, once it has both guide() and check(); None until then."""
+    try:
+        mod = importlib.import_module(f"guides.{slug}")
+    except ModuleNotFoundError as err:
+        if err.name == f"guides.{slug}":
+            return None
+        raise
+    return mod if hasattr(mod, "guide") and hasattr(mod, "check") else None
+
+
+def asset_url(key):
+    """For guide pictures that use the games' own art: 'loopo/bubble-coral' -> its built URL."""
+    return u(IMG[key][0])
+
+
+def guide_cta(href, gd, slug):
+    first = gd["sections"][0]
+    tricks = len(gd["sections"]) - 1
+    line = CTA_LINE[slug].format(n=len(first["steps"]), t=f" and {tricks} trick{'s' if tricks != 1 else ''}" if tricks else "")
+    return (f'<a class="guide-cta" href="{href}"><span class="guide-cta-pic" aria-hidden="true">{first["steps"][-1]["svg"]}</span>'
+            f'<span class="guide-cta-txt"><strong>See it played, step by step</strong><span>{e(line)}</span></span>'
+            f'<span class="arr" aria-hidden="true">→</span></a>')
+
+
+def stepper(sec):
+    n, sid = len(sec["steps"]), sec["id"]
+    slides = "".join(
+        f'<li class="step"><figure><div class="step-pic">{st["svg"]}</div><figcaption><span class="step-n">Step {k} of {n}</span>'
+        + (f'<strong>{e(st["title"])}</strong>' if st.get("title") else "")
+        + f'<p>{e(st["caption"])}</p></figcaption></figure></li>'
+        for k, st in enumerate(sec["steps"], 1))
+    intro = f'\n  <p class="guide-intro">{e(sec["intro"])}</p>' if sec.get("intro") else ""
+    return f"""<section class="guide-sec" id="{sid}" aria-labelledby="{sid}-h">
+  <div class="guide-sec-head"><h2 id="{sid}-h">{e(sec["heading"])}</h2><span class="count" aria-live="polite">{n} steps</span></div>{intro}
+  <div class="stepper" data-steps>
+    <ol class="step-track" tabindex="0" aria-label="{e(sec["heading"])}: {n} steps">{slides}</ol>
+    <div class="step-controls"><button class="arrow prev" type="button" aria-label="Previous step" disabled>{LEFT}</button><div class="dots"></div><button class="arrow next" type="button" aria-label="Next step">{RIGHT}</button></div>
+  </div>
+</section>"""
+
+
+def guide_page(g, gd, crumbs, back_href, back_label, title, nav=""):
+    ids = [sec["id"] for sec in gd["sections"]]
+    assert len(ids) == len(set(ids)), f"{title}: repeated section ids {ids}"
+    toc = "".join(f'<li><a href="#{sec["id"]}">{e(sec["heading"])}</a></li>' for sec in gd["sections"])
+    secs = "\n".join(stepper(sec) for sec in gd["sections"])
+    body = f"""{subnav(g, "how-to-play/")}
+<section class="guide"><div class="guide-wrap">
+  <p class="crumb muted">{crumbs}</p>
+  <h1>{e(gd["title"])}</h1>
+  <p class="lede">{e(gd["lede"])}</p>
+  <nav class="guide-toc" aria-label="On this page"><ul>{toc}</ul></nav>
+{secs}
+  <p class="guide-back"><a href="{back_href}">← {e(back_label)}</a></p>{nav}
+</div></section>"""
+    return dict(title=title, desc=gd["lede"], body=body, game=g["slug"], og=f'og/{g["slug"]}.png')
+
+
+def inkbloom_guide(g, games, i):
+    def build():
+        x = games[i]
+        name = html.unescape(x["name"])
+        gd = GI.guide(x)
+        prev = f'<a href="{u("inkbloom/how-to-play/" + games[i - 1]["slug"] + "/guide/")}">← {games[i - 1]["name"]}</a>' if i > 0 else "<span></span>"
+        nxt = f'<a href="{u("inkbloom/how-to-play/" + games[i + 1]["slug"] + "/guide/")}">{games[i + 1]["name"]} →</a>' if i < len(games) - 1 else "<span></span>"
+        crumbs = (f'<a href="{u("inkbloom/how-to-play/")}">How to play Inkbloom</a> / '
+                  f'<a href="{u("inkbloom/how-to-play/" + x["slug"] + "/")}">{x["name"]}</a> / Step by step')
+        return guide_page(g, gd, crumbs, u(f'inkbloom/how-to-play/{x["slug"]}/'), f"Back to the {name} rules",
+                          f"How to solve {name}, step by step: Radd Games",
+                          f'<nav class="next-prev" aria-label="Other guides">{prev}{nxt}</nav>')
+    return build
+
+
+def game_guide(g, mod):
+    def build():
+        gd = mod.guide(asset_url)
+        crumbs = f'<a href="{u(g["slug"] + "/how-to-play/")}">How to play {e(g["name"])}</a> / Step by step'
+        return guide_page(g, gd, crumbs, u(g["slug"] + "/how-to-play/"), f'Back to the {g["name"]} rules',
+                          f'How to play {g["name"]}, step by step: Radd Games')
+    return build
+
+
+# ---------------------------------------------------------------- purchases
+# What each game sells and what its currency is for: the facts live in purchases.py.
+def purchase_blocks(blocks):
+    out = []
+    for b in blocks:
+        kind = b[0]
+        if kind == "h2":
+            out.append(f"<h2>{e(b[1])}</h2>")
+        elif kind == "p":
+            out.append(f"<p>{e(b[1])}</p>")
+        elif kind == "ul":
+            items = "".join(f"<li><strong>{e(i[0])}</strong> {e(i[1])}</li>" if isinstance(i, tuple) else f"<li>{e(i)}</li>" for i in b[1])
+            out.append(f"<ul>{items}</ul>")
+        elif kind == "table":
+            head = "".join(f"<th>{e(h)}</th>" for h in b[1])
+            rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in b[2])
+            out.append(f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+        else:
+            raise ValueError(f"unknown purchases block {kind!r}")
+    return "\n".join(out)
+
+
+def purchases_page(g):
+    def build():
+        s = g["slug"]
+        d = P.PURCHASES[s]
+        good = "".join(f"<li><strong>{e(a)}.</strong> {e(t)}</li>" for a, t in P.GOOD_TO_KNOW)
+        inner = f"""<h1>Purchases in {e(g["name"])}</h1>
+<p class="lede">{e(d["lede"])}</p>
+<p class="note">{e(P.STATUS.format(name=g["name"]))}</p>
+{purchase_blocks(d["blocks"])}
+<h2>Good to know</h2>
+<ul>{good}</ul>
+<p>The full rules for buying are in the <a href="{u(s + "/terms/")}">{e(g["name"])} terms of use</a>. Questions? The <a href="{u(s + "/support/")}">support page</a> has the common ones, and how to reach us.</p>"""
+        return prose_page(g, "purchases/", inner, f'Purchases in {g["name"]}: what they are and what they do: Radd Games',
+                          f'Everything you can buy in {g["name"]}, what each purchase does, and how to earn its currency free.')
+    return build
 
 def support(g):
     def build():
@@ -617,6 +758,7 @@ def main():
         s = g["slug"]
         emit(f"{s}/", game_home(g))
         emit(f"{s}/how-to-play/", how_to(g))
+        emit(f"{s}/purchases/", purchases_page(g))
         emit(f"{s}/support/", support(g))
         for name in ("privacy", "terms", "delete-account"):
             emit(f"{s}/{name}/", legal(g, name))
@@ -624,6 +766,11 @@ def main():
     games = json.loads(read("pages", "inkbloom", "games.json"))
     for i, x in enumerate(games):
         emit(f'inkbloom/how-to-play/{x["slug"]}/', inkbloom_game(ink, games, i))
+        emit(f'inkbloom/how-to-play/{x["slug"]}/guide/', inkbloom_guide(ink, games, i))
+    for g in C.GAMES:
+        mod = other_guide(g["slug"]) if g["slug"] != "inkbloom" else None
+        if mod:
+            emit(f'{g["slug"]}/how-to-play/guide/', game_guide(g, mod))
     emit("404.html", not_found, absolute=True)
     build_misc()
     check_links()

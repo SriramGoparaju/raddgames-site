@@ -19,6 +19,8 @@ The build stops if any link or picture in the built pages points at a file that 
 | Lumiwire's and Shapelings' facts (copied from their old sites) | `content_lumiwire.py`, `content_shapelings.py` |
 | Privacy policy, terms, delete page for each game | `legal/<game>/` (body only, with `{{EMAIL}}` style placeholders) |
 | Inkbloom's eleven how-to pages and its FAQ | `pages/inkbloom/` |
+| Step-by-step guides (a real puzzle solved in pictures, then the tricks) | `guides/` (see `guides/AUTHORING.md`) |
+| Each game's purchases page (products, currency, ads, restore) | `purchases.py` |
 | Pictures (PNG sources; the build makes WebP) | `images/<game>/` |
 | Look and scripts ("Gallery": one white look on every page; a game brings only its screenshots, all in the same phone frame, and one accent colour) | `src/site.css`, `src/site.js` |
 | Favicon, share cards, files copied as they are | `static/` (drawn by `tools/make_brand.py`) |
@@ -28,6 +30,8 @@ The build stops if any link or picture in the built pages points at a file that 
 
     /<game>/                  about the game
     /<game>/how-to-play/
+    /<game>/how-to-play/guide/          step by step (Inkbloom: /inkbloom/how-to-play/<puzzle>/guide/)
+    /<game>/purchases/                  what the game sells, what it does, and its currency
     /<game>/support/
     /<game>/privacy/
     /<game>/terms/
@@ -42,7 +46,21 @@ The build stops if any link or picture in the built pages points at a file that 
 - **New screenshots:** replace `images/<game>/screen-N.png` (same names), build, push. Captions are in `content.py` (`shots`).
 - **A policy changes:** edit `legal/<game>/<page>.html`, update its date, build, push. The same text must be what the store listing links to.
 - **A new game:** add a block to `GAMES` in `content.py`, its accent colour in `src/site.css` (`[data-game="<slug>"]`), `hero_shots` and `card_shots` in its block, pictures in `images/<slug>/`, three files in `legal/<slug>/`, then `python tools/make_brand.py` for its share card.
+- **A game's shop changes** (a new product, a new price rule, a currency cost): edit its block in `purchases.py`, build, push. Keep it to what the game's code does; prices stay out (the stores set them per country).
 - **The support email:** `SUPPORT_EMAIL` in `content.py`. It appears on every page and in every policy.
+
+## Step-by-step guides
+
+Every How to play page links to a guide: a real puzzle from the game solved one picture at a time,
+with the reason for every move, then the tricks, each as a short carousel. The pictures are SVG,
+drawn by the build from data, so they stay sharp and match the game.
+
+- Inkbloom: the boards come from the app's own lessons. `guides/lessons.json` is exported from the
+  Inkbloom repo with `tools/export_lessons.ts` (run it with the Inkbloom repo's `tsx`). The website's
+  captions and the tricks are in `guides/inkbloom_tricks/<puzzle>.py`; the drawing is `guides/lessonboard.py`.
+- Lumiwire, Shapelings, Loopo: `guides/<game>.py` (content, pictures and checks in one file).
+- `python tools/check_guides.py` proves every picture teaches something true (each guide's `check()`).
+  Run it after changing a guide.
 
 ## Legal texts
 

@@ -4,6 +4,7 @@
        or copy the address), because a bare mailto link does nothing where no mail app is set up.
        Phones open their mail app directly, which works.
    2. Screenshot carousels: arrows, dots and "1–4 of 8", always inside the page.
+   2b. Step-by-step guides: one picture and its reason per slide, "Step 3 of 8".
    3. Raddy's eyes follow the pointer (and wander on touch screens).
    4. Things rise into place as they scroll into view. */
 (function () {
@@ -157,6 +158,62 @@
     var t = 0;
     track.addEventListener("scroll", function () { cancelAnimationFrame(t); t = requestAnimationFrame(update); }, { passive: true });
     window.addEventListener("resize", function () { built = -1; update(); });
+    update();
+  });
+
+  // 2b. Step-by-step guides: one picture per slide, "Step 3 of 8", arrows, dots, keys and swipe.
+  [].slice.call(document.querySelectorAll("[data-steps]")).forEach(function (box) {
+    var track = box.querySelector(".step-track");
+    var slides = [].slice.call(track.children);
+    var prev = box.querySelector(".arrow.prev");
+    var next = box.querySelector(".arrow.next");
+    var dots = box.querySelector(".dots");
+    var count = box.parentNode.querySelector(".count");
+    var total = slides.length;
+
+    var idx = 0, pending = -1, clear = 0;   // the step shown, and the one a button is scrolling to
+
+    function atScroll() { return Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)))); }
+    function go(i) {
+      i = Math.max(0, Math.min(total - 1, i));
+      idx = pending = i;
+      clearTimeout(clear);
+      clear = setTimeout(function () { pending = -1; }, 900);
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm ? "auto" : "smooth" });
+      update();
+    }
+    slides.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Step " + (i + 1) + " of " + total);
+      b.addEventListener("click", function () { go(i); });
+      dots.appendChild(b);
+    });
+    function update() {
+      prev.disabled = idx <= 0;
+      next.disabled = idx >= total - 1;
+      [].forEach.call(dots.children, function (d, k) { d.setAttribute("aria-current", k === idx ? "true" : "false"); });
+      if (count) count.textContent = "Step " + (idx + 1) + " of " + total;
+    }
+    prev.addEventListener("click", function () { go(idx - 1); });
+    next.addEventListener("click", function () { go(idx + 1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+      if (e.key === "Home") { e.preventDefault(); go(0); }
+      if (e.key === "End") { e.preventDefault(); go(total - 1); }
+    });
+    var t = 0;
+    track.addEventListener("scroll", function () {
+      cancelAnimationFrame(t);
+      t = requestAnimationFrame(function () {
+        var at = atScroll();
+        if (pending === -1) idx = at;          // a swipe: follow it
+        else if (at === pending) pending = -1; // a button's scroll has arrived
+        update();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", update);
     update();
   });
 

@@ -1,0 +1,6725 @@
+{
+ "nonogram": {
+  "game": "nonogram",
+  "steps": [
+   {
+    "caption": "The numbers are the clues. Each says how many squares in that row or column are filled, in one unbroken run.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": [
+      {
+       "axis": "row",
+       "index": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "A 5 beside a row of five means every square is filled. Both middle rows say 5, so fill them all.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": [
+      {
+       "axis": "row",
+       "index": 1
+      },
+      {
+       "axis": "row",
+       "index": 2
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The first column’s clue is 2, and its two filled squares are already there — the rest of the column is empty. Long-press to mark those ✕. The last column is the same.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "mark": "cross"
+      },
+      {},
+      {},
+      {},
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {},
+      {},
+      {},
+      {
+       "mark": "cross"
+      },
+      {
+       "mark": "cross"
+      },
+      {},
+      {},
+      {},
+      {
+       "mark": "cross"
+      }
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": [
+      {
+       "axis": "col",
+       "index": 0
+      },
+      {
+       "axis": "col",
+       "index": 4
+      }
+     ]
+    }
+   },
+   {
+    "caption": "A 4 in a column of five: wherever the run sits, the middle three squares are always inside it. Fill those three in columns two, three and four.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "mark": "cross"
+      },
+      {},
+      {},
+      {},
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "mark": "cross"
+      },
+      {},
+      {},
+      {},
+      {
+       "mark": "cross"
+      }
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": [
+      {
+       "axis": "col",
+       "index": 1
+      },
+      {
+       "axis": "col",
+       "index": 2
+      },
+      {
+       "axis": "col",
+       "index": 3
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The top row says 1 1: two single squares with a gap between. With both corners ruled out, only one arrangement fits.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "mark": "cross"
+      },
+      {},
+      {},
+      {},
+      {
+       "mark": "cross"
+      }
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": [
+      {
+       "axis": "row",
+       "index": 0
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Columns two and four now hold their 4, so their bottom squares are empty. Column three’s 4 can’t use the top square, so it reaches down instead.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "mark": "cross"
+      },
+      {
+       "mark": "cross"
+      }
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": [
+      {
+       "axis": "col",
+       "index": 1
+      },
+      {
+       "axis": "col",
+       "index": 2
+      },
+      {
+       "axis": "col",
+       "index": 3
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Every clue is satisfied, and the picture is a heart. On the board: tap to fill, long-press to mark ✕.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {
+       "fill": "ink"
+      },
+      {},
+      {
+       "fill": "ink"
+      },
+      {},
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {},
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {
+       "fill": "ink"
+      },
+      {},
+      {},
+      {},
+      {
+       "fill": "ink"
+      },
+      {},
+      {}
+     ],
+     "rowClues": [
+      [
+       1,
+       1
+      ],
+      [
+       5
+      ],
+      [
+       5
+      ],
+      [
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "colClues": [
+      [
+       2
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       4
+      ],
+      [
+       2
+      ]
+     ],
+     "clueFocus": []
+    }
+   }
+  ]
+ },
+ "sudoku": {
+  "game": "sudoku",
+  "steps": [
+   {
+    "caption": "Every row, every column and every bold box holds 1 to 6, once each. The printed digits are given; the gaps are yours.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "value": "6",
+       "wash": "selection"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "3"
+      },
+      {},
+      {
+       "value": "2"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   },
+   {
+    "caption": "Start where a line is nearly full. The top row has five digits and is missing only a 4.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "value": "6",
+       "wash": "selection"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "3"
+      },
+      {},
+      {
+       "value": "2"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   },
+   {
+    "caption": "Boxes work the same way. This box has everything but a 1.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "value": "6",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "3"
+      },
+      {},
+      {
+       "value": "2"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   },
+   {
+    "caption": "And columns. The last column has five digits — 4 is the one missing.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6",
+       "wash": "selection"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1",
+       "wash": "selection"
+      },
+      {
+       "value": "3"
+      },
+      {},
+      {
+       "value": "2"
+      },
+      {
+       "value": "6"
+      },
+      {},
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   },
+   {
+    "caption": "Two gaps in one row, needing 1 and 4. Not sure which goes where? Pencil both into each square.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "pencil": "1 4",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "6",
+       "wash": "selection"
+      },
+      {
+       "pencil": "1 4",
+       "wash": "selection"
+      },
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   },
+   {
+    "caption": "Look down from each gap. This column already has a 4 at the bottom, so its gap must be the 1 — and the other gap takes the 4.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6",
+       "wash": "selection"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   },
+   {
+    "caption": "Filled correctly, no digit repeats in any row, column or box. A wrong digit wears clay; in Challenge mode nothing marks it. The puzzle finishes when every digit is right.",
+    "board": {
+     "rows": 6,
+     "cols": 6,
+     "cells": [
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 3
+     }
+    }
+   }
+  ]
+ },
+ "wordsearch": {
+  "game": "wordsearch",
+  "steps": [
+   {
+    "caption": "Five words from one theme — fruit — are hidden in the grid. Each runs in a straight line.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "value": "P"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "R"
+      },
+      {
+       "value": "T"
+      },
+      {
+       "value": "L"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "F"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "G"
+      },
+      {
+       "value": "U"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "S"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "B"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "K"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "L"
+      }
+     ],
+     "strikes": [],
+     "chips": [
+      {
+       "label": "PEAR",
+       "done": false
+      },
+      {
+       "label": "PLUM",
+       "done": false
+      },
+      {
+       "label": "LIME",
+       "done": false
+      },
+      {
+       "label": "LEMON",
+       "done": false
+      },
+      {
+       "label": "FIG",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "PEAR reads left to right along the top. Drag from its first letter to its last to claim it.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "value": "P"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "R"
+      },
+      {
+       "value": "T"
+      },
+      {
+       "value": "L"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "F"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "G"
+      },
+      {
+       "value": "U"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "S"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "B"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "K"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "L"
+      }
+     ],
+     "strikes": [
+      {
+       "from": 0,
+       "to": 3
+      }
+     ],
+     "chips": [
+      {
+       "label": "PEAR",
+       "done": true
+      },
+      {
+       "label": "PLUM",
+       "done": false
+      },
+      {
+       "label": "LIME",
+       "done": false
+      },
+      {
+       "label": "LEMON",
+       "done": false
+      },
+      {
+       "label": "FIG",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Words run down too. PLUM shares PEAR’s P and drops straight down from it.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "value": "P"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "R"
+      },
+      {
+       "value": "T"
+      },
+      {
+       "value": "L"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "F"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "G"
+      },
+      {
+       "value": "U"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "S"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "B"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "K"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "L"
+      }
+     ],
+     "strikes": [
+      {
+       "from": 0,
+       "to": 3
+      },
+      {
+       "from": 0,
+       "to": 15
+      }
+     ],
+     "chips": [
+      {
+       "label": "PEAR",
+       "done": true
+      },
+      {
+       "label": "PLUM",
+       "done": true
+      },
+      {
+       "label": "LIME",
+       "done": false
+      },
+      {
+       "label": "LEMON",
+       "done": false
+      },
+      {
+       "label": "FIG",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "And diagonally: LIME steps down and to the right, one letter at a time.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "value": "P"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "R"
+      },
+      {
+       "value": "T"
+      },
+      {
+       "value": "L"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "F"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "G"
+      },
+      {
+       "value": "U"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "S"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "B"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "K"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "L"
+      }
+     ],
+     "strikes": [
+      {
+       "from": 0,
+       "to": 3
+      },
+      {
+       "from": 0,
+       "to": 15
+      },
+      {
+       "from": 5,
+       "to": 23
+      }
+     ],
+     "chips": [
+      {
+       "label": "PEAR",
+       "done": true
+      },
+      {
+       "label": "PLUM",
+       "done": true
+      },
+      {
+       "label": "LIME",
+       "done": true
+      },
+      {
+       "label": "LEMON",
+       "done": false
+      },
+      {
+       "label": "FIG",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Some run backwards. LEMON reads right to left along the bottom row — drag from the L to the N.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "value": "P"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "R"
+      },
+      {
+       "value": "T"
+      },
+      {
+       "value": "L"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "F"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "G"
+      },
+      {
+       "value": "U"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "S"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "B"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "K"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "L"
+      }
+     ],
+     "strikes": [
+      {
+       "from": 0,
+       "to": 3
+      },
+      {
+       "from": 0,
+       "to": 15
+      },
+      {
+       "from": 5,
+       "to": 23
+      },
+      {
+       "from": 24,
+       "to": 20
+      }
+     ],
+     "chips": [
+      {
+       "label": "PEAR",
+       "done": true
+      },
+      {
+       "label": "PLUM",
+       "done": true
+      },
+      {
+       "label": "LIME",
+       "done": true
+      },
+      {
+       "label": "LEMON",
+       "done": true
+      },
+      {
+       "label": "FIG",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "FIG is the last, and the grid is done. Every word on the list is in there, in one of eight directions.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "value": "P"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "R"
+      },
+      {
+       "value": "T"
+      },
+      {
+       "value": "L"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "F"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "G"
+      },
+      {
+       "value": "U"
+      },
+      {
+       "value": "I"
+      },
+      {
+       "value": "S"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "B"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "K"
+      },
+      {
+       "value": "A"
+      },
+      {
+       "value": "N"
+      },
+      {
+       "value": "O"
+      },
+      {
+       "value": "M"
+      },
+      {
+       "value": "E"
+      },
+      {
+       "value": "L"
+      }
+     ],
+     "strikes": [
+      {
+       "from": 0,
+       "to": 3
+      },
+      {
+       "from": 0,
+       "to": 15
+      },
+      {
+       "from": 5,
+       "to": 23
+      },
+      {
+       "from": 24,
+       "to": 20
+      },
+      {
+       "from": 7,
+       "to": 9
+      }
+     ],
+     "chips": [
+      {
+       "label": "PEAR",
+       "done": true
+      },
+      {
+       "label": "PLUM",
+       "done": true
+      },
+      {
+       "label": "LIME",
+       "done": true
+      },
+      {
+       "label": "LEMON",
+       "done": true
+      },
+      {
+       "label": "FIG",
+       "done": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "minesweeper": {
+  "game": "minesweeper",
+  "steps": [
+   {
+    "caption": "Mines hide under a few of these squares. Tap a square to uncover it — the first tap is always safe.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The tap landed on a 0 — no mines touch it — so its neighbours opened too, and theirs, until the numbers fenced it in.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "kind": "covered"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "A number counts the mines touching it, corners included. This 1 has only one covered neighbour left, so that square must be a mine.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "wash": "selection"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "kind": "covered"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Long-press to plant a flag there. The same reasoning down here: this 1 touches exactly one covered square.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "kind": "covered"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo",
+       "wash": "selection"
+      },
+      {
+       "kind": "covered",
+       "wash": "selection"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Flagged. Now this 1 already touches a flag, so its other covered neighbour is safe — tap the number to open what’s left around it.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo",
+       "wash": "selection"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "kind": "covered",
+       "wash": "selection"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {
+       "kind": "covered"
+      },
+      {
+       "kind": "covered"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "It opened a 2. This 1 is satisfied by its flag as well, so its last covered neighbour is safe too.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {
+       "kind": "covered",
+       "wash": "selection"
+      },
+      {
+       "kind": "covered"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Another 2, with one flag beside it and one covered square left: that square is the last mine.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "kind": "covered",
+       "wash": "selection"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Every mine flagged, every safe square open. Nothing here was a guess — the numbers always give you a way.",
+    "board": {
+     "rows": 5,
+     "cols": 5,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "value": "3",
+       "tone": "clay"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "indigo"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "kind": "covered",
+       "mark": "flag"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "blockpuzzle": {
+  "game": "blockpuzzle",
+  "steps": [
+   {
+    "caption": "Four pieces wait in the tray. Together they fill the board exactly, with no square left bare.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "tray": [
+      {
+       "rows": 3,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 4,
+       "cells": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Drag the square toward the top-right corner. The wash shows where it will land before you let go — pieces never rotate.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {},
+      {},
+      {
+       "wash": "drop"
+      },
+      {
+       "wash": "drop"
+      },
+      {},
+      {},
+      {
+       "wash": "drop"
+      },
+      {
+       "wash": "drop"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "tray": [
+      {
+       "rows": 3,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 4,
+       "cells": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Placed. Its card in the tray dims, so you can see what is still to come.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {},
+      {},
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {},
+      {},
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "tray": [
+      {
+       "rows": 3,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "placed": true
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 4,
+       "cells": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The L fills the left side. A piece in the wrong place can be dragged elsewhere, or tapped to send it back.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {},
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "tray": [
+      {
+       "rows": 3,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "placed": true
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "placed": true
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "rows": 2,
+       "cols": 4,
+       "cells": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The corner and the long piece take the rest. No square bare: done. Any arrangement that fills the board counts.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      },
+      {
+       "fill": "sage"
+      }
+     ],
+     "tray": [
+      {
+       "rows": 3,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         0
+        ]
+       ],
+       "placed": true
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "placed": true
+      },
+      {
+       "rows": 2,
+       "cols": 2,
+       "cells": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "placed": true
+      },
+      {
+       "rows": 2,
+       "cols": 4,
+       "cells": [
+        [
+         0,
+         3
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "placed": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "kakuro": {
+  "game": "kakuro",
+  "steps": [
+   {
+    "caption": "The squares with numbers carry the clues. A number in the top-right corner is the sum of the run to its right; bottom-left, the run below it. Digits 1–9, never repeated within a run.",
+    "board": {
+     "rows": 3,
+     "cols": 3,
+     "cells": [
+      {
+       "kind": "block"
+      },
+      {
+       "kind": "clue",
+       "down": 16
+      },
+      {
+       "kind": "clue",
+       "down": 17
+      },
+      {
+       "kind": "clue",
+       "across": 16
+      },
+      {},
+      {},
+      {
+       "kind": "clue",
+       "across": 17
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "16 in two squares has one answer: 7 and 9. Pencil both into each square of that run.",
+    "board": {
+     "rows": 3,
+     "cols": 3,
+     "cells": [
+      {
+       "kind": "block"
+      },
+      {
+       "kind": "clue",
+       "down": 16
+      },
+      {
+       "kind": "clue",
+       "down": 17
+      },
+      {
+       "kind": "clue",
+       "across": 16
+      },
+      {
+       "pencil": "7 9",
+       "wash": "selection"
+      },
+      {
+       "pencil": "7 9",
+       "wash": "selection"
+      },
+      {
+       "kind": "clue",
+       "across": 17
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "17 in two squares can only be 8 and 9.",
+    "board": {
+     "rows": 3,
+     "cols": 3,
+     "cells": [
+      {
+       "kind": "block"
+      },
+      {
+       "kind": "clue",
+       "down": 16
+      },
+      {
+       "kind": "clue",
+       "down": 17
+      },
+      {
+       "kind": "clue",
+       "across": 16
+      },
+      {
+       "pencil": "7 9"
+      },
+      {
+       "pencil": "7 9"
+      },
+      {
+       "kind": "clue",
+       "across": 17
+      },
+      {
+       "pencil": "8 9",
+       "wash": "selection"
+      },
+      {
+       "pencil": "8 9",
+       "wash": "selection"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Now read down. The first column adds to 16 — 7 and 9 again. This square is in the 17 run too, and the only digit in both 8-9 and 7-9 is 9.",
+    "board": {
+     "rows": 3,
+     "cols": 3,
+     "cells": [
+      {
+       "kind": "block"
+      },
+      {
+       "kind": "clue",
+       "down": 16
+      },
+      {
+       "kind": "clue",
+       "down": 17
+      },
+      {
+       "kind": "clue",
+       "across": 16
+      },
+      {
+       "pencil": "7 9",
+       "wash": "selection"
+      },
+      {
+       "pencil": "7 9"
+      },
+      {
+       "kind": "clue",
+       "across": 17
+      },
+      {
+       "value": "9",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "pencil": "8 9"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "With the 9 placed, its runs finish themselves: the 17 needs an 8 beside it, the 16 a 7 above it.",
+    "board": {
+     "rows": 3,
+     "cols": 3,
+     "cells": [
+      {
+       "kind": "block"
+      },
+      {
+       "kind": "clue",
+       "down": 16
+      },
+      {
+       "kind": "clue",
+       "down": 17
+      },
+      {
+       "kind": "clue",
+       "across": 16
+      },
+      {
+       "value": "7",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "pencil": "7 9"
+      },
+      {
+       "kind": "clue",
+       "across": 17
+      },
+      {
+       "value": "9",
+       "tone": "sage"
+      },
+      {
+       "value": "8",
+       "tone": "sage",
+       "wash": "selection"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The last square: 16 across wants a 9, and 17 down wants a 9 — they agree. On a bigger board, Run helper lists every combination that still fits.",
+    "board": {
+     "rows": 3,
+     "cols": 3,
+     "cells": [
+      {
+       "kind": "block"
+      },
+      {
+       "kind": "clue",
+       "down": 16
+      },
+      {
+       "kind": "clue",
+       "down": 17
+      },
+      {
+       "kind": "clue",
+       "across": 16
+      },
+      {
+       "value": "7",
+       "tone": "sage"
+      },
+      {
+       "value": "9",
+       "tone": "sage"
+      },
+      {
+       "kind": "clue",
+       "across": 17
+      },
+      {
+       "value": "9",
+       "tone": "sage"
+      },
+      {
+       "value": "8",
+       "tone": "sage"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "futoshiki": {
+  "game": "futoshiki",
+  "steps": [
+   {
+    "caption": "Every row and column holds 1 to 4, once each. A sign between two squares points its open side at the larger number.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "3"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {},
+      {},
+      {
+       "value": "3"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "This column already has 2, 3 and 4 — so its empty square is the 1.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {
+       "value": "3"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The sign says the square to the right of the 1 is larger — so 2, 3 or 4. Its column already holds 4 and 3, which leaves 2.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {
+       "value": "3"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "wash": "selection"
+      },
+      {},
+      {
+       "value": "3"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The last column holds 2, 1 and 3, so its top square is 4. That leaves the top row one gap, and one digit: 3.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1",
+       "wash": "selection"
+      },
+      {
+       "value": "2"
+      },
+      {},
+      {},
+      {
+       "value": "3",
+       "wash": "selection"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "A 1 here would break the sign: 1 is not greater than 3. In a real puzzle a wrong digit wears clay like this — or, in Challenge mode, nothing marks it and checking the signs is yours to do.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {},
+      {
+       "value": "1",
+       "tone": "clay",
+       "wash": "violation"
+      },
+      {
+       "value": "3",
+       "wash": "violation"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "4 is the only digit greater than 3, so it goes there, and the row’s last gap takes the 1.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2",
+       "wash": "selection"
+      },
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "wash": "selection"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Every row and column runs 1 to 4, and every sign holds.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "3"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1"
+      },
+      {
+       "value": "2"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3"
+      }
+     ],
+     "signs": [
+      {
+       "a": 0,
+       "b": 1,
+       "aGreater": false
+      },
+      {
+       "a": 8,
+       "b": 9,
+       "aGreater": true
+      },
+      {
+       "a": 3,
+       "b": 7,
+       "aGreater": true
+      },
+      {
+       "a": 14,
+       "b": 15,
+       "aGreater": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "crossmath": {
+  "game": "crossmath",
+  "steps": [
+   {
+    "caption": "Two equations cross here, one reading across and one reading down. The totals after = are given; the empty squares are yours.",
+    "board": {
+     "rows": 5,
+     "cols": 7,
+     "cells": [
+      {},
+      {
+       "value": "+",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {},
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "14"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "10"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Across: ? + ? × 4 = 14. Multiplication comes before addition, so the × happens first and the + after it.",
+    "board": {
+     "rows": 5,
+     "cols": 7,
+     "cells": [
+      {
+       "wash": "selection"
+      },
+      {
+       "value": "+",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "wash": "selection"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "value": "14",
+       "wash": "selection"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "10"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Try a 3 before the ×: 3 × 4 is 12, and 14 − 12 leaves 2 for the first square. 2 + 3 × 4 = 14.",
+    "board": {
+     "rows": 5,
+     "cols": 7,
+     "cells": [
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "+",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "wash": "selection"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "value": "14",
+       "wash": "selection"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "10"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "That first square is shared with the down equation: 2 × 5 = 10. It agrees, so both lines hold.",
+    "board": {
+     "rows": 5,
+     "cols": 7,
+     "cells": [
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "+",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "14"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "5",
+       "wash": "selection"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare",
+       "wash": "selection"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "10",
+       "wash": "selection"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Two more rules the board enforces: every division comes out whole, and a running total never dips below 1. Digits may repeat unless the puzzle says otherwise.",
+    "board": {
+     "rows": 5,
+     "cols": 7,
+     "cells": [
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "+",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "4"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "value": "14"
+      },
+      {
+       "value": "×",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "5"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "=",
+       "tone": "muted",
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "value": "10"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      },
+      {
+       "kind": "bare"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "sunmoon": {
+  "game": "sunmoon",
+  "steps": [
+   {
+    "caption": "Fill every square with a sun or a moon. Tap a square to cycle it: empty, sun, moon.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {},
+      {},
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "Never three of the same in a row or column. Two suns side by side mean the square after them must be a moon.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "Every row and column has as many suns as moons — two of each here. The top row has its suns, so its last square is a moon.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "Columns follow the same rules. This one reads sun, moon, sun, and needs one more moon at the bottom.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {},
+      {
+       "symbol": "sun"
+      },
+      {},
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "Two suns with a gap between them: a sun there would make three in a row, so the gap is a moon.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "That row has both its suns now, so its last square is a moon.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {},
+      {},
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "Two moons together, so the next square is a sun — and the row’s count finishes it: sun, sun.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "moon",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun",
+       "wash": "selection"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {},
+      {}
+     ]
+    }
+   },
+   {
+    "caption": "The last column reads moon, sun, moon, so it ends in a sun; the column before it ends in a moon. Every line is two and two.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "moon"
+      },
+      {
+       "symbol": "sun"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "killersudoku": {
+  "game": "killersudoku",
+  "steps": [
+   {
+    "caption": "Sudoku, with cages for clues: the digits in each dotted cage add up to its corner number, and never repeat within it. This small board starts bare.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "A cage of one square is simply its number. Three of those here: 1, 2 and 1.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "This cage adds to 7 across two squares — only 3 and 4. That is the bottom of its box, so the box’s remaining square must be the 2.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {
+       "pencil": "3 4",
+       "wash": "selection"
+      },
+      {
+       "pencil": "3 4",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The cage from that 2 adds to 5, so its other square is 3. The top row is then missing only a 4.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "3",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "pencil": "3 4"
+      },
+      {
+       "pencil": "3 4"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The 4 sits in a cage adding to 6, so the square under it is 2 — and the second row is left needing a 1 here.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "pencil": "3 4",
+       "wash": "selection"
+      },
+      {
+       "pencil": "3 4",
+       "wash": "selection"
+      },
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Which of 3 and 4 goes first in the second row? Look down: the first column’s lower cage adds to 6, so it holds 2 and 4 — the 4 can’t be above it. 3 goes here, 4 beside it.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {
+       "wash": "selection"
+      },
+      {},
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "That cage’s 2 and 4: the bottom row already has a 2, so the 4 goes at the bottom and the 2 above it.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {},
+      {},
+      {
+       "value": "4",
+       "tone": "sage",
+       "wash": "selection"
+      },
+      {},
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The three-square cage adds to 8 with a 1 already in it, so its other two are 3 and 4, and the columns say which. Every row, column, box and cage holds.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "4",
+       "tone": "sage"
+      },
+      {
+       "value": "3",
+       "tone": "sage"
+      },
+      {
+       "value": "2",
+       "tone": "sage"
+      },
+      {
+       "value": "1",
+       "tone": "sage"
+      }
+     ],
+     "boxes": {
+      "rows": 2,
+      "cols": 2
+     },
+     "cages": [
+      {
+       "cells": [
+        0
+       ],
+       "sum": 1
+      },
+      {
+       "cells": [
+        1,
+        2
+       ],
+       "sum": 5
+      },
+      {
+       "cells": [
+        3,
+        7
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        4,
+        5
+       ],
+       "sum": 7
+      },
+      {
+       "cells": [
+        6,
+        10,
+        11
+       ],
+       "sum": 8
+      },
+      {
+       "cells": [
+        8,
+        12
+       ],
+       "sum": 6
+      },
+      {
+       "cells": [
+        9,
+        13
+       ],
+       "sum": 4
+      },
+      {
+       "cells": [
+        14
+       ],
+       "sum": 2
+      },
+      {
+       "cells": [
+        15
+       ],
+       "sum": 1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "pipes": {
+  "game": "pipes",
+  "steps": [
+   {
+    "caption": "Each marker has a twin with the same colour and shape. Drag from one to its twin to lay a pipe between them.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "marker": 0
+      },
+      {},
+      {},
+      {},
+      {
+       "marker": 1
+      },
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 0
+      },
+      {},
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 1
+      },
+      {},
+      {},
+      {},
+      {}
+     ],
+     "paths": [],
+     "chips": [
+      {
+       "label": "0 of 3 pipes connected",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The circles are joined along the top row. A pipe runs through the squares between, one square at a time.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "marker": 0
+      },
+      {},
+      {},
+      {},
+      {
+       "marker": 1
+      },
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 0
+      },
+      {},
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 1
+      },
+      {},
+      {},
+      {},
+      {}
+     ],
+     "paths": [
+      {
+       "pair": 0,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        7
+       ]
+      }
+     ],
+     "chips": [
+      {
+       "label": "1 of 3 pipes connected",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The triangles can’t cross that pipe, so they go the long way round: down the side and along the bottom.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "marker": 0
+      },
+      {},
+      {},
+      {},
+      {
+       "marker": 1
+      },
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 0
+      },
+      {},
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 1
+      },
+      {},
+      {},
+      {},
+      {}
+     ],
+     "paths": [
+      {
+       "pair": 0,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        7
+       ]
+      },
+      {
+       "pair": 1,
+       "cells": [
+        4,
+        8,
+        12,
+        13,
+        14,
+        15,
+        11
+       ]
+      }
+     ],
+     "chips": [
+      {
+       "label": "2 of 3 pipes connected",
+       "done": false
+      }
+     ]
+    }
+   },
+   {
+    "caption": "The squares take what’s left. Every square has to end up under a pipe — a gap means one of them took the wrong road.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "marker": 0
+      },
+      {},
+      {},
+      {},
+      {
+       "marker": 1
+      },
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 0
+      },
+      {},
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 1
+      },
+      {},
+      {},
+      {},
+      {}
+     ],
+     "paths": [
+      {
+       "pair": 0,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        7
+       ]
+      },
+      {
+       "pair": 1,
+       "cells": [
+        4,
+        8,
+        12,
+        13,
+        14,
+        15,
+        11
+       ]
+      },
+      {
+       "pair": 2,
+       "cells": [
+        5,
+        6,
+        10,
+        9
+       ]
+      }
+     ],
+     "chips": [
+      {
+       "label": "3 of 3 pipes connected",
+       "done": true
+      }
+     ]
+    }
+   },
+   {
+    "caption": "Three of three connected. Tap a marker to clear its pipe and try another route.",
+    "board": {
+     "rows": 4,
+     "cols": 4,
+     "cells": [
+      {
+       "marker": 0
+      },
+      {},
+      {},
+      {},
+      {
+       "marker": 1
+      },
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 0
+      },
+      {},
+      {
+       "marker": 2
+      },
+      {},
+      {
+       "marker": 1
+      },
+      {},
+      {},
+      {},
+      {}
+     ],
+     "paths": [
+      {
+       "pair": 0,
+       "cells": [
+        0,
+        1,
+        2,
+        3,
+        7
+       ]
+      },
+      {
+       "pair": 1,
+       "cells": [
+        4,
+        8,
+        12,
+        13,
+        14,
+        15,
+        11
+       ]
+      },
+      {
+       "pair": 2,
+       "cells": [
+        5,
+        6,
+        10,
+        9
+       ]
+      }
+     ],
+     "chips": [
+      {
+       "label": "3 of 3 pipes connected",
+       "done": true
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

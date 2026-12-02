@@ -17,6 +17,8 @@ Block kinds:
 
 STATUS = ("Nothing is on sale to the public yet: {name} is still in testing. This is what you'll find in it. "
           "The store shows every price, in your own currency, before you pay.")
+STATUS_PLAY_LIVE = ("{name} is out on Google Play; the iPhone version is still in testing. This is what you'll find in it. "
+                    "The store shows every price, in your own currency, before you pay.")
 
 GOOD_TO_KNOW = [
     ("Prices", "The Shop shows each price as the store sets it for your country. Nothing is charged until you confirm in the store's own payment sheet."),

@@ -55,9 +55,9 @@ GAMES = [
                  "No timers shouting at you, and no ads while you solve.",
         "goofy": "For people who solve to think. And to avoid the dishes.",
         "facts": [("11", "logic games"), ("8", "new puzzles a day"), ("2,365", "puzzles that play offline")],
-        "status": "Coming soon",
-        "status_note": "In final testing on Android and iPhone.",
-        "play_id": "com.inkbloom.app", "play_live": False,
+        "status": "On Google Play",
+        "status_note": "Out now on Android. The iPhone version is still in testing.",
+        "play_id": "com.inkbloom.app", "play_live": True,
         "appstore_url": "", "appstore_live": False,
         "shots": [
             ("screen-1", "The Library: one card for each of the eleven games."),

@@ -406,9 +406,13 @@ def not_found():
 
 # ---------------------------------------------------------------- game pages
 def tester_band(g):
+    if g["play_live"]:
+        head, lead = f'Want new {g["name"]} versions early?', f'{g["name"]} is out on Google Play, and new versions go to testers first.'
+    else:
+        head, lead = f'Want to play {g["name"]} early?', f'{g["name"]} is in closed testing on Android.'
     return f'''<section class="section"><div class="wrap"><div class="band">
-  <div><h2 class="h3">Want to play {e(g["name"])} early?</h2>
-  <p>{e(g["name"])} is in closed testing on Android. Send us the Gmail address you use on Google Play and we'll add you to the list. We use it for that and nothing else.</p></div>
+  <div><h2 class="h3">{e(head)}</h2>
+  <p>{e(lead)} Send us the Gmail address you use on Google Play and we'll add you to the list. We use it for that and nothing else.</p></div>
   <a class="btn" href="{tester_mail(g["name"])}">Become a tester <span class="arr">→</span></a>
 </div></div></section>'''
 
@@ -652,7 +656,7 @@ def purchases_page(g):
         good = "".join(f"<li><strong>{e(a)}.</strong> {e(t)}</li>" for a, t in P.GOOD_TO_KNOW)
         inner = f"""<h1>Purchases in {e(g["name"])}</h1>
 <p class="lede">{e(d["lede"])}</p>
-<p class="note">{e(P.STATUS.format(name=g["name"]))}</p>
+<p class="note">{e((P.STATUS_PLAY_LIVE if g["play_live"] else P.STATUS).format(name=g["name"]))}</p>
 {purchase_blocks(d["blocks"])}
 <h2>Good to know</h2>
 <ul>{good}</ul>

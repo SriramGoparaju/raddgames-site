@@ -21,7 +21,7 @@ MOVED = "26 November 2026"                # the day the legal pages moved to rad
 LEGAL_REVISED = {
     "inkbloom": {"terms": "1 December 2026", "privacy": "1 December 2026"},
     "lumiwire": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
-    "shapelings": {"terms": "1 December 2026", "privacy": "1 December 2026"},
+    "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
     "loopo": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
 }
 

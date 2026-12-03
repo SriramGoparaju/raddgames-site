@@ -135,32 +135,30 @@ PURCHASES = {
 
     # ------------------------------------------------------------------ Shapelings
     "shapelings": {
-        "lede": "Every level can be played free. You earn hints and gems as you go; purchases add more of them and switch off the ads between levels.",
+        "lede": "Every level can be played free. You earn hints as you go; purchases add more of them and switch off the ads between levels.",
         "blocks": [
             ("h2", "What you can buy"),
             ("table", ["What", "How you pay", "What you get"], [
                 ["Hints", "Packs of 10 or 30. Buy them as often as you like.",
                  "A hint shows where a piece goes."],
-                ["Gems", "Packs of 50 or 150. Buy them as often as you like.",
-                 "Gems for hints, skips and the Donut block style."],
                 ["Remove ads", "One payment, yours to keep.",
                  "No more ads between levels. The video for a free hint stays there if you want it."],
             ]),
 
-            ("h2", "Hints and gems"),
+            ("h2", "Hints"),
+            ("p", "Hints are the game's only currency."),
             ("table", ["Earn hints free", "Hints"], [
                 ["To start", "3"],
+                ["Finishing a world (once for each world)", "3"],
                 ["The first clear of each Hard level (every fifth level of a world)", "1"],
                 ["The first solve of each Daily", "1"],
                 ["A video, from the Out of hints box, up to 10 a day", "1"],
             ]),
-            ("p", "A hint that shows where a piece goes costs 1 hint. When a piece is in the way, the hint that says so is free."),
-            ("table", ["Spend gems on", "Gems"], [
-                ["5 hints", "10"],
-                ["Skipping the Journey level you're on, from the Pause menu (not the Daily or a replay)", "15"],
-                ["The Donut block style", "30"],
+            ("table", ["Spend hints on", "Hints"], [
+                ["A hint that shows where a piece goes", "1"],
+                ["Skipping the Journey level you're on, from the Pause menu (not the Daily or a replay)", "5"],
             ]),
-            ("p", "You earn 5 gems for every world you finish. Block styles change only how pieces look: every world gives you one free, and no style is sold for money."),
+            ("p", "When a piece is in the way, the hint that says so is free. Block styles change only how pieces look: every world you finish gives you one (World 10 gives two), and no style is sold."),
 
             ("h2", "Ads"),
             ("ul", [
@@ -171,12 +169,12 @@ PURCHASES = {
 
             ("h2", "Where to find it"),
             ("ul", [
-                ("The Shop tab", "(also from the hint and gem counters): hints, gems, block styles and Remove ads."),
-                ("The Out of hints box:", "watch a video for a hint, or swap 10 gems for 5 hints."),
+                ("The Shop tab", "(also from the hint counter): hint packs, block styles and Remove ads."),
+                ("The Out of hints box:", "watch a video for a hint, or tap Buy hints to open the Shop."),
             ]),
 
             ("h2", "Restoring purchases"),
-            ("p", "Restore purchases is in Settings. It brings back Remove ads on a new phone or after a reinstall. Hints, gems and styles are saved on your phone only, so they don't move with you."),
+            ("p", "Restore purchases is in Settings. It brings back Remove ads on a new phone or after a reinstall. Hints and styles are saved on your phone only, so they don't move with you."),
         ],
     },
 

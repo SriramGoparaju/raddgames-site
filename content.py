@@ -146,7 +146,7 @@ GAMES = [
             ("screen-5", "Level complete: the pieces join into one sweet."),
             ("screen-2", "Colour dots take only a piece of their own colour."),
             ("screen-3", "The Journey: ten worlds, 300 levels."),
-            ("screen-6", "Block styles to unlock in the Shop."),
+            ("screen-6", "Block styles: finish a world to unlock the next one."),
             ("screen-4", "A Hard level, waiting."),
         ],
         "hero_shot": "screen-1",

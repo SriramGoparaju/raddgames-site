@@ -20,7 +20,7 @@ MOVED = "26 November 2026"                # the day the legal pages moved to rad
 # Legal pages revised after the move, to match the apps (approved 1 December 2026: _command-post/projects/legal-updates-2026-12-01.md). The end note on each page says so.
 LEGAL_REVISED = {
     "inkbloom": {"terms": "1 December 2026", "privacy": "1 December 2026"},
-    "lumiwire": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
+    "lumiwire": {"terms": "4 December 2026", "privacy": "4 December 2026", "delete-account": "4 December 2026"},
     "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
     "loopo": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
 }
@@ -102,24 +102,23 @@ GAMES = [
         "appstore_url": "", "appstore_live": False,
         "shots": [
             ("screen-1", "Join every pair. Cross nothing."),
-            ("screen-3", "Every board has one answer."),
-            ("screen-2", "Every pair has its own symbol, in light mode too."),
+            ("screen-3", "No joined wire redrawn? That's Perfect."),
+            ("screen-2", "The Daily puzzle, in Classic's light mode."),
             ("screen-4", "500 levels in ten chapters."),
-            ("screen-5", "A new circuit trick in each chapter."),
-            ("screen-6", "A Daily puzzle, with no streak nags."),
-            ("screen-7", "Blitz: sixty seconds of tiny boards."),
-            ("screen-8", "Wire styles and board finishes in the Shop."),
+            ("screen-5", "Nine themes: three to earn, six in one pack."),
+            ("screen-6", "Neon, one of the six premium themes."),
+            ("screen-7", "Blueprint: beat the chapter 1 boss to earn it."),
+            ("screen-8", "Hints when you want them."),
         ],
         "hero_shot": "screen-1",
         "hero_shots": ("screen-1", "screen-3"),
         "card_shots": ("screen-1", "screen-4"),
         "framed": True,    # plain phone screenshots (store/raw/phone), drawn in the site's phone frame
-        "features": [(h, t) if h != "Easy on the eyes" else
-                     (h, "Soft greys and gold, in dark and in light. Every pair has a symbol as well as a colour, and the colours are tuned to stay distinct for colour-blind players.")
-                     for h, t in lw.FEATURES],
+        "features": lw.FEATURES,
         "rules": lw.RULES,
         "obstacles": [(o["name"], o["chapter"], o["level"], o["rule"]) for o in lw.OBSTACLES],
-        "stars": lw.STARS,
+        "perfect": lw.PERFECT,
+        "hints_from": lw.HINTS_FROM,
         "modes": lw.MODES,
         "chapters": lw.CHAPTERS,
         "faq": lw.FAQ,

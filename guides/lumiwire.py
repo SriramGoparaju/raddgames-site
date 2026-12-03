@@ -11,13 +11,14 @@ Everything here is a Python copy of the game's own rules (Desktop/Projects/lumiw
   obstacle rules src/engine/obstacles.ts  relay / solder masks, forced joints, fuses
   legal drags    src/engine/paths.ts      isLegalTrail
   solver         src/engine/solver.ts     countPipeSolutions (same three prunes)
-  stars          src/engine/strokes.ts, src/state/progression.ts
+  Perfect        src/engine/strokes.ts, src/state/progression.ts (vc9: a level is Perfect when no
+                 joined wire was changed and no wire was revealed; stars are gone)
   look           src/theme/tokens.dark.ts, src/theme/board.ts, src/board/render/*.tsx,
                  src/board/glyphs.ts (the dark "Soft slate and gold" theme, as in the
                  site's screenshots images/lumiwire/screen-1.png and screen-3.png)
 
 Levels used (all real Journey levels, solutions as shipped):
-  14   Mainboard       walk-through and the three-stars section (6 pairs, 6x6)
+  14   Mainboard       walk-through and the Perfect section (6 pairs, 6x6)
   51   Power Grid      dead chips          201  Orbit      relays
   101  Neon District   cut traces          251  Deep Core  soldered traces
   151  Server Farm     fuses               301  Quantum    bridges
@@ -592,7 +593,7 @@ class Search:
 
 
 # ---------------------------------------------------------------------------
-# Stars (strokes.ts, progression.ts starsFor, paths.ts applyTrail)
+# Perfect (strokes.ts, progression.ts; paths.ts applyTrail)
 # ---------------------------------------------------------------------------
 
 def apply_trail(paths, pair, cells):
@@ -613,31 +614,30 @@ def apply_trail(paths, pair, cells):
 
 
 def play(lv, drags):
-    """Plays drags (pair, cells) as strokes, as the board store does: (paths, changes per pair)."""
+    """Plays drags (pair, cells) as strokes, as the board store does: (paths, joined changes).
+    A joined change is a stroke that alters a wire whose two ends were already joined (redrawn,
+    cut by another wire); changing a wire that is still loose costs nothing (strokes.ts)."""
     paths = [[] for _ in lv.pairs]
-    changes = [0] * len(lv.pairs)
+    joined_changes = 0
     for pair, cells in drags:
         dark = {o["socketCell"] for o in lv.fuses()} - lv.blown(dict(enumerate(paths)))
         assert lv.legal_trail(pair, cells, dark), (lv.id, "illegal drag", pair, cells)
         after = apply_trail(paths, pair, cells)
         for p in range(len(paths)):
-            if after[p] != paths[p]:
-                changes[p] += 1
+            if after[p] != paths[p] and lv.connects(p, paths[p]):
+                joined_changes += 1
         paths = after
-    return paths, changes
+    return paths, joined_changes
 
 
-def star_pace(changes):
-    """The stars at the top of the board: starsFor(onStarPace(strokes), 0)."""
-    return 3 if all(c <= 1 for c in changes) else 2
+def perfect_now(joined_changes, reveals=0):
+    """The board can still be Perfect: no joined wire changed and nothing revealed ("Perfect still possible")."""
+    return joined_changes == 0 and reveals == 0
 
 
-def stars_for(lv, paths, changes, reveals=0):
-    """starsFor(allOneStroke, reveals) for a finished board: 3 or 2."""
-    if reveals > 0:
-        return 2
-    one = all(changes[p] == 1 and lv.connects(p, paths[p]) for p in range(len(lv.pairs)))
-    return 3 if one else 2
+def perfect_for(lv, paths, joined_changes, reveals=0):
+    """A finished board is Perfect: solved with no joined wire changed and no Reveal."""
+    return _solved(lv, dict(enumerate(paths))) and perfect_now(joined_changes, reveals)
 
 
 # ---------------------------------------------------------------------------
@@ -650,12 +650,11 @@ PANEL = "#15171D"          # color.boardBg
 PANEL_LIP = "#12141A"      # color.surfaceLip, the solid lip under the board panel
 CHIP = "#0E1014"           # color.chip
 MARK = "#8E96A6"           # color.boardMark (cut traces, dark fuses)
-GOLD = "#FFC93C"           # color.gold / starOn
+GOLD = "#FFC93C"           # color.gold
 EYEBROW = "#FFD45E"        # color.eyebrow (wrap edges, via rims and letters, "Complete")
 FG = "#F6F7F9"
 SUB = "#BFC5D1"
 DANGER = "#FF9A9A"
-STAR_OFF = "#3B404D"
 BRIDGE_WELL = "#0E1014"
 BRIDGE_DECK = "#3A404E"
 BRIDGE_RAIL = "#BFC5D1"    # rgba(191, 197, 209, 0.45)
@@ -698,7 +697,6 @@ GLYPHS = [
     " ".join([_circle(12, 6.6, 4.3), _circle(17.4, 12, 4.3), _circle(12, 17.4, 4.3), _circle(6.6, 12, 4.3), _circle(12, 12, 3)]),
     " ".join([_circle(12, 7, 4.4), _circle(7.2, 13.4, 4.4), _circle(16.8, 13.4, 4.4), "M10.9 14H13.1V22.5H10.9Z"]),
 ]
-STAR_ICON = "M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"   # StarRow.tsx
 
 FONT = "Figtree, system-ui, sans-serif"
 PIC_WIDTH = 440            # viewBox width of every picture
@@ -756,7 +754,7 @@ def board_svg(lv, wires, outline=(), rings=(), ghost=None, strand=(), top=None, 
     wires: pair -> list of nodes (as in the game: cells, plus a bridge's down lane);
     outline: cells to glow and outline in dashed gold; rings: socket cells to ring in their
     pair's colour (the game's "Start here" rings); ghost: (pair, nodes) drawn dashed, a wrong
-    route; strand: cells marked as impossible to fill; top: (title, chapter, stars lit) drawn
+    route; strand: cells marked as impossible to fill; top: (title, chapter, Perfect still possible) drawn
     above the board like the level screen's top bar; footer: a word under the board;
     window: (row0, col0, row1, col1), end exclusive, to draw only that part of a big board. A
     window is cut by hand (no clip paths): only its cells are drawn, wires leaving it run on to
@@ -1011,16 +1009,17 @@ def board_svg(lv, wires, outline=(), rings=(), ghost=None, strand=(), top=None, 
     if outline:
         add(f'<path d="{_outline(lv, outline, ox - c0 * U, oy - r0 * U)}" fill="none" stroke="{GOLD}" stroke-width="6" stroke-dasharray="16 11" stroke-linecap="round" stroke-linejoin="round"/>')
 
-    # the level screen's top bar (title, chapter, star pace) and the word under the board
+    # the level screen's top bar (title, chapter, and the gold Perfect pill while a Perfect is still possible)
     if top:
-        title, chapter, lit = top
+        title, chapter, perfect = top
         add(f'<text x="{MARGIN + 4}" y="{MARGIN + 46}" font-family="{FONT}" font-size="50" font-weight="800" fill="{FG}">{escape(title)}</text>')
         add(f'<text x="{MARGIN + 4}" y="{MARGIN + 88}" font-family="{FONT}" font-size="32" font-weight="600" fill="{SUB}">{escape(chapter)}</text>')
-        size = 56
-        for i in range(3):
-            sx = tw - MARGIN - (3 - i) * (size + 6) + 6
-            col = GOLD if i < lit else STAR_OFF
-            add(f'<path d="{STAR_ICON}" fill="{col}" stroke="{col}" stroke-width="1.5" stroke-linejoin="round" transform="translate({n(sx)} {MARGIN + 8}) scale({n(size / 24)})"/>')
+        if perfect:
+            pw, ph = 214, 60
+            px, py = tw - MARGIN - pw, MARGIN + 10
+            add(f'<rect x="{n(px)}" y="{n(py)}" width="{pw}" height="{ph}" rx="{ph / 2}" fill="none" stroke="{GOLD}" stroke-width="4"/>')
+            add(f'<path d="M{n(px + 30)} {n(py + 31)}l10 10 18-20" fill="none" stroke="{GOLD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+            add(f'<text x="{n(px + 70)}" y="{n(py + 41)}" font-family="{FONT}" font-size="30" font-weight="800" fill="{GOLD}">Perfect</text>')
     if footer:
         add(f'<text x="{n(tw / 2)}" y="{n(top_h + MARGIN + H + 2 * PAD + LIP + 56)}" text-anchor="middle" font-family="{FONT}" font-size="40" font-weight="800" fill="{EYEBROW}">{escape(footer)}</text>')
 
@@ -1540,53 +1539,53 @@ def _keyed():
                 steps=steps)
 
 
-def _stars():
+def _perfect():
     lv = level(14)
     CYAN, PINK, LIME, AMBER, LILAC, ORANGE = range(6)
     sol = lv.solution
     wrong = _cells(lv, (0, 2), (1, 2), (1, 3), (2, 3), (2, 4), (2, 5))
     reroute = wrong[:3] + _cells(lv, (1, 4), (2, 4), (2, 5))       # picked up at its third cell
     first = [(LIME, sol[LIME]), (PINK, sol[PINK])]
-    top = lambda lit: ("Level 14", "Mainboard", lit)
+    top = lambda perfect: ("Level 14", "Mainboard", perfect)
     steps = [
-        _step(lv, "Watch the stars",
-              "Three stars need every wire drawn in one stroke, one drag from socket to twin. The stars at the "
-              "top show your pace: lime and pink each went down in a single drag, so it still says three.",
-              "Level 14 with the lime and pink wires drawn. Three gold stars at the top right show the star "
-              "pace.",
-              _sol(lv, LIME, PINK), top=top(3), claims=[("strokes_now", first, 3)]),
+        _step(lv, "Join, and keep it Perfect",
+              "Lime and pink are each joined, socket to twin, and nothing joined has changed, so the gold pill "
+              "says Perfect. While a wire is still loose, lift your finger, back up or start it again as often "
+              "as you like.",
+              "Level 14 with the lime and pink wires drawn. A gold Perfect pill at the top right.",
+              _sol(lv, LIME, PINK), top=top(True), claims=[("strokes_now", first, True)]),
         _step(lv, "A wrong turn",
-              "Wrong on purpose: cyan went down in one drag too, but it turned down early and boxed in the cell "
+              "Wrong on purpose: cyan is joined too, but it turned down early and boxed in the cell "
               "under the pink wire. The board can't be finished like this, so cyan has to change.",
               "The cyan wire has been drawn turning down one cell too early, and the cell left under the pink "
-              "wire is marked with a cross. The stars still show three.",
-              {LIME: sol[LIME], PINK: sol[PINK], CYAN: wrong}, top=top(3), strand=[(1, 4)], wrong=(CYAN,),
-              claims=[("strokes_now", first + [(CYAN, wrong)], 3), ("strands_now", (1, 4), 0)]),
-        _step(lv, "A second stroke",
-              "Dragging from the middle of the cyan wire re-routes it, but that's a second stroke on cyan, so "
-              "the pace drops to two stars. Undo won't bring the third back; Restart, in the pause menu, "
-              "starts afresh.",
+              "wire is marked with a cross. The Perfect pill still shows.",
+              {LIME: sol[LIME], PINK: sol[PINK], CYAN: wrong}, top=top(True), strand=[(1, 4)], wrong=(CYAN,),
+              claims=[("strokes_now", first + [(CYAN, wrong)], True), ("strands_now", (1, 4), 0)]),
+        _step(lv, "Changing a joined wire",
+              "Dragging from the middle of the cyan wire re-routes it, but cyan was already joined, so this "
+              "ends the Perfect. Undo won't bring it back; Restart, in the pause menu, starts the level afresh.",
               "Cyan now runs along the second row to the cell under the pink wire and down into its twin; that "
-              "cell is outlined. Only two of the three stars at the top are gold.",
-              _sol(lv, LIME, PINK, CYAN), top=top(2), outline=[(1, 4)],
-              claims=[("strokes_now", first + [(CYAN, wrong), (CYAN, reroute)], 2), ("undo_restart",)]),
-        _step(lv, "Plan, then draw",
-              "Work each route out before you drag, as in the walkthrough, and every wire goes down in one "
-              "stroke: six pairs, six strokes, three stars.",
-              "Level 14 complete, with three gold stars at the top right.",
-              _sol(lv, *range(6)), top=top(3), footer="Complete",
-              claims=[("strokes_now", [(p, sol[p]) for p in (LIME, PINK, CYAN, LILAC, ORANGE, AMBER)], 3),
-                      ("finish_stars", 3)]),
+              "cell is outlined. The Perfect pill is gone.",
+              _sol(lv, LIME, PINK, CYAN), top=top(False), outline=[(1, 4)],
+              claims=[("strokes_now", first + [(CYAN, wrong), (CYAN, reroute)], False), ("undo_restart",)]),
+        _step(lv, "Plan, then join",
+              "Work each route out before you join it, as in the walkthrough, and no joined wire ever has to "
+              "change: six pairs joined, and the level is Perfect.",
+              "Level 14 complete, with the gold Perfect pill at the top right.",
+              _sol(lv, *range(6)), top=top(True), footer="Complete",
+              claims=[("strokes_now", [(p, sol[p]) for p in (LIME, PINK, CYAN, LILAC, ORANGE, AMBER)], True),
+                      ("finish_perfect", True)]),
     ]
-    return dict(id="three-stars", heading="Three stars", level=14, chapter="Mainboard",
-                intro="Every finished level earns at least two stars. The third needs every wire drawn in one "
-                      "stroke: no second drag on it, no cut through it, and no hint revealing it.",
+    return dict(id="perfect", heading="Perfect", level=14, chapter="Mainboard",
+                intro="A finished level is Perfect when no joined wire was changed: once a wire's two ends are "
+                      "joined, redrawing it, cutting through it, undoing it or clearing it ends the Perfect, and "
+                      "so does revealing a wire with a hint. Start here never does.",
                 steps=steps)
 
 
 def _sections():
     return [_walkthrough(), _dead_chips(), _cut_traces(), _fuses(), _relays(), _solder(), _bridges(),
-            _vias(), _wrap(), _keyed(), _stars()]
+            _vias(), _wrap(), _keyed(), _perfect()]
 
 
 def _render(sec, st):
@@ -1857,25 +1856,24 @@ def _check_claim(lv, claim, before, now, st, where):
         steps = [(a, b) for a, b in zip(sol[pair], sol[pair][1:]) if _is_wrap_step(lv, a, b)]
         assert len(steps) == 1 and lv.rc(lv.cell_of[steps[0][0]])[0] == row, (where, claim)
     elif kind == "strokes_now":
-        drags, lit = args
-        paths, changes = play(lv, drags)
-        assert star_pace(changes) == lit == st["top"][2], (where, claim, changes)
+        drags, perfect = args
+        paths, joined = play(lv, drags)
+        assert perfect_now(joined) == perfect == st["top"][2], (where, claim, joined)
         for p in range(len(lv.pairs)):
             assert paths[p] == list(now.get(p, [])), (where, "the strokes do not draw this picture", p)
     elif kind == "undo_restart":
         drags = [c for c in st["claims"] if c[0] == "strokes_now"][0][1]
-        paths, changes = play(lv, drags)
-        # Undo puts the wires back but keeps the stroke counts (boardStore.undo); Restart clears both.
-        assert star_pace(changes) == 2, where
+        paths, joined = play(lv, drags)
+        # Undo of a joined wire is a joined change too (strokes.ts), so it never brings the Perfect back;
+        # Restart starts the level afresh.
+        assert not perfect_now(joined), where
         _, fresh = play(lv, [])
-        assert star_pace(fresh) == 3, where
-    elif kind == "finish_stars":
+        assert perfect_now(fresh), where
+    elif kind == "finish_perfect":
         drags = [c for c in st["claims"] if c[0] == "strokes_now"][0][1]
-        paths, changes = play(lv, drags)
-        assert _solved(lv, dict(enumerate(paths))) and stars_for(lv, paths, changes) == args[0], (where, claim)
-        worse = list(changes)
-        worse[0] = 2
-        assert stars_for(lv, paths, worse) == 2 and stars_for(lv, paths, changes, reveals=1) == 2, where
+        paths, joined = play(lv, drags)
+        assert perfect_for(lv, paths, joined) == args[0], (where, claim)
+        assert not perfect_for(lv, paths, joined + 1) and not perfect_for(lv, paths, joined, reveals=1), where
     else:
         raise AssertionError(f"{where}: unknown claim {kind}")
 
@@ -1967,7 +1965,7 @@ def check():
     lv14 = level(14)
     assert f"{lv14.w}×{lv14.h}" in walk["intro"] and len(lv14.pairs) == 6 and "six pairs" in walk["intro"]
     assert 6 <= len(walk["steps"]) <= 10
-    assert any("one stroke" in t for _, t in site.STARS) and secs[-1]["id"] == "three-stars"
+    assert any("joined wire" in t for _, t in site.PERFECT) and secs[-1]["id"] == "perfect"
 
     for sec, gsec in zip(secs, g["sections"]):
         lv = level(sec["level"])

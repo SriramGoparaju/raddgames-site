@@ -2,7 +2,7 @@
 
 One page per game at /<game>/purchases/. Every fact here was read from the game's own code on
 27 November 2026 (Inkbloom: packages/monetize and apps/mobile/src/features; Lumiwire: src/economy,
-src/services/iap.ts, src/state/adRules.ts; Shapelings: src/config, src/engine/economy;
+src/services/iap.ts, src/state/adRules.ts, read again for vc9 on 4 December 2026; Shapelings: src/config, src/engine/economy;
 Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts). Prices are not listed:
 the stores set them, in each country's currency, and show them before anyone pays.
 
@@ -80,56 +80,53 @@ PURCHASES = {
 
     # ------------------------------------------------------------------ Lumiwire
     "lumiwire": {
-        "lede": "Every level can be played free. Coins buy hints, skips and new looks for the board, and you earn plenty of them by playing. Purchases add coins and switch off the Ad breaks.",
+        "lede": "Every level can be played free. Hints help when you are stuck, and you collect them by playing. Purchases add hints, switch off the Ad breaks or open the premium themes.",
         "blocks": [
             ("h2", "What you can buy"),
             ("table", ["What", "How you pay", "What you get"], [
                 ["Remove ads", "One payment, yours to keep.",
-                 "No more Ad breaks, after Journey levels or after Blitz rounds. Videos you choose stay. It also lets you skip a stuck level for 120 coins instead of a video."],
-                ["Coins", "Packs of 500, 1,500 or 4,000 coins. Buy them as often as you like.",
-                 "Coins to spend in the game and the Shop."],
-                ["Starter bundle", "One payment, offered only in your first 48 hours.",
-                 "600 coins and the Copper trace wire style."],
+                 "No more Ad breaks, after Journey levels or after Blitz rounds. Videos you choose stay. It also lets you skip a stuck level for 2 hints instead of a video."],
+                ["Hint packs", "5, 20 or 100 hints. Buy them as often as you like.",
+                 "Hints to spend while you play."],
+                ["All premium themes", "One payment, yours to keep.",
+                 "Six themes: Candy, Neon, Black and gold, Metro map, Pixel arcade and Woodshop. Each has a dark and a light look."],
             ]),
 
-            ("h2", "Coins"),
-            ("p", "Coins are Lumiwire's only currency. You start with 100."),
-            ("table", ["Earn them free", "Coins"], [
-                ["Finishing a Journey level for the first time (a Challenge pays double, a boss triple)", "10"],
-                ["Each new star", "10"],
-                ["Levels in a row drawn in one stroke each", "+5, rising to +25"],
-                ["Beating a chapter's boss for the first time (some chapters add a style)", "200"],
-                ["The Daily puzzle (20 more if you're quick)", "30"],
-                ["Blitz, per board, up to 30 a day", "2"],
-                ["The Daily gift, seven days in a row (a missed day starts it again)", "20, 30, 40, 50, 60, 80, 150"],
-                ["Welcome back, after three days or more away", "100"],
-                ["Achievements", "25 to 100"],
-                ["Free coins in the Shop: a video, three times a day", "20"],
+            ("h2", "Hints"),
+            ("p", "Hints are the one thing you collect in Lumiwire. You start with 5."),
+            ("table", ["Collect them free", "Hints"], [
+                ["Solving today's Daily puzzle, once a day", "1"],
+                ["Beating a chapter's boss for the first time (the first three bosses also give a theme)", "2"],
+                ["The Daily gift: day 3 and day 7 of seven days in a row (a missed day starts it again)", "1 and 2"],
+                ["Welcome back, after three days or more away", "2"],
+                ["A video in the Shop, three times a day, while you hold fewer than 10 hints", "1"],
             ]),
-            ("table", ["Spend them on", "Coins"], [
-                ["Reveal a wire (or watch a video). A level with a revealed wire earns at most two stars.", "60"],
-                ["Start here: shows where to begin", "25"],
-                ["Skip a level you've been stuck on for three minutes: a video for everyone, or coins with Remove ads. Bosses can't be skipped.", "120"],
-                ["Play a past Daily (or watch a video)", "40"],
-                ["Boards, wires and effects in the Shop's Styles tab", "300 to 1,500"],
+            ("table", ["Spend them on", "Hints"], [
+                ["Reveal a wire (or watch a video). The level can then no longer be Perfect.", "1"],
+                ["Start here: shows the trickiest pair to begin with. Free once on every level, and a Perfect is still possible.", "1"],
+                ["Skip a level you've been stuck on for three minutes: a video for everyone, or hints with Remove ads. Bosses can't be skipped.", "2"],
+                ["Play a past Daily (or watch a video)", "1"],
             ]),
-            ("p", "Styles change only how the board looks. The styles chapters give as rewards can't be bought."),
+            ("p", "When you have no hints, Reveal and Start here offer a video instead, so you are never stuck."),
+
+            ("h2", "Themes"),
+            ("p", "A theme changes the whole look: the background, the board, the wires, the sockets and the finish. Classic is everyone's. Blueprint, Sketchbook and Circuit board are earned by beating the bosses of chapters 1, 2 and 3; they can't be bought. The six premium themes come together with All premium themes. Every theme keeps the same wire colours and symbols."),
 
             ("h2", "Ads"),
             ("ul", [
                 ("Ad breaks", "after every third Journey level from level 6, and after a Blitz round, never within two minutes of another ad. A short card comes first, with a Remove ads button."),
                 ("No banners.", "Nothing ever covers the board."),
-                ("Videos, only when you tap them:", "reveal a wire, skip a level, double a level's coins, double the Daily gift, play a past Daily, 15 more seconds once a Blitz round, and free coins."),
+                ("Videos, only when you tap them:", "reveal a wire, Start here when you have no hints, skip a level, play a past Daily, 15 more seconds once a Blitz round, and a free hint in the Shop."),
             ]),
 
             ("h2", "Where to find it"),
             ("ul", [
-                ("The Shop", "opens from Home's Shop tab or the coin counter. Offers holds the Starter bundle, Remove ads, coins, free coins and Restore purchases. Styles holds boards, wires and effects."),
-                ("During play,", "the Hint sheet, the skip offer, the level result and the Daily gift show their video and coin choices."),
+                ("The Shop", "opens from Home's Shop tab or the hints counter. Offers holds Remove ads, the hint packs, the free hint video, All premium themes and Restore purchases. Themes shows all nine themes and how each one is unlocked."),
+                ("During play,", "the Hint sheet and the skip offer show their hint and video choices."),
             ]),
 
             ("h2", "Restoring purchases"),
-            ("p", "Restore purchases is in the Shop's Offers tab and in Settings, under Account. It brings back Remove ads and the starter's Copper trace. Your coins and styles are kept in your cloud save."),
+            ("p", "Restore purchases is in the Shop's Offers tab and in Settings. It brings back Remove ads and All premium themes on a new phone or after a reinstall. Your hints, your earned themes and your progress are kept in your cloud save."),
         ],
     },
 

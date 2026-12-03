@@ -497,7 +497,10 @@ def how_to(g):
         if mod:
             parts.append(guide_cta(u(f"{s}/how-to-play/guide/"), mod.guide(asset_url), s))
         if s == "lumiwire":
-            parts.append("<h2>Stars</h2><ul>" + "".join(f"<li><strong>{n} stars.</strong> {e(t)}</li>" for n, t in g["stars"]) + "</ul>")
+            parts.append("<h2>Perfect</h2><ul>" + "".join(f"<li><strong>{e(h)}.</strong> {e(t)}</li>" for h, t in g["perfect"]) + "</ul>")
+            if g.get("shop_live", True):
+                parts.append(f"<h2>Hints</h2><p>{e(g['hints_from'])} A hint reveals one wire where it belongs; Start here, which shows the trickiest pair to begin with, is free once on every level.</p>")
+            parts.append("<h2>Themes</h2><p>A theme changes the whole look: the background, the board, the shape of the wires, the sockets, the buttons and the finish. Classic comes with the game. Beat the chapter 1, 2 and 3 bosses for Blueprint, Sketchbook and Circuit board; All premium themes, one purchase, unlocks Candy, Neon, Black and gold, Metro map, Pixel arcade and Woodshop. Every theme has a dark and a light side, and every pair keeps its colour and symbol. Pick one in the Shop&#8217;s Themes tab.</p>")
             parts.append("<h2>Three ways to play</h2>" + "".join(f"<h3>{e(n)}</h3><p>{e(t)}</p>" for n, t in g["modes"]))
             parts.append('<h2>The circuit tricks</h2><p>Each chapter adds one new idea, introduced on an easy board with a one-line tip.</p><div class="tablewrap"><table><thead><tr><th>Trick</th><th>Arrives</th><th>How it works</th></tr></thead><tbody>'
                          + "".join(f"<tr><td><strong>{e(n)}</strong></td><td>Level&nbsp;{lv}</td><td>{e(r)}</td></tr>" for n, ch, lv, r in g["obstacles"]) + "</tbody></table></div>")

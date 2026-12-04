@@ -147,15 +147,15 @@ PURCHASES = {
             ("table", ["Earn hints free", "Hints"], [
                 ["To start", "3"],
                 ["Finishing a world (once for each world)", "3"],
-                ["The first clear of each Hard level (every fifth level of a world)", "1"],
+                ["The first clear of each Hard level (every tenth level of a world)", "1"],
                 ["The first solve of each Daily", "1"],
                 ["A video, from the Out of hints box, up to 10 a day", "1"],
             ]),
             ("table", ["Spend hints on", "Hints"], [
                 ["A hint that shows where a piece goes", "1"],
-                ["Skipping the Journey level you're on, from the Pause menu (not the Daily or a replay)", "5"],
+                ["Skipping the Journey level you're on, from the Pause menu (not the Daily, a Challenge puzzle or a replay)", "5"],
             ]),
-            ("p", "When a piece is in the way, the hint that says so is free. Block styles change only how pieces look: every world you finish gives you one (World 10 gives two), and no style is sold."),
+            ("p", "When a piece is in the way, the hint that says so is free. Challenge puzzles give no hints, but the hints you have work there as usual. Block styles change only how pieces look: every second world you finish gives you one (Worlds 1, 3, 5 and so on), World 20 gives Donut, and no style is sold."),
 
             ("h2", "Ads"),
             ("ul", [

@@ -1,6 +1,8 @@
 """The words on the Shapelings website (build.py lays them out)."""
 
 UPDATED = "3 December 2026"          # terms and privacy (hints are the one currency, vc4)
+# The game pages below describe vc5 (4 December 2026): 800 levels in twenty worlds, a Hard level
+# every tenth, a difficulty chip on every puzzle, and the Challenge pack (196, open after World 4).
 DELETE_UPDATED = "3 December 2026"
 SUPPORT_EMAIL = "sriramgoparaju99@gmail.com"   # support@<domain> once the site has its own domain
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.shapelings.app"
@@ -9,12 +11,16 @@ APP_STORE_URL = ""                             # set on launch day (App Store Co
 FEATURES = [
     ("One answer, always reachable",
      "Every board was solved by a computer before it shipped, so there is always a way to fill it. No luck, no timer, no lives."),
-    ("Ten worlds, three grids",
-     "Squares, then triangles and hexagons, with hand-drawn animals and flowers to fill. Colour dots that only take their own colour, and pieces that turn. 300 levels: the first are small, and they get harder slowly."),
-    ("A new puzzle every day",
-     "One Daily puzzle, the same for everyone. Missed a day? Play it later; nothing is lost."),
+    ("Twenty worlds, three grids",
+     "800 levels in ten sweet places, two worlds each: Sugar Hills, Jelly Lagoon, Gumdrop Peaks, Toffee Triangles, Honeycomb Bay, Marshmallow Meadow, Caramel Canyon, Licorice Lake, Praline Plateau and Sugar Summit. Squares first, then triangles and hexagons with hand-drawn animals and flowers to fill, colour dots that take only their own colour, and pieces that turn."),
+    ("A gentle rhythm",
+     "Every ten levels go easy, easy, medium, then one Hard level. Each new idea starts with a few very easy levels, and every puzzle shows how hard it is."),
     ("Hints that show, not tell",
      "A hint lights up where one piece goes, or which piece is in the way, and the tray slides to that piece. You start with a few and earn more as you play: every world you finish gives you 3."),
+    ("The Challenge pack",
+     "Finish World 4 and 196 tough puzzles open, easiest first. Hints work as usual; earn a Challenge badge for every 25 you solve."),
+    ("A new puzzle every day",
+     "One Daily puzzle, the same for everyone. Missed a day? Play it later; nothing is lost."),
     ("Calm and fair",
      "Ads only between levels, never in the middle of a puzzle, and a video only when you choose one. Pay once to remove the ads between levels for good."),
     ("Easy to read",
@@ -25,17 +31,21 @@ RULES = [
     "Touch a piece anywhere in its slot in the tray and drag it onto the board. It snaps into place when it fits.",
     "Fill every empty cell of the shape. Pieces may not overlap or hang over the edge.",
     "Change your mind: drag a placed piece back to the tray, double-tap it (a turning piece goes back by dragging), or tap Undo.",
-    "Colour dots (from World 2) take only a piece of their own colour.",
-    "Pieces with the turn badge (from World 3) turn when you tap them.",
+    "Colour dots (from World 3) take only a piece of their own colour.",
+    "Pieces with the turn badge (from World 5) turn when you tap them.",
 ]
 
 FAQ = [
     ("I'm stuck on a level. What can I do?",
      "Tap Hint: it lights up where one piece goes, or the piece that is in the way, and the tray slides to show that piece. Out of hints? Watch a short video for one (up to 10 a day), buy a hint pack in the Shop, or skip a Journey level for 5 hints from the Pause menu."),
     ("Is every puzzle really solvable?",
-     "Yes. Every level and every Daily puzzle was solved by a computer before the app shipped, and the Hard levels were checked to have only a few solutions."),
+     "Yes. Every Journey level, Challenge puzzle and Daily puzzle was solved by a computer before the app shipped. A computer player who never looks ahead also tried every level, to sort it into Very easy, Easy, Medium or Hard."),
     ("How do I get more hints?",
-     "You start with 3. Finishing a world gives you 3 more and a new block style, the first clear of each Hard level and each Daily puzzle gives 1, and a short video gives 1 (up to 10 a day). Hint packs are in the Shop."),
+     "You start with 3. Finishing a world gives you 3 more (and every second world a new block style), the first clear of each Hard level and each Daily puzzle gives 1, and a short video gives 1 (up to 10 a day). Hint packs are in the Shop."),
+    ("What is the Challenge pack?",
+     "196 tough puzzles that open when you finish World 4, easiest first. Each one opens once you reach its world on the Journey. Hints work as usual, but there is no skip and no hint reward, and every 25 you solve earns a Challenge badge."),
+    ("I played an earlier version. Where is my progress?",
+     "It came with you. Levels you finished stay finished, and you carry on from the matching place in the twenty worlds, with your hints and block styles. Puzzles you solved that moved to the Challenge pack count there too."),
     ("Where is my progress saved?",
      "On your phone. There is no account and no cloud save, so progress does not move to a new phone, and it is lost if you uninstall the app or clear its data."),
     ("I bought Remove ads. How do I get it back on a new phone?",

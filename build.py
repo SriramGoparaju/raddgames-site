@@ -273,6 +273,43 @@ def carousel(g):
 
 
 # ---------------------------------------------------------------- studio pages
+
+# ---------------------------------------------------------------- where each game stands (home page)
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+
+
+def _and(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def _play_link(g):
+    return f'<a href="https://play.google.com/store/apps/details?id={g["play_id"]}" rel="noopener">Google Play</a>'
+
+
+def games_line():
+    """The line under "The games": which games are out on Google Play, and how many are in testing."""
+    live = [g for g in C.GAMES if g["play_live"]]
+    testing = [g for g in C.GAMES if not g["play_live"]]
+    if not live:
+        return f"Free to play · all {NUMBER_WORDS[len(testing)]} in testing now"
+    out = "Free to play · " + " · ".join(f'{e(g["name"])} is out now on {_play_link(g)}' for g in live)
+    if testing:
+        out += (" · the other one is in testing" if len(testing) == 1
+                else f" · the other {NUMBER_WORDS[len(testing)]} are in testing")
+    return out
+
+
+def testers_line():
+    """The testers panel: games out on Google Play first, then the ones a tester can join."""
+    live = [g for g in C.GAMES if g["play_live"]]
+    testing = [g for g in C.GAMES if not g["play_live"]]
+    out = " ".join(f'{e(g["name"])} is out now on {_play_link(g)}.' for g in live)
+    if testing:
+        who = f"All {NUMBER_WORDS[len(testing)]} games are" if not live else f'{e(_and([g["name"] for g in testing]))} {"is" if len(testing) == 1 else "are"}'
+        out = (out + " " if out else "") + f"{who} in closed testing on Android."
+    return out
+
+
 def home():
     slots = "".join(
         f'<a class="slot" href="{u(g["slug"] + "/")}" aria-label="{e(g["name"])}"><span class="float f{i}">{phone(g, g["hero_shot"], "", lazy=False)}</span></a>'
@@ -306,7 +343,7 @@ def home():
   </div>
 </div></section>
 <section class="section" id="games"><div class="wrap">
-  <div class="sec-head"><h2 class="h2">The games</h2><p>Free to play · all four in testing now</p></div>
+  <div class="sec-head"><h2 class="h2">The games</h2><p>{games_line()}</p></div>
   <div class="gcards">{"".join(cards)}</div>
 </div></section>
 <section class="section"><div class="wrap">
@@ -315,7 +352,7 @@ def home():
 </div></section>
 <section class="section"><div class="wrap duo">
   <div class="panel" data-reveal><h2 class="h3">Play before everyone else.</h2>
-    <p>All four games are in closed testing on Android. Send us the Gmail address you use on Google Play and we'll add you to the list. We use it for that and nothing else.</p>
+    <p>{testers_line()} Send us the Gmail address you use on Google Play and we'll add you to the list. We use it for that and nothing else.</p>
     <a class="btn" href="{tester_mail()}">Become a tester <span class="arr">→</span></a></div>
   <div class="panel" data-reveal><h2 class="h3">Say hello.</h2>
     <p>Questions, bugs, ideas, or a high score that needs a witness. One real person reads everything sent to {C.SUPPORT_EMAIL}.</p>
@@ -407,9 +444,8 @@ def not_found():
 # ---------------------------------------------------------------- game pages
 def tester_band(g):
     if g["play_live"]:
-        head, lead = f'Want new {g["name"]} versions early?', f'{g["name"]} is out on Google Play, and new versions go to testers first.'
-    else:
-        head, lead = f'Want to play {g["name"]} early?', f'{g["name"]} is in closed testing on Android.'
+        return ""   # out on Google Play: no "play early" band (Inkbloom since 2 December 2026)
+    head, lead = f'Want to play {g["name"]} early?', f'{g["name"]} is in closed testing on Android.'
     return f'''<section class="section"><div class="wrap"><div class="band">
   <div><h2 class="h3">{e(head)}</h2>
   <p>{e(lead)} Send us the Gmail address you use on Google Play and we'll add you to the list. We use it for that and nothing else.</p></div>

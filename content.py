@@ -3,7 +3,7 @@
 Keep every claim true to the build that is in players' hands. Each game's facts
 come from its own project: Inkbloom (Projects/inkbloom, docs/store-listing.md),
 Lumiwire (content_lumiwire.py, copied from lumiwire-site), Shapelings
-(content_shapelings.py, copied from shapelings-site) and Loopo (PLAN.md 16, build 10).
+(content_shapelings.py, copied from shapelings-site) and Loopo (its round 3 code, build 15).
 """
 import content_lumiwire as lw
 import content_shapelings as sh
@@ -22,7 +22,7 @@ LEGAL_REVISED = {
     "inkbloom": {"terms": "1 December 2026", "privacy": "1 December 2026"},
     "lumiwire": {"terms": "4 December 2026", "privacy": "4 December 2026", "delete-account": "4 December 2026"},
     "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
-    "loopo": {"terms": "1 December 2026", "privacy": "1 December 2026", "delete-account": "1 December 2026"},
+    "loopo": {"terms": "1 December 2026", "privacy": "4 December 2026", "delete-account": "1 December 2026"},   # 4 Dec: upgrades in the cloud backup (build 15)
 }
 
 
@@ -164,19 +164,19 @@ GAMES = [
         "full": "Loopo",
         "genre": "Bubble arcade",
         "tagline": "Draw a loop. Pop the bubbles.",
-        "blurb": "Bubbles drift across a sunny lagoon. Circle a group of one colour with your finger and they pop. "
-                 "Loop bigger groups to earn bombs, darts and colour-clearing powers.",
+        "blurb": "Bubbles rest on calm water. Loop a group of one colour and they pop. "
+                 "150 levels give you a number of loops, not a timer, with powers to earn and 18 obstacles to meet.",
         "goofy": "Lasso practice for people who don't own a horse.",
-        "facts": [("1", "finger is all you need"), ("3", "powers: Bomb, Colour, Dart"), ("2", "ways to play: Journey and Survival")],
+        "facts": [("1", "finger is all you need"), ("150", "levels in 15 ponds"), ("18", "obstacles, one at a time")],
         "status": "In the workshop",
         "status_note": "In closed testing on Android, and still changing. Pictures and rules here describe the current test build.",
         "play_id": "com.loopo.app", "play_live": False,
         "appstore_url": "", "appstore_live": False,
         "shots": [
-            ("screen-2", "Loop a group of one colour and it pops."),
-            ("screen-1", "Home: one big Play button."),
-            ("screen-4", "The Journey map."),
-            ("screen-3", "A level in play, with its goal at the top."),
+            ("screen-2", "Loop a group of one colour and it pops. Seven in one loop leave a Colour bubble."),
+            ("screen-1", "Home: one big Play button, and Survival underneath."),
+            ("screen-4", "The Journey map: 150 levels in 15 ponds, with chests along the way."),
+            ("screen-3", "A level in play: free 3 fish, with 7 loops to do it."),
         ],
         "hero_shot": "screen-2",
         "hero_shots": ("screen-1", "screen-2"),
@@ -184,42 +184,85 @@ GAMES = [
         "framed": True,
         "features": [
             ("One finger, one rule", "Draw a loop around bubbles of one colour. That's the whole game, and it's surprisingly hard to stop."),
-            ("Loops don't have to be neat", "End your line near where it started and the loop closes itself. Wobbly circles welcome."),
-            ("Big loops earn powers", "Catch a big group and it leaves a Bomb, a Dart or a Colour bubble on the water. Loop it when it will do the most good."),
-            ("A Journey to follow", "Levels on a map, each with its goal shown as a picture (later levels have two). Hearts refill while you're away."),
-            ("Survival for one more go", "No timer and no levels. Just keep the lagoon from filling up, and chase this week's best score."),
+            ("Calm water, no timer", "The bubbles rest and wait for you. Each level gives you a number of loops instead of a clock, so look before you draw."),
+            ("150 levels, 18 obstacles", "Fish to free, ice to crack, urchins to steer round, dark water and more, each brought in with a short demo. Every 20th level is a puffer fish boss."),
+            ("Powers and chain reactions", "Big loops earn a Dart, a Bomb, a Colour bubble or Lightning, and Paint turns up as you play. Loop powers together for a bigger blast. Four touching bubbles of one colour pop by themselves."),
+            ("Loops to spare fly as darts", "Meet the goal and every loop you have left becomes a dart across the board. On a first win they pay bonus coins, to spend in the Upgrades shop."),
+            ("Survival for one more go", "Endless and real time, on the same rules and with your upgrades. Keep the water under 30 bubbles, and chase this week's best score."),
             ("Ads when you choose", "Videos for a reward only play when you ask for one. A short ad may show between rounds, and one purchase removes those."),
         ],
         "rules": [
-            "Bubbles drift across the lagoon. Draw a loop around bubbles of one colour and lift your finger: they pop.",
-            "One colour per loop. If another colour is inside, nothing pops. There's no penalty, so just try again.",
+            "Bubbles rest on calm water. Draw a loop around bubbles of one colour and lift your finger: they pop.",
+            "One colour per loop. If another colour is inside, nothing pops and the loop costs nothing, so just try again.",
+            "Each level gives you a goal and a number of loops. Meet the goal before the loops run out; loops to spare earn more stars.",
             "A loop doesn't have to be neat. Finish close to where you started and it closes itself.",
-            "Bigger loops score more, and a big one leaves a power behind.",
-            "Never loop an urchin, the spiky one with the frown. It ends your run.",
+            "Draw a loop tight round its bubbles and it says PERFECT: that loop scores one and a half times the points. "
+            "In a level, points don't change your stars or coins; in Survival they are your score.",
+            "Big loops leave powers behind, and four bubbles of one colour that end up touching pop by themselves.",
+            "Never loop an urchin, the spiky one with the frown. In a level it costs two loops; in Survival it ends the run.",
         ],
         "powers": [
-            ("power-bomb", "Bomb", "Pops everything around it. Loop it where it sits, or drop one from your pocket."),
-            ("power-colour", "Colour", "Loop it together with one colour and every bubble of that colour pops, wherever it is."),
-            ("power-dart", "Dart", "Flies off and bounces around for three seconds, popping every plain bubble it touches."),
+            ("power-dart", "Dart", "Four bubbles of one colour in one loop leave one. Loop it and it flies off, bouncing round the board and popping the bubbles it touches."),
+            ("power-bomb", "Bomb", "Five in one loop leave one. It pops every bubble in its circle, whatever the colour, and breaks stone."),
+            ("power-colour", "Colour bubble", "Six in one loop leave one. Loop it with a colour and every bubble of that colour pops, wherever it is."),
+            ("power-lightning", "Lightning", "From level 9, seven in one loop leave it. It jumps through the nearest bubbles and pops each one."),
+            ("power-paint", "Paint", "From level 8, it turns up every few loops. Loop it with a colour and the bubbles around it turn that colour, ready for one big loop."),
         ],
+        "pocket": "In a level you use only the powers you earn there. Powers from chests, gifts and the Shop wait in your pocket for Survival: "
+                  "double-tap the water, or press pause, to use one, up to three a run. Upgrades, bought with coins, make every power stronger in both modes.",
         "extras": [
-            ("urchin", "Urchin", "Draw around it, never over it. Looping one ends the run."),
+            ("urchin", "Urchin", "Nothing pops it. In a level, a loop with an urchin inside pops nothing and costs two loops; in Survival it ends the run."),
             ("coin", "Gold", "A coin bubble. In Survival, catch it in any loop and it pays 3 coins."),
             ("key", "Key", "Carries on a Survival run that has just ended, with your score kept."),
-            ("star", "Stars", "Every Journey level gives up to three, for the goal and for your score."),
+            ("star", "Stars", "Every Journey level gives one to three. The more loops you have left when you meet the goal, the more stars."),
         ],
         "modes": [
-            ("Journey", "Levels on a map, grouped into ponds. Each level has a goal and a timer; from level 71 some have two goals. A failed level costs a heart, a win costs nothing, and hearts come back with time."),
-            ("Survival", "No timer. Bubbles keep coming and things speed up. If 30 bubbles crowd the lagoon for three seconds, the run is over. Your best score of the week goes on the Ranks board."),
+            ("Journey", "150 levels on a map, in 15 ponds of 10. Each level has a goal and a number of loops, with no timer, and every 20th is a puffer fish boss. "
+                        "Out of loops? Take +5 loops for coins or a video, or try again. A level you don't finish uses a heart; hearts come back with time."),
+            ("Survival", "Real time and endless, on the same rules, with your powers and upgrades. Bubbles keep coming and things speed up. "
+                         "If 30 bubbles crowd the water for three seconds, the run is over. Your best score of the week goes on the Ranks board."),
         ],
-        "pocket": "Powers from gifts, chests, videos and the Shop wait in your pocket. Double-tap the water, or press pause, to use one. You can use up to three in a run.",
+        "obstacles": [
+            ("Fish", 11, "Loop a fish bubble with others of its colour to set the fish free."),
+            ("Seaweed", 16, "Pop bubbles on or beside a patch to clear it."),
+            ("Puffer fish boss", 20, "Pop bubbles next to the puffer to take its number down, and get it to 0 before your loops run out. Every 20th level."),
+            ("Ice", 21, "The first loop cracks the ice. The next loop pops it."),
+            ("Stone", 26, "You can't loop a stone. Only a power can break it."),
+            ("Countdown bubble", 31, "It drops by 1 after each loop. At 0 it costs you 2 loops."),
+            ("Pearl clams", 36, "A clam opens every other loop. Pop bubbles beside an open clam to take its pearl."),
+            ("Urchins", 41, "Never loop round one: it costs 2 loops. Go past it."),
+            ("Nets", 46, "Your line stops at a net. Loop round the whole net instead."),
+            ("Thick seaweed", 51, "It needs two pops beside it to clear."),
+            ("Coral walls", 56, "A loop can't cross a coral wall. Loop on one side."),
+            ("Mystery bubbles", 61, "A ? bubble hides its colour until a bubble beside it pops."),
+            ("Geysers", 66, "After each loop a geyser adds a bubble of its colour."),
+            ("Whirlpools", 71, "After each loop a whirlpool turns, carrying its bubbles round."),
+            ("Moving water", 76, "After each loop the water moves bubbles one step along its arrows."),
+            ("Chained pairs", 81, "Loop both chained bubbles together to set them free."),
+            ("Shrinking walls", 86, "Every few loops the walls close in a little."),
+            ("Dark water", 91, "You only see colours near your last loop."),
+        ],
         "faq": [
             ("I drew a loop and nothing popped. Why?",
-             "A loop pops only when every bubble inside it is the same colour. If a bubble of another colour is inside, the loop flashes red and nothing pops. There's no penalty: draw again and leave the odd one out."),
+             "A loop pops only when every bubble inside it is the same colour. If a bubble of another colour is inside, the loop flashes red and nothing pops. "
+             "A loop that pops nothing costs no loop, so draw again and leave the odd one out. A loop across a coral wall, or round a hidden mystery bubble, does the same."),
+            ("Why am I back at level 1?",
+             "The Journey was rebuilt for build 15 (December 2026): 150 new levels on new rules, so every tester starts again at level 1. "
+             "Your coins, hearts, purchases and name are kept."),
+            ("What happens when I run out of loops?",
+             "The level stops. Take +5 loops for coins or by watching a video and carry on, or try again. A level you don't finish uses a heart."),
             ("How do hearts work?",
-             "You have five. A failed Journey level costs one, a win costs none, and one comes back every 30 minutes. Survival never uses hearts, so you can always play that while you wait."),
+             "You have five. A Journey level you don't finish uses one, a win costs none, and one comes back every 30 minutes. You can also buy a refill with coins. "
+             "Survival never uses hearts, so you can always play that while you wait."),
             ("What are the powers, and how do I get them?",
-             "Bomb, Colour and Dart. They sometimes float in by themselves, and a big loop leaves one on the water. Powers from gifts, chests, videos and the Shop wait in your pocket: double-tap the water or press pause to use one."),
+             "Dart, Bomb, Colour bubble, Lightning and Paint. In a level, a loop of 4 bubbles of one colour leaves a Dart, 5 a Bomb, 6 a Colour bubble and, from level 9, 7 Lightning; "
+             "from level 8, Paint turns up every few loops. The pops a power makes can earn one more. Powers from chests, gifts and the Shop wait in your pocket for Survival."),
+            ("What does PERFECT mean?",
+             "A loop drawn tight round the bubbles it pops (two or more) says PERFECT, and that loop scores one and a half times the points. "
+             "In the Journey your stars come from loops left, and coins from clears, stars and the win's darts, so points are just for fun there. "
+             "In Survival, points are your score for the Ranks board, and they pay coins: 1 for every 300, up to 15 a run with Gold."),
+            ("What are upgrades?",
+             "Five tracks in the Shop, bought with coins: Dart time, Bomb blast, Lightning, Paint and Colour bubble. Each step makes that power stronger in every level and in Survival."),
             ("Do I need an account?",
              "No. Loopo has no sign-up and no login. The game gives you an anonymous player ID so your progress can be backed up; the privacy policy has the details."),
             ("How do I delete my data?",

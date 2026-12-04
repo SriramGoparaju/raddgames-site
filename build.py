@@ -547,9 +547,14 @@ def how_to(g):
         if s == "loopo":
             def rows(items):
                 return '<div class="list">' + "".join(f'<div class="row">{img("loopo/" + k, "")}<p><b>{e(n)}.</b> {e(t)}</p></div>' for k, n, t in items) + "</div>"
-            parts.append("<h2>The three powers</h2>" + rows(g["powers"]) + f'<p style="margin-top:14px">{e(g["pocket"])}</p>')
+            count = {3: "three", 4: "four", 5: "five", 6: "six"}.get(len(g["powers"]), str(len(g["powers"])))
+            parts.append(f"<h2>The {count} powers</h2>" + rows(g["powers"]) + f'<p style="margin-top:14px">{e(g["pocket"])}</p>')
             parts.append("<h2>Also in the water</h2>" + rows(g["extras"]))
             parts.append("<h2>Two ways to play</h2>" + "".join(f"<h3>{e(n)}</h3><p>{e(t)}</p>" for n, t in g["modes"]))
+            if g.get("obstacles"):
+                parts.append(f'<h2>The {len(g["obstacles"])} obstacles</h2><p>Each one arrives on its own level with a “New!” card and a short demo.</p>'
+                             '<div class="tablewrap"><table><thead><tr><th>Obstacle</th><th>Arrives</th><th>How it works</th></tr></thead><tbody>'
+                             + "".join(f"<tr><td><strong>{e(n)}</strong></td><td>Level&nbsp;{lv}</td><td>{e(r)}</td></tr>" for n, lv, r in g["obstacles"]) + "</tbody></table></div>")
             parts.append(f'<p class="note">{e(g["status_note"])}</p>')
         parts.append(f'<p style="margin-top:26px">Still stuck? The <a href="{u(s + "/support/")}">support page</a> has the common questions.</p>')
         return prose_page(g, "how-to-play/", "\n".join(parts), f'How to play {g["name"]}: Radd Games', f'The rules of {g["name"]} in plain words: {g["tagline"]}')

@@ -1,6 +1,7 @@
 """The words on the Shapelings website (build.py lays them out)."""
 
-UPDATED = "3 December 2026"          # terms and privacy (hints are the one currency, vc4)
+UPDATED = "3 December 2026"          # terms (hints are the one currency, vc4)
+PRIVACY_UPDATED = "4 December 2026"  # privacy: the Challenge pack in the save and analytics (vc5)
 # The game pages below describe vc5 (4 December 2026): 800 levels in twenty worlds, a Hard level
 # every tenth, a difficulty chip on every puzzle, and the Challenge pack (196, open after World 4).
 DELETE_UPDATED = "3 December 2026"

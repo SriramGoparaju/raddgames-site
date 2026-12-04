@@ -156,7 +156,7 @@ GAMES = [
         "rules": sh.RULES,
         "faq": sh.FAQ,
         "delete_label": "Delete your data",
-        "legal_dates": {"privacy": sh.UPDATED, "terms": sh.UPDATED, "delete-account": sh.DELETE_UPDATED},
+        "legal_dates": {"privacy": sh.PRIVACY_UPDATED, "terms": sh.UPDATED, "delete-account": sh.DELETE_UPDATED},
     },
     {
         "slug": "loopo",

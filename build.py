@@ -585,7 +585,7 @@ def inkbloom_game(g, games, i):
 CTA_LINE = {"inkbloom": "A real puzzle solved in {n} pictures{t}, with the reason for every move.",
             "lumiwire": "A real level solved in {n} pictures{t}, with the reason for every wire.",
             "shapelings": "A real level solved in {n} pictures{t}, with the reason for every piece.",
-            "loopo": "A run played in {n} pictures{t}, with the thinking behind every loop."}
+            "loopo": "A level played in {n} pictures{t}, with the thinking behind every loop."}
 
 
 def other_guide(slug):

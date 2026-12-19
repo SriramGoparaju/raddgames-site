@@ -221,7 +221,7 @@ PURCHASES = {
 
             ("h2", "Ads"),
             ("ul", [
-                ("Between rounds:", "when you move on from the end of a Survival run, or from a level's result from level 6. At most every second round, two minutes apart, never in your first 90 seconds of play and never straight after a video."),
+                ("Between rounds:", "when you move on from the end of a Survival run, or from a level's result from level 10. At most every third round, three minutes apart, never in your first 90 seconds of play and never straight after a video."),
                 ("No banners.", "Nothing ever covers the water."),
                 ("Videos, only when you choose them:", "+5 loops on a level you're about to lose, carry on a Survival run, a heart when you're out, a free power from pause in Survival, double coins after a level or a run, a doubled Daily gift, and a free power once a day in the Shop."),
             ]),

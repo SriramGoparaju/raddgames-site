@@ -187,17 +187,17 @@ GAMES = [
             ("Calm water, no timer", "The bubbles rest and wait for you. Each level gives you a number of loops instead of a clock, so look before you draw."),
             ("150 levels, 18 obstacles", "Fish to free, ice to crack, urchins to steer round, dark water and more, each brought in with a short demo. Every 20th level is a puffer fish boss."),
             ("Powers and chain reactions", "Big loops earn a Dart, a Bomb, a Colour bubble or Lightning, and Paint turns up as you play. Loop powers together for a bigger blast. Four touching bubbles of one colour pop by themselves."),
-            ("Loops to spare fly as darts", "Meet the goal and every loop you have left becomes a dart across the board. On a first win they pay bonus coins, to spend in the Upgrades shop."),
+            ("Loops to spare fly as darts", "Meet the goal and every loop you have left becomes a dart across the board, adding to your score. On a first win they pay bonus coins, to spend in the Upgrades shop."),
             ("Survival for one more go", "Endless and real time, on the same rules and with your upgrades. Keep the water under 30 bubbles, and chase this week's best score."),
             ("Ads when you choose", "Videos for a reward only play when you ask for one. A short ad may show between rounds, and one purchase removes those."),
         ],
         "rules": [
             "Bubbles rest on calm water. Draw a loop around bubbles of one colour and lift your finger: they pop.",
             "One colour per loop. If another colour is inside, nothing pops and the loop costs nothing, so just try again.",
-            "Each level gives you a goal and a number of loops. Meet the goal before the loops run out; loops to spare earn more stars.",
+            "Each level gives you a goal and a number of loops. Meet the goal before the loops run out for one star; a higher score earns two or three.",
             "A loop doesn't have to be neat. Finish close to where you started and it closes itself.",
             "Draw a loop tight round its bubbles and it says PERFECT: that loop scores one and a half times the points. "
-            "In a level, points don't change your stars or coins; in Survival they are your score.",
+            "In a level, points decide your stars; in Survival they are your score.",
             "Big loops leave powers behind, and four bubbles of one colour that end up touching pop by themselves.",
             "Never loop an urchin, the spiky one with the frown. In a level it costs two loops; in Survival it ends the run.",
         ],
@@ -214,7 +214,7 @@ GAMES = [
             ("urchin", "Urchin", "Nothing pops it. In a level, a loop with an urchin inside pops nothing and costs two loops; in Survival it ends the run."),
             ("coin", "Gold", "A coin bubble. In Survival, catch it in any loop and it pays 3 coins."),
             ("key", "Key", "Carries on a Survival run that has just ended, with your score kept."),
-            ("star", "Stars", "Every Journey level gives one to three. The more loops you have left when you meet the goal, the more stars."),
+            ("star", "Stars", "Every Journey level gives one to three. Meet the goal for one; reach the level's two score lines for two and three. The lines are on the card before you play and on a thin bar at the top. Loops you have left fly as darts and add to your score."),
         ],
         "modes": [
             ("Journey", "150 levels on a map, in 15 ponds of 10. Each level has a goal and a number of loops, with no timer, and every 20th is a puffer fish boss. "
@@ -259,7 +259,7 @@ GAMES = [
              "from level 8, Paint turns up every few loops. The pops a power makes can earn one more. Powers from chests, gifts and the Shop wait in your pocket for Survival."),
             ("What does PERFECT mean?",
              "A loop drawn tight round the bubbles it pops (two or more) says PERFECT, and that loop scores one and a half times the points. "
-             "In the Journey your stars come from loops left, and coins from clears, stars and the win's darts, so points are just for fun there. "
+             "In the Journey, points decide your stars: meet the goal for one, and reach the level's two score lines for two and three. Coins come from clears, new stars and the win's darts. "
              "In Survival, points are your score for the Ranks board, and they pay coins: 1 for every 300, up to 15 a run with Gold."),
             ("What are upgrades?",
              "Five tracks in the Shop, bought with coins: Dart time, Bomb blast, Lightning, Paint and Colour bubble. Each step makes that power stronger in every level and in Survival."),

@@ -6,7 +6,8 @@
 SUPPORT_EMAIL = "sriramgoparaju99@gmail.com"   # support@<domain> once the domain and Email Routing exist
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.lumiwire.app"
 APP_STORE_URL = ""                             # set on launch day (App Store Connect app id)
-UPDATED = "4 December 2026"                   # "Last updated" on the legal pages
+UPDATED = "21 December 2026"                  # "Last updated" on the privacy policy and the terms (vc12)
+DELETE_UPDATED = "4 December 2026"            # the delete page has not changed since
 
 # Ads and purchases arrived with Phase 10 (Alpha versionCode 4, 14 Nov); since vc9 the Shop
 # sells hint packs, Remove Ads and All premium themes. False would bring back the
@@ -15,16 +16,16 @@ SHOP_LIVE = True
 
 FEATURES = [
     ("One answer, always", "Every board is proven by a solver to have exactly one solution, with every obstacle in place. Nothing is hidden and nothing is random, so careful thinking always gets you there."),
-    ("Ten chapters, nine new ideas", "Dead chips, cut traces, fuses, relays, soldered traces, bridges, vias, wrap-around edges and keyed cells, each introduced gently on an easy board with a one-line tip. The last chapter puts them all together."),
+    ("Fifteen chapters, nine new ideas", "Dead chips, cut traces, fuses, relays, soldered traces, bridges, vias, wrap-around edges and keyed cells, each introduced gently on an easy board with a one-line tip. The later chapters mix them into harder boards, with an easier level after every hard one."),
     ("Perfect, not speed", "Join every wire without redrawing one and the level is Perfect. While a wire is still loose you can lift your finger, back up or start again freely. In the Journey the clock never counts."),
     ("Hints you collect", "A hint reveals one wire where it belongs. You collect them from the Daily, from chapter bosses, from the Daily gift and from short videos you choose to watch, and the Shop has hint packs. Start here, which shows where to begin, is free once on every level."),
-    ("Nine themes", "A theme changes the whole look: the background, the board, the shape of the wires, the sockets, the buttons and the finish. Beat the first three chapter bosses for Blueprint, Sketchbook and Circuit board; one purchase unlocks Candy, Neon, Black and gold, Metro map, Pixel arcade and Woodshop."),
+    ("Nine themes", "A theme changes the whole look: the background, the board, the shape of the wires, the sockets, the buttons and the finish. Beat the first three chapter bosses for Blueprint, Sketchbook and Circuit board; one purchase unlocks Candy, Neon, Gilt, Metro map, Arcade and Woodshop."),
     ("A Daily that doesn't nag", "One board a day, the same for everyone, with a leaderboard if you want it. No streak counter on the home screen, and nothing lost for missing a day."),
     ("Blitz when you have a minute", "Sixty seconds of tiny boards. A board finished without redrawing a joined wire adds two seconds. Daily and weekly leaderboards for the competitive."),
     ("Easy on the eyes", "Classic is deep midnight blue in the dark and white and gold in the light. Every pair has a symbol as well as a colour, the colours are tuned to stay distinct for colour-blind players, and the biggest boards use the full width of your screen."),
     ("Plays offline", "Everything plays without a connection. Your results go up to the leaderboards when you're back online."),
 ] + ([
-    ("Ads that wait their turn", "Never in the middle of a board: a short Ad break every third level from level 6, and Remove Ads, once, to end them. Other ads play only when you ask for one."),
+    ("Ads that wait their turn", "Never in the middle of a board: a short Ad break between levels, at most one every two minutes and none before level 6, and Remove Ads, once, to end them. Other ads play only when you ask for one."),
 ] if SHOP_LIVE else [
     ("No sign-up", "No account to make and no email to give. Open it and play."),
 ])
@@ -76,10 +77,10 @@ PERFECT = [
 ]
 
 # Hints (src/economy/constants.ts): where they come from, for How to play and the FAQ.
-HINTS_FROM = "You start with 5 hints. Solving the Daily for the first time each day gives 1, beating a chapter boss for the first time gives 2, the Daily gift gives 1 on the third and 2 on the seventh day of its week, and coming back after three days away gives 2. While you hold fewer than 10, a short video you choose to watch gives 1, up to three times a day. The Shop sells packs of 5, 20 and 100."
+HINTS_FROM = "You start with 5 hints. Solving the Daily for the first time each day gives 1, beating a chapter boss for the first time gives 2, the Daily gift gives 1 every day you play and 2 on the seventh day in a row, and coming back after three days away gives 2. While you hold fewer than 10, a short video you choose to watch gives 1, up to three times a day. The Shop sells packs of 5, 20 and 100."
 
 MODES = [
-    ("Journey", "The main road: 500 levels in ten chapters. Levels climb gently, every sixth one is a Challenge, and each chapter ends with a boss."),
+    ("Journey", "The main road: 750 levels in fifteen chapters. Levels climb gently, every sixth one is a Challenge, and each chapter ends with a boss."),
     ("Daily", "One board a day for everyone, new at 00:00 UTC, using only obstacles you have already met. Your first solve of the day gives a hint. The timer stays hidden unless you switch it on; your time goes to the Daily leaderboard. Past days wait in the calendar."),
     ("Blitz", "Opens after Journey level 10. Solve as many tiny boards as you can in 60 seconds: 4×4, then 5×5, then 6×6. A board finished without redrawing a joined wire adds two seconds. Everyone gets the same boards each day."),
 ]
@@ -95,6 +96,11 @@ CHAPTERS = [
     ("Nebula", 351, 400, "vias and wrap-around edges"),
     ("Cryo Lab", 401, 450, "keyed cells, on boards up to 12×12 that use the full width of the screen"),
     ("Singularity", 451, 500, "everything together, on the biggest boards"),
+    ("Overclock", 501, 550, "fuses, keyed cells and cut traces, with more to work out on every board"),
+    ("Dark Fibre", 551, 600, "vias, wrap-around edges and keyed cells"),
+    ("Reactor", 601, 650, "bridges, soldered traces and cut traces"),
+    ("Lattice", 651, 700, "keyed cells, bridges and vias"),
+    ("Event Horizon", 701, 750, "everything together, and the hardest thinking in the game"),
 ]
 
 FAQ = [
@@ -109,13 +115,13 @@ FAQ = [
 ] + ([
     ("Where do hints come from?", HINTS_FROM),
     ("What are themes?",
-     "A theme changes the whole look of the game: the background, the board, the shape of the wires, the sockets, the buttons and the effect when a board is finished. Classic comes with the game. Beat the chapter 1, 2 and 3 bosses to earn Blueprint, Sketchbook and Circuit board. One purchase, All premium themes, unlocks the other six: Candy, Neon, Black and gold, Metro map, Pixel arcade and Woodshop. Every theme has a dark and a light side, and every pair keeps its colour and symbol. Change theme in the Shop's Themes tab."),
+     "A theme changes the whole look of the game: the background, the board, the shape of the wires, the sockets, the buttons and the effect when a board is finished. Classic comes with the game. Beat the chapter 1, 2 and 3 bosses to earn Blueprint, Sketchbook and Circuit board. One purchase, All premium themes, unlocks the other six: Candy, Neon, Gilt, Metro map, Arcade and Woodshop. Every theme has a dark and a light side, and every pair keeps its colour and symbol. Change theme in the Shop's Themes tab."),
 ] if SHOP_LIVE else []) + [
     ("When does the Daily puzzle change?",
      "At 00:00 UTC (5:30 am in India), with the same board for everyone. It only uses obstacles you have already met in the Journey. The timer is hidden unless you switch it on in the pause menu, but your time still goes to the Daily leaderboard. Solve it on days in a row and the result says how many; nothing happens if you miss a day. Past days are in the calendar"
      + (", for a hint or a short video." if SHOP_LIVE else ".")),
     ("How does Blitz work?",
-     "Blitz opens after Journey level 10. You have 60 seconds to solve as many tiny boards as you can: 4×4 at first, then 5×5, then 6×6. A board drawn with every wire in one stroke adds 2 seconds. Everyone gets the same boards on the same day, so the leaderboards are fair."
+     "Blitz opens after Journey level 10. You have 60 seconds to solve as many tiny boards as you can: 4×4 at first, then 5×5, then 6×6. A board finished without redrawing a joined wire adds 2 seconds. Everyone gets the same boards on the same day, so the leaderboards are fair."
      + (" Once a round, you can add 15 seconds by watching a short ad." if SHOP_LIVE else "")),
     ("How do the leaderboards work?",
      "There are three: today's Daily (fastest time), Blitz today (most boards, then fastest) and Blitz week (your best Blitz score of each day, added up). A result goes up only when it beats your own best, and you see the top 100 and your own place. You appear under a display name: a random one, like \"Copper Fox\", until you change it in Settings → Display name (up to 16 characters)."),
@@ -128,7 +134,7 @@ FAQ = [
      "Settings → Reset progress starts the Journey over, on your phone and in your cloud save: levels and Perfect marks go back to the beginning. Your Daily and Blitz records stay. It asks twice, and it can't be undone."),
 ] + ([
     ("Will an ad interrupt a board?",
-     "Never. Ads come between levels: an Ad break after every third Journey level from level 6 (or after a Blitz round), with a short card first, and never within two minutes of another ad. Every other ad plays only when you ask for one: for a hint, a skip, a past Daily or extra Blitz time. Remove Ads, a one-time purchase, ends the Ad breaks; the ads you choose stay available."),
+     "Never. Ads come between levels: an Ad break at the end of a Journey level from level 6 (or after a Blitz round), with a short card first, and never within two minutes of another ad or of opening the game. Every other ad plays only when you ask for one: for a hint, a skip, a past Daily or extra Blitz time. Remove Ads, a one-time purchase, ends the Ad breaks; the ads you choose stay available."),
     ("How do I restore a purchase?",
      "Open the Shop or Settings and tap Restore purchases, on a phone signed in to the same Google Play or App Store account you bought with. Remove Ads and All premium themes come back. Hint packs are added when you buy them, so restoring doesn't add them again."),
     ("How do I change my ad privacy choices?",

@@ -20,7 +20,7 @@ MOVED = "26 November 2026"                # the day the legal pages moved to rad
 # Legal pages revised after the move, to match the apps (approved 1 December 2026: _command-post/projects/legal-updates-2026-12-01.md). The end note on each page says so.
 LEGAL_REVISED = {
     "inkbloom": {"terms": "1 December 2026", "privacy": "1 December 2026"},
-    "lumiwire": {"terms": "4 December 2026", "privacy": "4 December 2026", "delete-account": "4 December 2026"},
+    "lumiwire": {"terms": "21 December 2026", "privacy": "21 December 2026", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12)
     "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
     "loopo": {"terms": "1 December 2026", "privacy": "4 December 2026", "delete-account": "1 December 2026"},   # 4 Dec: upgrades in the cloud backup (build 15)
 }
@@ -95,7 +95,7 @@ GAMES = [
         "blurb": "A calm circuit puzzle. Drag a wire from each socket to its twin, never cross another wire, and cover every cell. "
                  "Every board has exactly one answer, so careful thinking always gets you there.",
         "goofy": "Like untangling your earphones, except this time you win.",
-        "facts": [("500", "levels in ten chapters"), ("1", "answer for every board"), ("60", "seconds in a Blitz round")],
+        "facts": [("750", "levels in fifteen chapters"), ("1", "answer for every board"), ("60", "seconds in a Blitz round")],
         "status": "Coming soon",
         "status_note": "In closed testing on Android. iPhone to follow.",
         "play_id": "com.lumiwire.app", "play_live": False,
@@ -104,7 +104,7 @@ GAMES = [
             ("screen-1", "Join every pair. Cross nothing."),
             ("screen-3", "No joined wire redrawn? That's Perfect."),
             ("screen-2", "The Daily puzzle, in Classic's light mode."),
-            ("screen-4", "500 levels in ten chapters."),
+            ("screen-4", "750 levels in fifteen chapters."),
             ("screen-5", "Nine themes: three to earn, six in one pack."),
             ("screen-6", "Neon, one of the six premium themes."),
             ("screen-7", "Blueprint: beat the chapter 1 boss to earn it."),
@@ -123,7 +123,7 @@ GAMES = [
         "chapters": lw.CHAPTERS,
         "faq": lw.FAQ,
         "delete_label": "Delete your account",
-        "legal_dates": {"privacy": lw.UPDATED, "terms": lw.UPDATED, "delete-account": lw.UPDATED},
+        "legal_dates": {"privacy": lw.UPDATED, "terms": lw.UPDATED, "delete-account": lw.DELETE_UPDATED},
         "shop_live": lw.SHOP_LIVE,
     },
     {

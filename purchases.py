@@ -85,11 +85,11 @@ PURCHASES = {
             ("h2", "What you can buy"),
             ("table", ["What", "How you pay", "What you get"], [
                 ["Remove ads", "One payment, yours to keep.",
-                 "No more Ad breaks, after Journey levels or after Blitz rounds. Videos you choose stay. It also lets you skip a stuck level for 2 hints instead of a video."],
+                 "No more Ad breaks, after Journey levels or after Blitz rounds. Videos you choose stay."],
                 ["Hint packs", "5, 20 or 100 hints. Buy them as often as you like.",
                  "Hints to spend while you play."],
                 ["All premium themes", "One payment, yours to keep.",
-                 "Six themes: Candy, Neon, Black and gold, Metro map, Pixel arcade and Woodshop. Each has a dark and a light look."],
+                 "Six themes: Candy, Neon, Gilt, Metro map, Arcade and Woodshop. Each has a dark and a light look."],
             ]),
 
             ("h2", "Hints"),
@@ -97,15 +97,15 @@ PURCHASES = {
             ("table", ["Collect them free", "Hints"], [
                 ["Solving today's Daily puzzle, once a day", "1"],
                 ["Beating a chapter's boss for the first time (the first three bosses also give a theme)", "2"],
-                ["The Daily gift: day 3 and day 7 of seven days in a row (a missed day starts it again)", "1 and 2"],
+                ["The Daily gift: every day you play, seven days in a row (a missed day starts it again)", "1 a day, 2 on day 7"],
                 ["Welcome back, after three days or more away", "2"],
                 ["A video in the Shop, three times a day, while you hold fewer than 10 hints", "1"],
             ]),
             ("table", ["Spend them on", "Hints"], [
                 ["Reveal a wire (or watch a video). The level can then no longer be Perfect.", "1"],
                 ["Start here: shows the trickiest pair to begin with. Free once on every level, and a Perfect is still possible.", "1"],
-                ["Skip a level you've been stuck on for three minutes: a video for everyone, or hints with Remove ads. Bosses can't be skipped.", "2"],
-                ["Play a past Daily (or watch a video)", "1"],
+                ["Skip a level you've been stuck on for three minutes (or watch a video). Bosses can't be skipped.", "2"],
+                ["Open a past Daily, once for each day (or watch a video)", "1"],
             ]),
             ("p", "When you have no hints, Reveal and Start here offer a video instead, so you are never stuck."),
 
@@ -114,7 +114,7 @@ PURCHASES = {
 
             ("h2", "Ads"),
             ("ul", [
-                ("Ad breaks", "after every third Journey level from level 6, and after a Blitz round, never within two minutes of another ad. A short card comes first, with a Remove ads button."),
+                ("Ad breaks", "at the end of a Journey level from level 6, and after a Blitz round, never within two minutes of another ad or of opening the game. A short card comes first, with a Remove ads button."),
                 ("No banners.", "Nothing ever covers the board."),
                 ("Videos, only when you tap them:", "reveal a wire, Start here when you have no hints, skip a level, play a past Daily, 15 more seconds once a Blitz round, and a free hint in the Shop."),
             ]),

@@ -138,6 +138,8 @@ PHONE_GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" wid
 
 
 def store_buttons(g):
+    if not g["play_live"] and not in_testing(g):
+        return ""   # its first test has not opened: nothing about the stores yet
     out = []
     if g["play_live"]:
         out.append(f'<a class="store" href="https://play.google.com/store/apps/details?id={g["play_id"]}" rel="noopener">{PLAY_GLYPH}<small>Get it on</small><b>Google Play</b></a>')
@@ -286,27 +288,42 @@ def _play_link(g):
     return f'<a href="https://play.google.com/store/apps/details?id={g["play_id"]}" rel="noopener">Google Play</a>'
 
 
+def in_testing(g):
+    """In closed testing on Android: not out yet, and its test is open ("in_testing": False until then)."""
+    return not g["play_live"] and g.get("in_testing", True)
+
+
+def in_workshop():
+    """The games whose first test has not opened yet."""
+    return [g for g in C.GAMES if not g["play_live"] and not in_testing(g)]
+
+
 def games_line():
-    """The line under "The games": which games are out on Google Play, and how many are in testing."""
+    """The line under "The games": which games are out on Google Play, how many are in testing, and what comes next."""
     live = [g for g in C.GAMES if g["play_live"]]
-    testing = [g for g in C.GAMES if not g["play_live"]]
+    testing = [g for g in C.GAMES if in_testing(g)]
+    coming = in_workshop()
     if not live:
         return f"Free to play · all {NUMBER_WORDS[len(testing)]} in testing now"
     out = "Free to play · " + " · ".join(f'{e(g["name"])} is out now on {_play_link(g)}' for g in live)
     if testing:
-        out += (" · the other one is in testing" if len(testing) == 1
-                else f" · the other {NUMBER_WORDS[len(testing)]} are in testing")
+        others = "" if coming else "the other "   # "the other three" only when those are all the rest
+        out += f' · {others}{NUMBER_WORDS[len(testing)]} {"is" if len(testing) == 1 else "are"} in testing'
+    if coming:
+        out += f' · {e(_and([g["name"] for g in coming]))} {"comes" if len(coming) == 1 else "come"} next'
     return out
 
 
 def testers_line():
     """The testers panel: games out on Google Play first, then the ones a tester can join."""
     live = [g for g in C.GAMES if g["play_live"]]
-    testing = [g for g in C.GAMES if not g["play_live"]]
+    testing = [g for g in C.GAMES if in_testing(g)]
     out = " ".join(f'{e(g["name"])} is out now on {_play_link(g)}.' for g in live)
     if testing:
         who = f"All {NUMBER_WORDS[len(testing)]} games are" if not live else f'{e(_and([g["name"] for g in testing]))} {"is" if len(testing) == 1 else "are"}'
         out = (out + " " if out else "") + f"{who} in closed testing on Android."
+    for g in in_workshop():
+        out += f' {e(g["name"])}\'s first test comes next.'
     return out
 
 
@@ -332,7 +349,7 @@ def home():
     promises = "".join(f'<div class="promise" data-reveal><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in C.HOUSE_RULES)
     body = f'''<section class="hero"><div class="wrap">
   <div class="hero-copy">
-    <p class="eyebrow rise">Four small games · one tiny studio</p>
+    <p class="eyebrow rise">{NUMBER_WORDS[len(C.GAMES)].capitalize()} small games · one tiny studio</p>
     <h1 class="display rise r2">Small games. Big <em>“one more go”</em> energy.</h1>
     <p class="lede rise r3">Radd Games is a tiny studio making puzzle games for phones. No sign-ups, no ads in the middle of a puzzle, and nothing that needs a manual.</p>
     <div class="actions rise r4"><a class="btn" href="#games">Meet the games</a><a class="btn ghost" href="{tester_mail()}">Become a tester</a></div>
@@ -362,7 +379,7 @@ def home():
           "logo": C.SITE_ORIGIN + "/icon-512.png", "email": C.SUPPORT_EMAIL,
           "founder": {"@type": "Person", "name": C.ALIAS}}
     return dict(title="Radd Games: small puzzle games with big “one more go” energy",
-                desc="Radd Games makes calm, clever puzzle games for phones: Inkbloom, Lumiwire, Shapelings and Loopo. No sign-ups and no ads in the middle of a puzzle.",
+                desc="Radd Games makes calm, clever puzzle games for phones: Inkbloom, Lumiwire, Shapelings and Loopo. And a cartoon space shooter: Rocketoon. No sign-ups and no ads in the middle of a puzzle.",
                 body=body, nav="games", ld=ld)
 
 
@@ -389,7 +406,7 @@ def support_hub():
   <a class="btn" href="{mailto("Support")}">{C.SUPPORT_EMAIL}</a></div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><h2 class="h2">Your data</h2><p>Every game has its own privacy policy and its own way to delete what it stores.</p></div>
   <div class="datas">{datas}</div></div></section>'''
-    return dict(title="Support: Radd Games", desc=f"Help with Inkbloom, Lumiwire, Shapelings and Loopo. Common questions for each game, and how to reach us: {C.SUPPORT_EMAIL}.",
+    return dict(title="Support: Radd Games", desc=f"Help with {_and([g['name'] for g in C.GAMES])}. Common questions for each game, and how to reach us: {C.SUPPORT_EMAIL}.",
                 body=body, nav="support")
 
 
@@ -445,7 +462,8 @@ def not_found():
 def tester_band(g):
     if g["play_live"]:
         return ""   # out on Google Play: no "play early" band (Inkbloom since 2 December 2026)
-    head, lead = f'Want to play {g["name"]} early?', f'{g["name"]} is in closed testing on Android.'
+    head, lead = f'Want to play {g["name"]} early?', (f'{g["name"]} is in closed testing on Android.' if in_testing(g)
+                                                      else f'The first closed test of {g["name"]} on Android is being prepared.')
     return f'''<section class="section"><div class="wrap"><div class="band">
   <div><h2 class="h3">{e(head)}</h2>
   <p>{e(lead)} Send us the Gmail address you use on Google Play and we'll add you to the list. We use it for that and nothing else.</p></div>
@@ -453,11 +471,17 @@ def tester_band(g):
 </div></div></section>'''
 
 
+def sells(g):
+    """False for a game with nothing to buy (purchases.py: "sells": False)."""
+    return P.PURCHASES[g["slug"]].get("sells", True)
+
+
 def link_cards(g):
     s = g["slug"]
-    items = [("how-to-play/", "How to play", "The rules, in plain words."), ("purchases/", "Purchases", "What you can buy, and what it does."),
+    buys = "What you can buy, and what it does." if sells(g) else "Nothing to buy. What credits and keys are for."
+    items = [("how-to-play/", "How to play", "The rules, in plain words."), ("purchases/", "Purchases", buys),
              ("support/", "Support", "Common questions, and how to reach us."),
-             ("privacy/", "Privacy policy", "What the game collects, and why."), ("terms/", "Terms of use", "The agreement for playing."),
+             ("privacy/", "Privacy policy", "What the game collects, and why." if sells(g) else "What the game saves, and where."), ("terms/", "Terms of use", "The agreement for playing."),
              ("delete-account/", delete_label(g), "Remove what the game stores about you.")]
     return '<div class="links">' + "".join(f'<a href="{u(s + "/" + t)}"><b>{e(a)}</b><span>{e(b)}</span></a>' for t, a, b in items) + "</div>"
 
@@ -555,6 +579,14 @@ def how_to(g):
                 parts.append(f'<h2>The {len(g["obstacles"])} obstacles</h2><p>Each one arrives on its own level with a “New!” card and a short demo.</p>'
                              '<div class="tablewrap"><table><thead><tr><th>Obstacle</th><th>Arrives</th><th>How it works</th></tr></thead><tbody>'
                              + "".join(f"<tr><td><strong>{e(n)}</strong></td><td>Level&nbsp;{lv}</td><td>{e(r)}</td></tr>" for n, lv, r in g["obstacles"]) + "</tbody></table></div>")
+            parts.append(f'<p class="note">{e(g["status_note"])}</p>')
+        if s == "rocketoon":
+            def points(items):
+                return "<ul>" + "".join(f"<li><strong>{e(n)}.</strong> {e(t)}</li>" for n, t in items) + "</ul>"
+            parts.append("<h2>The five powers</h2>" + points(g["powers"]))
+            parts.append('<h2>The six ships</h2><div class="tablewrap"><table><thead><tr><th>Ship</th><th>Good at</th><th>Not so good at</th></tr></thead><tbody>'
+                         + "".join(f"<tr><td><strong>{e(n)}</strong></td><td>{e(a)}</td><td>{e(b)}</td></tr>" for n, a, b in g["ships"]) + "</tbody></table></div>")
+            parts.append("<h2>Credits, missions and keys</h2>" + points(g["extras"]))
             parts.append(f'<p class="note">{e(g["status_note"])}</p>')
         parts.append(f'<p style="margin-top:26px">Still stuck? The <a href="{u(s + "/support/")}">support page</a> has the common questions.</p>')
         return prose_page(g, "how-to-play/", "\n".join(parts), f'How to play {g["name"]}: Radd Games', f'The rules of {g["name"]} in plain words: {g["tagline"]}')
@@ -697,6 +729,12 @@ def purchases_page(g):
     def build():
         s = g["slug"]
         d = P.PURCHASES[s]
+        if not sells(g):
+            inner = f"""<h1>Purchases in {e(g["name"])}</h1>
+<p class="lede">{e(d["lede"])}</p>
+{purchase_blocks(d["blocks"])}
+<p>Questions? The <a href="{u(s + "/support/")}">support page</a> has the common ones, and how to reach us.</p>"""
+            return prose_page(g, "purchases/", inner, f'Purchases in {g["name"]}: nothing to buy: Radd Games', d["lede"])
         good = "".join(f"<li><strong>{e(a)}.</strong> {e(t)}</li>" for a, t in P.GOOD_TO_KNOW)
         inner = f"""<h1>Purchases in {e(g["name"])}</h1>
 <p class="lede">{e(d["lede"])}</p>
@@ -725,7 +763,7 @@ def support(g):
 {faq}
 <h2>Your data</h2>
 <p>Read the <a href="{u(s + "/privacy/")}">privacy policy</a> and the <a href="{u(s + "/terms/")}">terms of use</a>. To remove what the game stores about you, see <a href="{u(s + "/delete-account/")}">{e(delete_label(g).lower())}</a>.</p>'''
-        return prose_page(g, "support/", inner, f'{g["name"]} support: Radd Games', f'Help with {g["name"]}: common questions, purchases, your data, and how to contact us at {C.SUPPORT_EMAIL}.')
+        return prose_page(g, "support/", inner, f'{g["name"]} support: Radd Games', f'Help with {g["name"]}: common questions, {"purchases, " if sells(g) else ""}your data, and how to contact us at {C.SUPPORT_EMAIL}.')
     return build
 
 
@@ -743,12 +781,14 @@ def legal(g, name):
             b = b.replace(k, v)
         assert "{{" not in b, (s, name, re.findall(r"\{\{[^}]*\}\}", b))
         revised = C.LEGAL_REVISED.get(s, {}).get(name)
-        b += (f'\n<p class="moved">This page moved to raddgames.com on {C.MOVED}, when only the contact address and the publisher\'s name (Radd) changed.'
-              + (f' It was updated on {revised} to match the app.' if revised else '') + '</p>')
+        if g.get("legal_moved", True):
+            b += (f'\n<p class="moved">This page moved to raddgames.com on {C.MOVED}, when only the contact address and the publisher\'s name (Radd) changed.'
+                  + (f' It was updated on {revised} to match the app.' if revised else '') + '</p>')
         label = {"privacy": "privacy policy", "terms": "terms of use", "delete-account": delete_label(g).lower()}[name]
         descs = {"privacy": f'What {g["name"]} collects, why, who handles it, and what you can do about it.',
                  "terms": f'The terms for using {g["name"]}.',
-                 "delete-account": f'How to delete what {g["name"]} stores about you, what is removed, and what is kept.'}
+                 "delete-account": f'How to delete what {g["name"]} stores about you, what is removed, and what is kept.',
+                 **g.get("legal_descs", {})}
         title = f'{g["name"]} {label}: Radd Games' if name != "delete-account" else f'{delete_label(g)} in {g["name"]}: Radd Games'
         return prose_page(g, name + "/", b.strip(), title, descs[name])
     return build

@@ -3,10 +3,12 @@
 One page per game at /<game>/purchases/. Every fact here was read from the game's own code on
 27 November 2026 (Inkbloom: packages/monetize and apps/mobile/src/features; Lumiwire: src/economy,
 src/services/iap.ts, src/state/adRules.ts, read again for vc9 on 4 December 2026; Shapelings: src/config, src/engine/economy;
-Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts). Prices are not listed:
+Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts; Rocketoon, read on 25 December 2026: src/content). Prices are not listed:
 the stores set them, in each country's currency, and show them before anyone pays.
 
 When a game's shop changes, change its block here, build, push.
+
+A game that sells nothing has "sells": False: its page leaves out the notes about store prices and refunds.
 
 Block kinds:
   ("h2", text)                         a heading
@@ -236,6 +238,31 @@ PURCHASES = {
 
             ("h2", "Restoring purchases"),
             ("p", "Restore purchases is in Settings, under Account, and on the Shop's Skins, lives and restore page. It brings back No ads, the three skins and the starter pack (whose coins and powers aren't paid twice)."),
+        ],
+    },
+
+    # ------------------------------------------------------------------ Rocketoon
+    "rocketoon": {
+        "sells": False,
+        "lede": "There is nothing to buy. Rocketoon is free to play, and this version has no ads and sells nothing.",
+        "blocks": [
+            ("h2", "Credits"),
+            ("p", "Every run pays credits, and so do missions. You earn all of them by playing. They buy two things:"),
+            ("table", ["Spend credits on", "Credits"], [
+                ["A ship: Interceptor, Guardian, Vanguard, Reactor or Harvester", "500, 1,000, 1,500, 2,200 or 2,800"],
+                ["An upgrade, one step up for Repair, Shield, Warp, Multi-fire or Overcharge", "150, 350, 700, then 1,200"],
+            ]),
+            ("p", "Upgrades work for every ship, and they stay."),
+
+            ("h2", "Keys"),
+            ("p", "A key lets you carry on after a defeat, with a full hull. The first time in a run costs one key, the next time two, and so on. You start with three, and earn more by beating motherships and finishing missions."),
+
+            ("h2", "Good to know"),
+            ("ul", [
+                ("No cash value.", "Credits, keys, ships and upgrades are game items."),
+                ("On your phone only.", "If you uninstall the game, they are gone."),
+                ("If this changes:", "when a later version shows ads or sells something, the privacy policy will say so before that version is released."),
+            ]),
         ],
     },
 }

@@ -1,6 +1,6 @@
 # raddgames.com
 
-The Radd Games studio site: one home for Inkbloom, Lumiwire, Shapelings and Loopo.
+The Radd Games studio site: one home for Inkbloom, Lumiwire, Shapelings, Loopo and Rocketoon.
 Plain static files, no framework, no cookies, no trackers, nothing loaded from other companies.
 
 ## Build
@@ -38,10 +38,11 @@ The build stops if any link or picture in the built pages points at a file that 
     /<game>/delete-account/
     /app-ads.txt              one AdMob line for every game
 
-`<game>` is `inkbloom`, `lumiwire`, `shapelings` or `loopo`.
+`<game>` is `inkbloom`, `lumiwire`, `shapelings`, `loopo` or `rocketoon`. Rocketoon has no guide yet.
 
 ## Common jobs
 
+- **A new game's closed test opens:** a game that is not in any store yet has `"in_testing": False` in `content.py`: no store badges, and "comes next" on the front page. On the day its test opens, set it to `True`, update its `status_note` and its last FAQ, build, push.
 - **A game goes live in a store:** in `content.py` set `play_live` / `appstore_live` (and `appstore_url`), build, push.
 - **New screenshots:** replace `images/<game>/screen-N.png` (same names), build, push. Captions are in `content.py` (`shots`).
 - **A policy changes:** edit `legal/<game>/<page>.html`, update its date, build, push. The same text must be what the store listing links to.
@@ -66,6 +67,7 @@ drawn by the build from data, so they stay sharp and match the game.
 
 The policies, terms and delete pages were carried over on 26 November 2026 from each game's own site
 (inkbloompuzzles.com, lumiwire-site, shapelings-site, loopo-privacy), word for word. Only the contact address changed.
+Rocketoon's were written for this site in its own repository (`space-shooter`, `store/site/legal`), so they have no "this page moved" note (`"legal_moved": False`).
 
 ## The look (redesigned 26 November 2026)
 

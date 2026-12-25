@@ -33,12 +33,12 @@ body {{ width: 1200px; height: 630px; overflow: hidden; font-family: "Figtree", 
 .panel {{ position: absolute; right: 40px; top: 40px; bottom: 40px; width: 500px; border-radius: 40px; background: #F4F3EE; overflow: hidden; }}
 """
 
-ACCENT = {"inkbloom": "#5E7A56", "lumiwire": "#F2B705", "shapelings": "#D81B60", "loopo": "#2A62D6"}
+ACCENT = {"inkbloom": "#5E7A56", "lumiwire": "#F2B705", "shapelings": "#D81B60", "loopo": "#2A62D6", "rocketoon": "#FFB01E"}
 
 
 def studio_card():
     phones = "".join(
-        f'<div class="phone" style="left:{28 + i * 116}px; top:{110 + (34 if i % 2 else -6)}px; width:106px; padding:4px; border-radius:18px"><img style="border-radius:14px" src="{IMAGES}/{g["slug"]}/{g["hero_shot"]}.png"></div>'
+        f'<div class="phone" style="left:{18 + i * 94}px; top:{176 + (34 if i % 2 else -6)}px; width:88px; padding:4px; border-radius:18px"><img style="border-radius:14px" src="{IMAGES}/{g["slug"]}/{g["hero_shot"]}.png"></div>'
         for i, g in enumerate(C.GAMES))
     return f"""<!doctype html><meta charset="utf-8"><style>{FACES}
 h1 {{ position: absolute; left: 64px; top: 86px; width: 600px; font: 800 82px/.97 "Bricolage Grotesque"; letter-spacing: -.045em; }}
@@ -46,7 +46,7 @@ h1 em {{ font-style: normal; background: linear-gradient(transparent 58%, #FFC93
 p {{ position: absolute; left: 66px; top: 380px; width: 540px; font: 500 26px/1.4 "Figtree"; color: #3F3D49; }}
 </style><div class="panel">{phones}</div>
 <h1>Small games. Big <em>“one more go”</em> energy.</h1>
-<p>Inkbloom, Lumiwire, Shapelings and Loopo.</p>
+<p>Inkbloom, Lumiwire, Shapelings, Loopo and Rocketoon.</p>
 <div class="badge">{RADDY}<span>raddgames.com</span></div>"""
 
 

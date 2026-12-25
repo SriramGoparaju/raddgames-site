@@ -3,7 +3,8 @@
 Keep every claim true to the build that is in players' hands. Each game's facts
 come from its own project: Inkbloom (Projects/inkbloom, docs/store-listing.md),
 Lumiwire (content_lumiwire.py, copied from lumiwire-site), Shapelings
-(content_shapelings.py, copied from shapelings-site) and Loopo (its round 3 code, build 15).
+(content_shapelings.py, copied from shapelings-site), Loopo (its round 3 code, build 15) and
+Rocketoon (Projects/space-shooter, store/).
 """
 import content_lumiwire as lw
 import content_shapelings as sh
@@ -29,7 +30,7 @@ LEGAL_REVISED = {
 # AdMob's line for every Radd Games app (one publisher account).
 APP_ADS = "google.com, pub-8395918704114267, DIRECT, f08c47fec0942fa0"
 
-TICKER = ["Four games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One more level",
+TICKER = ["Five games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One more level",
           "OK, one more", "Made in India", "Powered by tea"]
 
 HOUSE_RULES = [
@@ -272,6 +273,95 @@ GAMES = [
         ],
         "delete_label": "Delete your data",
         "legal_dates": {},
+    },
+    {
+        # Facts, texts and pictures: the game's repository (space-shooter), store/site/README.md and store/google-play.md.
+        "slug": "rocketoon",
+        "name": "Rocketoon",
+        "full": "Rocketoon: Space Shooter",
+        "genre": "Space shooter",
+        "tagline": "Slide. Dodge. Blast.",
+        "blurb": "A cartoon space shooter for one finger. Your ship flies where your finger is and fires by itself. "
+                 "Slip between the bullets and beat three alien bosses in every sector.",
+        "goofy": "I dodged everything. Except the asteroid. And the other asteroid.",
+        "facts": [("1", "finger is all you need"), ("6", "ships to earn"), ("10", "painted regions")],
+        "status": "In the workshop",
+        "status_note": "Not in the stores yet: the first closed test on Android is being prepared. Pictures and rules here describe the current build.",
+        "play_id": "com.rocketoon.app", "play_live": False,
+        "appstore_url": "", "appstore_live": False,
+        "in_testing": False,   # True on the day its closed test opens on Google Play (then update status_note too)
+        "shots": [
+            ("screen-1", "Slide to fly. The ship fires by itself, and you slip between the bullets."),
+            ("screen-2", "The mothership, the last of the three bosses in every sector."),
+            ("screen-3", "Beaten aliens and rocks can leave a power behind. Catch it."),
+            ("screen-4", "Six ships: you start with the Pioneer and earn the others."),
+            ("screen-5", "Upgrades make the five powers stronger, for every ship."),
+            ("screen-6", "Home: three missions are open at any time."),
+        ],
+        "hero_shot": "screen-2",
+        "hero_shots": ("screen-6", "screen-2"),
+        "card_shots": ("screen-6", "screen-1"),
+        "framed": True,
+        "features": [
+            ("Three bosses in every sector", "First the leader, then the commander, then the mothership, each behind a shield. They load their guns where you can see it. Beat the mothership and the next sector begins, a little harder."),
+            ("One finger, one special", "Slide to fly. The special fills up while you play. Lift your finger, press, hold still and lift again: it flies. Prefer a button? Choose one in the settings."),
+            ("Powers to catch", "Repair, Shield, Warp, Multi-fire and Overcharge. Credits make each of them stronger, for every ship and for good."),
+            ("Six ships, six ways to play", "Start with the dependable Pioneer, then unlock the others with credits. You earn every ship by playing."),
+            ("Ten regions", "From the Deep frontier through the Asteroid belt and the Frozen orbit to the Dark fleet: every region has its own painted sky and its own obstacles."),
+            ("Made to be comfortable", "Switch sound, music, vibration and screen shake on or off, one by one. \"Less motion\" calms the picture."),
+            ("Plays offline", "No account, no sign-up, no ads, nothing to buy. Your game is saved on your phone."),
+        ],
+        "rules": [
+            "Slide your finger to fly. The ship fires by itself.",
+            "Slip between the bullets and shoot down aliens and rocks. A hit costs hull, and when the hull is gone the run is over.",
+            "Three bosses block the way in every sector: the leader, the commander and the mothership. Beat the mothership and the next sector begins.",
+            "The special fills up while you play. When it is ready, lift your finger, press, hold still and lift again: it flies. Or choose a button for it in the settings, on the left or on the right.",
+            "Catch the powers that beaten aliens and rocks leave behind.",
+            "There is no last level. Every sector is a little harder than the one before. How far can you get?",
+        ],
+        "powers": [
+            ("Repair", "Gives back hull."),
+            ("Shield", "Takes one hit of any strength."),
+            ("Warp", "Flies ahead, and nothing can hit you."),
+            ("Multi-fire", "Shoots to the sides and back as well."),
+            ("Overcharge", "Refills the special three times as fast."),
+        ],
+        "ships": [   # name, strength, weakness: as the game's Ships screen says them
+            ("Pioneer", "Balanced and dependable. Yours from the start.", "No speciality"),
+            ("Interceptor", "Small target, fast twin shots", "Fragile hull"),
+            ("Guardian", "Strong hull, a shield in every new sector", "Large target, slow fire"),
+            ("Vanguard", "Special flies through several targets", "Narrow fire, slow refill"),
+            ("Reactor", "Special is ready sooner, larger pulse", "Slower ordinary fire"),
+            ("Harvester", "Wide shots, wide pickup reach, more credits", "Weak against one target"),
+        ],
+        "extras": [
+            ("Credits", "Every run pays credits, and so do missions. Spend them on ships and on upgrades of the five powers."),
+            ("Missions", "Three are open at any time. Finish one and another takes its place."),
+            ("Keys", "A key lets you carry on after a defeat, with a full hull. The first time in a run costs one key, the next time two, and so on. You start with three and earn more by beating motherships and finishing missions."),
+        ],
+        "faq": [
+            ("How do I fire the special?",
+             "Wait until it is full. Then lift your finger, press, hold still and lift again. If you prefer a button, open Settings, choose Button, and put it on the left or on the right."),
+            ("The game is too restless for me. Can I calm it?",
+             "Yes. In Settings, switch on Less motion for calmer stars and explosions, and switch off Screen shake and Vibration if you like. Sound and music have their own switches."),
+            ("How do I pause?",
+             "Tap the pause button at the top right. Leaving the app pauses the run too, and it goes on only when you tap. If you end a run, you keep everything it earned."),
+            ("How do I get the other ships?",
+             "With credits, which you earn in every run and with missions. Nothing in this version costs money."),
+            ("Do I need an account, or the internet?",
+             "Neither. There is no sign-up, and the game plays offline."),
+            ("I have a new phone. Can I move my progress?",
+             "On Android, no: your game is saved on your phone only, and we have no copy. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
+             "If you uninstall the game or clear its data, the save is gone."),
+            ("How do I delete my data?",
+             "Uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps."),
+            ("When can I play it?",
+             "Rocketoon is not in the stores yet. A closed test on Android comes first. Write to us if you would like to join it."),
+        ],
+        "delete_label": "Delete your data",
+        "legal_dates": {},
+        "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
+        "legal_descs": {"privacy": "Rocketoon collects no data about you. What the game saves on your phone, and how to delete it."},
     },
 ]
 

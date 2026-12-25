@@ -20,6 +20,7 @@
 [data-game="lumiwire"]   { --acc: #F2B705; }
 [data-game="shapelings"] { --acc: #D81B60; }
 [data-game="loopo"]      { --acc: #2A62D6; }
+[data-game="rocketoon"]  { --acc: #FFB01E; }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -123,12 +124,12 @@ a.store:hover { transform: translateY(-2px); }
 .hero-copy { display: grid; gap: 22px; justify-items: start; }
 .hero-copy .lede { max-width: 30em; }
 .showcase { position: relative; background: var(--panel); border-radius: var(--r-lg); padding: clamp(36px, 4vw, 52px) clamp(16px, 2vw, 26px); }
-.showcase .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.2vw, 14px); align-items: center; }
+.showcase .phones { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.2vw, 14px); align-items: center; }
 .showcase .slot { display: block; }
 .showcase .slot:nth-child(odd) { translate: 0 -14px; }
 .showcase .slot:nth-child(even) { translate: 0 14px; }
 .showcase .float { display: block; animation: float 6s ease-in-out infinite; }
-.showcase .float.f2 { animation-delay: -1.5s; } .showcase .float.f3 { animation-delay: -3s; } .showcase .float.f4 { animation-delay: -4.5s; }
+.showcase .float.f2 { animation-delay: -1.5s; } .showcase .float.f3 { animation-delay: -3s; } .showcase .float.f4 { animation-delay: -4.5s; } .showcase .float.f5 { animation-delay: -2.2s; }
 .showcase .phone { padding: 4px; border-radius: 18px; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); }
 .showcase .phone img { border-radius: 14px; }
 .showcase .slot:hover .phone { transform: translateY(-8px) rotate(-2deg); }
@@ -160,6 +161,10 @@ a.store:hover { transform: translateY(-2px); }
 .gcard:hover .gcard-art .a { transform: translateY(-6px) rotate(-2deg); }
 .gcard:hover .gcard-art .b { transform: translateY(-10px) rotate(2deg); }
 @media (max-width: 900px) { .gcards { grid-template-columns: 1fr; } }
+@media (min-width: 901px) {   /* an odd number of games: the last card takes the whole row */
+  .gcard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .gcard:last-child:nth-child(odd) .gcard-art .a { left: 22%; } .gcard:last-child:nth-child(odd) .gcard-art .b { left: 56%; }
+}
 @media (max-width: 520px) {
   .gcard { grid-template-columns: 1fr; min-height: 0; }
   .gcard-body { padding: 24px 24px 0; }

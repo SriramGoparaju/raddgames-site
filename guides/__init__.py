@@ -39,4 +39,5 @@ Where each guide lives:
   guides/lumiwire.py          Lumiwire
   guides/shapelings.py        Shapelings
   guides/loopo.py             Loopo
+  (Rocketoon has no guide yet)
 """

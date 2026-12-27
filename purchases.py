@@ -19,7 +19,7 @@ Block kinds:
 
 STATUS = ("Nothing is on sale to the public yet: {name} is still in testing. This is what you'll find in it. "
           "The store shows every price, in your own currency, before you pay.")
-STATUS_PLAY_LIVE = ("{name} is out on Google Play; the iPhone version is still in testing. This is what you'll find in it. "
+STATUS_PLAY_LIVE = ("{name} is out on Google Play; the iPhone version is not out yet. This is what you'll find in it. "
                     "The store shows every price, in your own currency, before you pay.")
 
 GOOD_TO_KNOW = [
@@ -148,20 +148,20 @@ PURCHASES = {
             ("p", "Hints are the game's only currency."),
             ("table", ["Earn hints free", "Hints"], [
                 ["To start", "3"],
-                ["Finishing a world (once for each world)", "3"],
+                ["Finishing a world (once for each world)", "5"],
                 ["The first clear of each Hard level (every tenth level of a world)", "1"],
                 ["The first solve of each Daily", "1"],
-                ["A video, from the Out of hints box, up to 10 a day", "1"],
+                ["A video, from the Out of hints box or the Shop, up to 10 a day (at most 5 of them from the Shop)", "1"],
             ]),
             ("table", ["Spend hints on", "Hints"], [
                 ["A hint that shows where a piece goes", "1"],
                 ["Skipping the Journey level you're on, from the Pause menu (not the Daily, a Challenge puzzle or a replay)", "5"],
             ]),
-            ("p", "When a piece is in the way, the hint that says so is free. Challenge puzzles give no hints, but the hints you have work there as usual. Block styles change only how pieces look: every second world you finish gives you one (Worlds 1, 3, 5 and so on), World 20 gives Donut, and no style is sold."),
+            ("p", "When a piece is in the way, the hint that says so is free. Challenge puzzles give no hints, but the hints you have work there as usual. Block styles change only how pieces look: every second world you finish gives you one (Worlds 1, 3, 5 and so on), World 22 gives Donut, and no style is sold."),
 
             ("h2", "Ads"),
             ("ul", [
-                ("Between levels:", "an ad can come at the break after a level, after your first few levels, and never more than every few levels."),
+                ("Between levels:", "an ad can come at the break after a level, never in your first ten levels, at most after every third level and at least two minutes apart."),
                 ("Never during a puzzle,", "unless you choose the video for a free hint."),
                 ("No banners.", "Nothing ever covers the board."),
             ]),

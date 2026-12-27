@@ -4,7 +4,7 @@ Everything here is a Python copy of the game's own rules and look
 (Desktop/Projects/block-puzzle, the Shapelings app):
 
   level data     src/content/world-01.json, world-02.json, world-03.json, world-05.json and
-                 challenge.json (vc5, 4 December 2026: 800 levels in twenty worlds and the
+                 challenge.json (build 11, 25 December 2026: 1,320 levels in 22 worlds and the
                  Challenge pack), each level copied verbatim into LEVELS_JSON below
   cells, turns   src/engine/grid/squareGrid.ts   "row,col"; one turn is (r, c) -> (c, -r),
                                                  clockwise, then shifted back to the origin
@@ -19,7 +19,8 @@ Everything here is a Python copy of the game's own rules and look
                  screenshot images/shapelings/screen-1.png
 
 The levels (Journey "Level N of <world>", or "Challenge N" from the Challenge pack):
-  walkthrough        w01-l006  Sugar Hills Path 6, the letter T (6 pieces, ends on its stored solution)
+  walkthrough        w01-l006  the letter T (6 pieces, ends on its stored solution): Sugar Hills Path 6
+                               until vc5, no longer in the game (RETIRED below)
   corners first      c028      Challenge 28, the triangle (Sugar Hills 11 before vc5)
   no small pockets   w02-l028  Sugar Hills Top 28, the 5 by 5 (Sugar Hills 7 before vc5)
   count the cells    w01-l009  Sugar Hills Path 9, the 6 by 5
@@ -56,7 +57,10 @@ LEVELS_JSON = {
 
 LEVELS = {k: json.loads(v) for k, v in LEVELS_JSON.items()}
 
-# src/strings/enContent.ts WORLDS (vc5: twenty worlds, two in each of ten places)
+# Levels the game no longer has: the guide shows them as puzzles from an earlier version.
+RETIRED = {"w01-l006"}
+
+# src/strings/enContent.ts WORLDS (22 worlds, two in each of eleven places)
 WORLD_NAMES = {1: "Sugar Hills Path", 2: "Sugar Hills Top", 3: "Jelly Lagoon Shore", 5: "Gumdrop Peaks Trail"}
 
 # The game's content folder, next to this site's repo (only read by check(), if present).
@@ -807,7 +811,7 @@ SECTIONS = [
     {
         "id": "walkthrough",
         "heading": "Solve one with us",
-        "intro": "Level 6 of Sugar Hills Path is a letter T of 24 cells with six pieces. It can be finished in more "
+        "intro": "This letter T from an earlier version of the game has 24 cells and six pieces. It can be finished in more "
                  "than one way; here is the way we'd play it, one piece at a time.",
         "level": L6,
         "steps": [
@@ -1072,7 +1076,7 @@ def _check_level_data():
         # vc5: colour dots arrive in World 3, turning pieces in World 5 (enContent.ts WORLDS).
         assert all(p["rotatable"] is False for p in data["pieces"]) or world >= 5, lid
         assert not lv.dots or world >= 3, lid
-        if os.path.exists(path):
+        if lid not in RETIRED and os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 game = {x["id"]: x for x in json.load(f)[key]}
             assert game[lid] == data, f"{lid} differs from the game's {path}"
@@ -1200,7 +1204,7 @@ def _check_walkthrough():
     lv, steps = _steps("walkthrough")
     assert lv.world == 1 and 5 <= len(lv.pieces) <= 7, "a World 1 level with 5 to 7 pieces"
     intro = SECTIONS[0]["intro"]
-    assert lv.title in intro and f"{len(lv.cells)} cells" in intro and "six pieces" in intro and len(lv.pieces) == 6
+    assert "earlier version" in intro and f"{len(lv.cells)} cells" in intro and "six pieces" in intro and len(lv.pieces) == 6
     assert len(lv.solutions()) > 1 and "more than one way" in intro
     # Pieces go in one at a time, never moved, each step adding at most one; the tray loses them.
     prev = []

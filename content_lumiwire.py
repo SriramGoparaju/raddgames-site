@@ -22,7 +22,7 @@ FEATURES = [
     ("Nine themes", "A theme changes the whole look: the background, the board, the shape of the wires, the sockets, the buttons and the finish. Beat the first three chapter bosses for Blueprint, Sketchbook and Circuit board; one purchase unlocks Candy, Neon, Gilt, Metro map, Arcade and Woodshop."),
     ("A Daily that doesn't nag", "One board a day, the same for everyone, with a leaderboard if you want it. No streak counter on the home screen, and nothing lost for missing a day."),
     ("Blitz when you have a minute", "Sixty seconds of tiny boards. A board finished without redrawing a joined wire adds two seconds. Daily and weekly leaderboards for the competitive."),
-    ("Easy on the eyes", "Classic is deep midnight blue in the dark and white and gold in the light. Every pair has a symbol as well as a colour, the colours are tuned to stay distinct for colour-blind players, and the biggest boards use the full width of your screen."),
+    ("Easy on the eyes", "Classic is warm cream in light mode and soft charcoal in dark mode, with one bright yellow. Every pair has a symbol as well as a colour, the colours are tuned to stay distinct for colour-blind players, and the biggest boards use the full width of your screen."),
     ("Plays offline", "Everything plays without a connection. Your results go up to the leaderboards when you're back online."),
 ] + ([
     ("Ads that wait their turn", "Never in the middle of a board: a short Ad break between levels, at most one every two minutes and none before level 6, and Remove Ads, once, to end them. Other ads play only when you ask for one."),

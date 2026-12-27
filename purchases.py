@@ -188,7 +188,7 @@ PURCHASES = {
                 ["Coins", "Packs of 500, 1,500 or 4,000 coins. Buy them as often as you like.",
                  "Coins for upgrades, +5 loops, hearts, powers, Keys and skins."],
                 ["Starter pack", "One payment, once.",
-                 "800 coins, one of each pocket power (Bomb, Colour and Dart, for Survival) and a day without ads between rounds."],
+                 "1,500 coins, one of each pocket power (Bomb, Colour and Dart, for Survival) and a day without ads between rounds."],
                 ["All three skins", "One payment, yours to keep.",
                  "The Ember, Aurora and Violet line skins. Each can also be bought with 300 coins."],
             ]),
@@ -232,12 +232,12 @@ PURCHASES = {
             ("h2", "Where to find it"),
             ("ul", [
                 ("The Shop", "opens from Home's Shop button or the coin counter: upgrades, powers, Keys, a free power once a day, coins and No ads."),
-                ("Skins, lives and restore,", "a page inside the Shop: the Starter pack, heart refills, line skins, All three skins and Restore purchases."),
+                ("Skins and hearts,", "a page inside the Shop: the Starter pack, heart refills, line skins, All three skins and Restore purchases."),
                 ("During play,", "+5 loops on the card when a level runs out of loops, and Buy coins when you're out of hearts."),
             ]),
 
             ("h2", "Restoring purchases"),
-            ("p", "Restore purchases is in Settings, under Account, and on the Shop's Skins, lives and restore page. It brings back No ads, the three skins and the starter pack (whose coins and powers aren't paid twice)."),
+            ("p", "Restore purchases is in Settings, under Account, and on the Shop's Skins and hearts page. It brings back No ads, the three skins and the starter pack (whose coins and powers aren't paid twice)."),
         ],
     },
 

@@ -48,7 +48,7 @@ FAQ = [
     ("I played an earlier version. Where is my progress?",
      "It came with you. Levels you finished stay finished, and you carry on from the matching place in the 22 worlds, with your hints and block styles. Puzzles you solved that moved to the Challenge pack count there too."),
     ("Where is my progress saved?",
-     "On your phone. There is no account and no cloud save, so progress does not move to a new phone, and it is lost if you uninstall the app or clear its data."),
+     "On your phone. There is no account, and we keep no copy. On Android, if backup is switched on in your phone's settings, your progress and hints come back when you install the app again or move to a new phone, as they were at Android's last backup (usually about once a day). Without a backup they are lost if you uninstall the app or clear its data."),
     ("I bought Remove ads. How do I get it back on a new phone?",
      "Open Settings and tap Restore purchases, signed in to the same Google Play or App Store account. Hint packs are used up when you buy them and are not restored."),
     ("A purchase didn't arrive.",

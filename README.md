@@ -1,6 +1,6 @@
 # raddgames.com
 
-The Radd Games studio site: one home for Inkbloom, Lumiwire, Shapelings, Loopo and Rocketoon.
+The Radd Games studio site: one home for Inkbloom, Lumiwire, Shapelings, Loopo, Rocketoon and Cauldrop.
 Plain static files, no framework, no cookies, no trackers, nothing loaded from other companies.
 
 ## Build
@@ -38,7 +38,7 @@ The build stops if any link or picture in the built pages points at a file that 
     /<game>/delete-account/
     /app-ads.txt              one AdMob line for every game
 
-`<game>` is `inkbloom`, `lumiwire`, `shapelings`, `loopo` or `rocketoon`. Rocketoon has no guide yet.
+`<game>` is `inkbloom`, `lumiwire`, `shapelings`, `loopo`, `rocketoon` or `cauldrop`. Rocketoon and Cauldrop have no guide yet.
 
 ## Common jobs
 
@@ -67,7 +67,7 @@ drawn by the build from data, so they stay sharp and match the game.
 
 The policies, terms and delete pages were carried over on 26 November 2026 from each game's own site
 (inkbloompuzzles.com, lumiwire-site, shapelings-site, loopo-privacy), word for word. Only the contact address changed.
-Rocketoon's were written for this site in its own repository (`space-shooter`, `store/site/legal`), so they have no "this page moved" note (`"legal_moved": False`).
+Rocketoon's and Cauldrop's were written for this site in their own repositories (`space-shooter` and `potion-routing`, `store/site/legal`), so they have no "this page moved" note (`"legal_moved": False`).
 
 ## The look (redesigned 26 November 2026)
 

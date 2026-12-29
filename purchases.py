@@ -3,7 +3,7 @@
 One page per game at /<game>/purchases/. Every fact here was read from the game's own code on
 27 November 2026 (Inkbloom: packages/monetize and apps/mobile/src/features; Lumiwire: src/economy,
 src/services/iap.ts, src/state/adRules.ts, read again for vc9 on 4 December 2026; Shapelings: src/config, src/engine/economy;
-Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts; Rocketoon, read on 25 December 2026: src/content). Prices are not listed:
+Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts; Rocketoon, read on 25 December 2026: src/content; Cauldrop, read on 29 December 2026: src/config/products.ts, src/services/adRules.ts, src/services/save/tools.ts). Prices are not listed:
 the stores set them, in each country's currency, and show them before anyone pays.
 
 When a game's shop changes, change its block here, build, push.
@@ -263,6 +263,46 @@ PURCHASES = {
                 ("On your phone only.", "If you uninstall the game, they are gone."),
                 ("If this changes:", "when a later version shows ads or sells something, the privacy policy will say so before that version is released."),
             ]),
+        ],
+    },
+
+    # ------------------------------------------------------------------ Cauldrop
+    "cauldrop": {
+        "lede": "Cauldrop is free to play, and every level can be solved without buying anything. The shop has more helpers for when you're stuck, and one payment that ends the ads between levels for good.",
+        "blocks": [
+            ("h2", "What you can buy"),
+            ("table", ["What", "How you pay", "What you get"], [
+                ["8 Rewinds", "A pack. Buy it as often as you like.", "8 Rewinds."],
+                ["4 Reveals", "A pack. Buy it as often as you like.", "4 Reveals."],
+                ["2 Transfers", "A pack. Buy it as often as you like.", "2 Transfers."],
+                ["Mixed Pack", "A pack. Buy it as often as you like.", "8 Rewinds, 4 Reveals and 2 Transfers."],
+                ["No Forced Ads", "One payment, yours to keep.", "No more ads between levels. Ads you ask for stay."],
+                ["Starter Bundle", "One payment, once.", "8 Rewinds, 4 Reveals and 2 Transfers, and no ads between levels, for good."],
+            ]),
+
+            ("h2", "Helpers"),
+            ("p", "There are no coins in Cauldrop. There are three helpers, and you earn them by playing. Everyone starts with 3 Rewinds, 2 Reveals and 1 Transfer."),
+            ("ul", [
+                ("Rewind", "takes back the last step."),
+                ("Reveal Path", "shows the way for one potion."),
+                ("Transfer", "carries one potion to its cauldron, when the level can still be solved afterwards."),
+            ]),
+            ("table", ["Earn them free", "You get"], [
+                ["Every 10th level you solve for the first time", "1 Rewind"],
+                ["Level 50 of each world", "1 Reveal"],
+                ["Level 100 of each world", "1 Transfer and 1 Reveal"],
+                ["Watching an ad, when a helper is used up", "1 of that helper"],
+            ]),
+
+            ("h2", "Ads"),
+            ("ul", [
+                ("Between levels:", "never before you have solved ten levels, and then only after at least three more solved levels and two minutes of play. Never during a puzzle, and never after a mistake."),
+                ("Ads you ask for:", "in the tools, for one more of a helper that is used up. You never have to."),
+                ("No banners.", "Nothing ever covers the board."),
+            ]),
+
+            ("h2", "Restoring purchases"),
+            ("p", "Restore purchases is at the end of the shop. It brings back No Forced Ads, alone or from the Starter Bundle, on a new phone or after a reinstall. Helpers are saved on your phone only, so they don't move with you."),
         ],
     },
 }

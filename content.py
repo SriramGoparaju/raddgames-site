@@ -4,7 +4,7 @@ Keep every claim true to the build that is in players' hands. Each game's facts
 come from its own project: Inkbloom (Projects/inkbloom, docs/store-listing.md),
 Lumiwire (content_lumiwire.py, copied from lumiwire-site), Shapelings
 (content_shapelings.py, copied from shapelings-site), Loopo (its round 3 code, build 15) and
-Rocketoon (Projects/space-shooter, store/).
+Rocketoon (Projects/space-shooter, store/). Cauldrop (Projects/potion-routing, store/).
 """
 import content_lumiwire as lw
 import content_shapelings as sh
@@ -30,7 +30,7 @@ LEGAL_REVISED = {
 # AdMob's line for every Radd Games app (one publisher account).
 APP_ADS = "google.com, pub-8395918704114267, DIRECT, f08c47fec0942fa0"
 
-TICKER = ["Five games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One more level",
+TICKER = ["Six games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One more level",
           "OK, one more", "Made in India", "Powered by tea"]
 
 HOUSE_RULES = [
@@ -288,11 +288,11 @@ GAMES = [
                  "Slip between the bullets and beat three alien bosses in every sector.",
         "goofy": "I dodged everything. Except the asteroid. And the other asteroid.",
         "facts": [("1", "finger is all you need"), ("6", "ships to earn"), ("10", "painted regions")],
-        "status": "In the workshop",
-        "status_note": "Not in the stores yet: the first closed test on Android is being prepared. Pictures and rules here describe the current build.",
+        "status": "In closed testing",
+        "status_note": "In closed testing on Android since 28 December 2026. Pictures and rules here describe the current build.",
         "play_id": "com.rocketoon.app", "play_live": False,
         "appstore_url": "", "appstore_live": False,
-        "in_testing": False,   # True on the day its closed test opens on Google Play (then update status_note too)
+        "in_testing": True,   # its closed test opened on 28 December 2026
         "shots": [
             ("screen-1", "Slide to fly. The ship fires by itself, and you slip between the bullets."),
             ("screen-2", "The mothership, the last of the three bosses in every sector."),
@@ -359,12 +359,99 @@ GAMES = [
             ("How do I delete my data?",
              "Uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps."),
             ("When can I play it?",
-             "Rocketoon is not in the stores yet. A closed test on Android comes first. Write to us if you would like to join it."),
+             "On Android, now, as a tester: the closed test on Google Play is open. Write to us with the Gmail address you use there, and we send you the link. The iPhone version comes later."),
         ],
         "delete_label": "Delete your data",
         "legal_dates": {},
         "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
         "legal_descs": {"privacy": "Rocketoon collects no data about you. What the game saves on your phone, and how to delete it."},
+    },
+    {
+        # Facts, texts and pictures: the game's repository (potion-routing), store/site/README.md and store/google-play.md.
+        "slug": "cauldrop",
+        "name": "Cauldrop",
+        "full": "Cauldrop: Potion Puzzle",
+        "genre": "Logic puzzle",
+        "tagline": "Pour. Turn. Think.",
+        "blurb": "A calm logic puzzle about potions and pipes. Open the flasks, turn the crystals and bring every colour "
+                 "to its own cauldron, without letting two of them meet.",
+        "goofy": "I only wanted to pour one. Now there are three, and they are not friends.",
+        "facts": [("300", "levels in three worlds"), ("0", "countdowns, and no lives"), ("3", "helpers for when you're stuck")],
+        "status": "In the workshop",
+        "status_note": "Not in the stores yet: the first closed test on Android is being prepared. Pictures and rules here describe the current build.",
+        "play_id": "com.cauldrop.app", "play_live": False,
+        "appstore_url": "", "appstore_live": False,
+        "in_testing": False,   # True on the day its closed test opens on Google Play (then update status_note too)
+        "shots": [
+            ("screen-1", "Tap a crystal to change where the pipe leads, and watch the potion run there."),
+            ("screen-2", "Three colours share the same pipes. Who goes first?"),
+            ("screen-3", "Later boards bring circles that hold potion, gates and more."),
+            ("screen-4", "Three worlds, each with a winding path of 100 levels."),
+            ("screen-5", "Every potion in its own cauldron: brew complete."),
+            ("screen-6", "Home, in a garden at night."),
+        ],
+        "hero_shot": "screen-2",
+        "hero_shots": ("screen-6", "screen-2"),
+        "card_shots": ("screen-6", "screen-1"),
+        "framed": True,
+        "features": [
+            ("Tap, then watch", "Tap a flask to pour. Tap a crystal to change where the pipe leads. The potion runs down through the glass, and you see where every drop goes."),
+            ("The order is the puzzle", "Two colours must never meet. The thinking is in what you do first."),
+            ("300 levels in three worlds", "The Elder Grove, Moonlit Ruins and Crystal Caverns, in one garden at night. You begin with a single potion. Later, three colours share the same pipes and take their turns."),
+            ("No hurry", "No countdown and no lives. Think as long as you like, and start a level again as often as you want."),
+            ("Help when you want it", "Rewind, Reveal Path and Transfer get you out of a corner. You start with a few of each and earn more by solving levels. Every level can be solved without them."),
+            ("Easy to read", "Each colour also has its own sign: a leaf, a moon or a flower. Settings give you less motion, stronger contrast, and separate switches for sound, music and vibration."),
+            ("Plays offline", "No account and no sign-up. The puzzles work without the internet, and your game is saved on your phone."),
+        ],
+        "rules": [
+            "Every colour has one cauldron it belongs to. Bring each potion there.",
+            "Tap a flask to pour it. The potion runs down through the pipes by itself.",
+            "Tap a crystal to turn it: that changes where the pipe leads.",
+            "Two colours must never meet, and no potion may end in the wrong cauldron. Think about who goes first.",
+            "If it goes wrong, nothing is lost: start the level again, or take back a step with a Rewind.",
+        ],
+        "ideas": [
+            ("Flasks in the way", "A flask blocks the pipe until it is empty."),
+            ("Circles", "They hold the potion until you tap them."),
+            ("Signs", "Only the potion with the same sign may pass."),
+            ("Locks", "The right potion opens them."),
+            ("Linked crystals", "They turn together."),
+            ("Portals", "What goes in at one comes out at the other."),
+            ("Counting cauldrons", "They need only so many drops."),
+            ("Thin pipes", "They break after a few uses."),
+            ("Pressure gates", "They are open while their circle is full."),
+        ],
+        "helpers": [
+            ("Rewind", "Takes back the last step."),
+            ("Reveal Path", "Shows the way for one potion."),
+            ("Transfer", "Carries one potion to its cauldron, when the level can still be solved afterwards."),
+        ],
+        "faq": [
+            ("I'm stuck. What can I do?",
+             "Start the level again as often as you like: it costs nothing. Or open the tools at the top right: Rewind takes back a step, Reveal Path shows the way for one potion, and Transfer carries one potion to its cauldron."),
+            ("How do I get more helpers?",
+             "You start with 3 Rewinds, 2 Reveals and 1 Transfer. Every tenth level you solve gives a Rewind. Level 50 of each world gives a Reveal, and level 100 a Transfer and a Reveal. When one is used up, you can watch an ad for one more, or buy a pack in the shop."),
+            ("When do ads come?",
+             "Never during a puzzle, and never before you have solved ten levels. After that an ad can come between two levels. \"No Forced Ads\" in the shop ends them for good; ads you ask for stay."),
+            ("I bought No Forced Ads. How do I get it on a new phone?",
+             "Open the shop and tap Restore purchases, with the same store account. Helpers can't be restored: they belong to the game on your old phone."),
+            ("I paid, but nothing came.",
+             "Some payments take a while. What you bought comes by itself as soon as the store confirms it; open the game with the internet on. If it is still missing after a day, write to us with the order number from your receipt."),
+            ("I find it hard to tell the colours apart.",
+             "Each colour also has its own sign: a leaf, a moon or a flower, on the flasks and on the cauldrons. Settings also has a switch for stronger contrast."),
+            ("Do I need an account, or the internet?",
+             "Neither, to play. The internet is only used for ads and purchases."),
+            ("I have a new phone. Can I move my progress?",
+             "On Android, no: your game is saved on your phone only, and we have no copy. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
+             "If you uninstall the game or clear its data, the save is gone."),
+            ("How do I delete my data?",
+             "Uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps, and what Google and RevenueCat keep."),
+            ("When can I play it?",
+             "Cauldrop is not in the stores yet. A closed test on Android comes first. Write to us if you would like to join it."),
+        ],
+        "delete_label": "Delete your data",
+        "legal_dates": {},
+        "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
     },
 ]
 

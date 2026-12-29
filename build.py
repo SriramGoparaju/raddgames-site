@@ -277,7 +277,7 @@ def carousel(g):
 # ---------------------------------------------------------------- studio pages
 
 # ---------------------------------------------------------------- where each game stands (home page)
-NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
 
 
 def _and(names):
@@ -308,7 +308,8 @@ def games_line():
     out = "Free to play · " + " · ".join(f'{e(g["name"])} is out now on {_play_link(g)}' for g in live)
     if testing:
         others = "" if coming else "the other "   # "the other three" only when those are all the rest
-        out += f' · {others}{NUMBER_WORDS[len(testing)]} {"is" if len(testing) == 1 else "are"} in testing'
+        out += (f' · {e(testing[0]["name"])} is in testing' if len(testing) == 1
+                else f' · {others}{NUMBER_WORDS[len(testing)]} are in testing')
     if coming:
         out += f' · {e(_and([g["name"] for g in coming]))} {"comes" if len(coming) == 1 else "come"} next'
     return out
@@ -379,7 +380,7 @@ def home():
           "logo": C.SITE_ORIGIN + "/icon-512.png", "email": C.SUPPORT_EMAIL,
           "founder": {"@type": "Person", "name": C.ALIAS}}
     return dict(title="Radd Games: small puzzle games with big “one more go” energy",
-                desc="Radd Games makes calm, clever puzzle games for phones: Inkbloom, Lumiwire, Shapelings and Loopo. And a cartoon space shooter: Rocketoon. No sign-ups and no ads in the middle of a puzzle.",
+                desc="Radd Games makes calm, clever puzzle games for phones: Inkbloom, Lumiwire, Shapelings, Loopo and Cauldrop. And a cartoon space shooter: Rocketoon. No sign-ups and no ads in the middle of a puzzle.",
                 body=body, nav="games", ld=ld)
 
 
@@ -587,6 +588,13 @@ def how_to(g):
             parts.append('<h2>The six ships</h2><div class="tablewrap"><table><thead><tr><th>Ship</th><th>Good at</th><th>Not so good at</th></tr></thead><tbody>'
                          + "".join(f"<tr><td><strong>{e(n)}</strong></td><td>{e(a)}</td><td>{e(b)}</td></tr>" for n, a, b in g["ships"]) + "</tbody></table></div>")
             parts.append("<h2>Credits, missions and keys</h2>" + points(g["extras"]))
+            parts.append(f'<p class="note">{e(g["status_note"])}</p>')
+        if s == "cauldrop":
+            def points(items):
+                return "<ul>" + "".join(f"<li><strong>{e(n)}.</strong> {e(t)}</li>" for n, t in items) + "</ul>"
+            parts.append("<h2>New ideas along the way</h2><p>Each one is explained on the first level that has it.</p>" + points(g["ideas"]))
+            parts.append("<h2>The three helpers</h2>" + points(g["helpers"])
+                         + "<p>You start with a few of each and earn more by solving levels. Every level can be solved without them.</p>")
             parts.append(f'<p class="note">{e(g["status_note"])}</p>')
         parts.append(f'<p style="margin-top:26px">Still stuck? The <a href="{u(s + "/support/")}">support page</a> has the common questions.</p>')
         return prose_page(g, "how-to-play/", "\n".join(parts), f'How to play {g["name"]}: Radd Games', f'The rules of {g["name"]} in plain words: {g["tagline"]}')

@@ -442,7 +442,7 @@ GAMES = [
             ("Do I need an account, or the internet?",
              "Neither, to play. The internet is only used for ads and purchases."),
             ("I have a new phone. Can I move my progress?",
-             "On Android, no: your game is saved on your phone only, and we have no copy. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
+             "On Android, don't count on it: your game is saved on your phone only, and we have no copy. Some phones can copy it when you set up the new one straight from the old one. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
              "If you uninstall the game or clear its data, the save is gone."),
             ("How do I delete my data?",
              "Uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps, and what Google and RevenueCat keep."),

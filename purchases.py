@@ -302,7 +302,7 @@ PURCHASES = {
             ]),
 
             ("h2", "Restoring purchases"),
-            ("p", "Restore purchases is at the end of the shop. It brings back No Forced Ads, alone or from the Starter Bundle, on a new phone or after a reinstall. Helpers are saved on your phone only, so don't count on them moving with you."),
+            ("p", "Restore purchases is at the end of the shop. It brings back No Forced Ads, alone or from the Starter Bundle, on a new phone or after a reinstall. Helpers belong to the save on your phone. They come back only with your save, from the backup of your phone."),
         ],
     },
 }

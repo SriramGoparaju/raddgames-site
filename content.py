@@ -434,7 +434,7 @@ GAMES = [
             ("When do ads come?",
              "Never during a puzzle, and never before you have solved ten levels. After that an ad can come between two levels. \"No Forced Ads\" in the shop ends them for good; ads you ask for stay."),
             ("I bought No Forced Ads. How do I get it on a new phone?",
-             "Open the shop and tap Restore purchases, with the same store account. Helpers can't be restored: they belong to the game on your old phone."),
+             "Open the shop and tap Restore purchases, with the same store account. That does not bring helpers back: they come back only with your save."),
             ("I paid, but nothing came.",
              "Some payments take a while. What you bought comes by itself as soon as the store confirms it; open the game with the internet on. If it is still missing after a day, write to us with the order number from your receipt."),
             ("I find it hard to tell the colours apart.",
@@ -442,10 +442,10 @@ GAMES = [
             ("Do I need an account, or the internet?",
              "Neither, to play. The internet is only used for ads and purchases; the game also asks at the first start what you own."),
             ("I have a new phone. Can I move my progress?",
-             "On Android, don't count on it: your game is saved on your phone only, and we have no copy. Some phones can copy it when you set up the new one straight from the old one. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
-             "If you uninstall the game or clear its data, the save is gone."),
+             "On Android, if Google's backup is on in your phone's settings, your progress comes back by itself, usually from the last day or so. If you copy your old phone straight to a new one, the save can move with it. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
+             "Without a backup, the save is gone when you uninstall the game or clear its data. We have no copy."),
             ("How do I delete my data?",
-             "First keep your player number: it is in the game, in Settings, under Privacy. With it we can delete your record at RevenueCat, also if you never bought anything. Then uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps, and what Google and RevenueCat keep."),
+             "First keep your player number: it is in the game, in Settings, under Privacy. With it we can delete your record at RevenueCat, also if you never bought anything. Then uninstall the game, or clear its storage in the settings of your phone. If your phone's backup is on, a copy can stay in it until you delete it there. The delete-your-data page shows the steps, and what Google and RevenueCat keep."),
             ("When can I play it?",
              "Cauldrop is not in the stores yet. A closed test on Android comes first. Write to us if you would like to join it."),
         ],

@@ -35,7 +35,7 @@ TICKER = ["Six games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One 
 
 HOUSE_RULES = [
     ("No ads in the middle of a puzzle.",
-     "Ads wait for a natural pause, like the end of a level. Every puzzle game lets you pay once to switch them off. In Rocketoon no ad starts by itself."),
+     "Ads wait for a natural pause, like the end of a level, and you can pay once to switch them off. In Rocketoon no ad starts by itself."),
     ("No sign-up. Not even a tiny one.",
      "No email, no password, no profile picture. Open the game and play."),
     ("Your data, your call.",
@@ -309,7 +309,7 @@ GAMES = [
             ("Three bosses in every sector", "First the leader, then the commander, then the mothership, each behind a shield. They load their guns where you can see it. Beat the mothership and the next sector begins, a little harder."),
             ("One finger, one special", "Slide to fly. The special fills up while you play. Lift your finger, press, hold still and lift again: it flies. Prefer a button? Choose one in the settings."),
             ("Powers to catch", "Repair, Shield, Warp, Multi-fire and Overcharge. Credits make each of them stronger, for every ship and for good."),
-            ("Six ships, six ways to play", "Start with the dependable Pioneer, then unlock the others with credits. You earn every ship by playing."),
+            ("Six ships, six ways to play", "Start with the dependable Pioneer, then unlock the others with credits. Every ship can be earned by playing."),
             ("Ten regions", "From the Deep frontier through the Asteroid belt and the Frozen orbit to the Dark fleet: every region has its own painted sky and its own obstacles."),
             ("Made to be comfortable", "Switch sound, music, vibration and screen shake on or off, one by one. \"Less motion\" calms the picture."),
             ("Plays offline", "No account, no sign-up. No ad starts by itself. Your game is saved on your phone."),
@@ -352,12 +352,12 @@ GAMES = [
             ("How do I get the other ships?",
              "With credits, which you earn in every run and with missions. Or get all ships at once in the shop."),
             ("Do I need an account, or the internet?",
-             "Neither. There is no sign-up, and the game plays offline."),
+             "Neither. There is no sign-up, and the game plays offline. Only the ads and the shop need the internet."),
             ("I have a new phone. Can I move my progress?",
              "On Android, if Google's backup is on in your phone's settings, your progress comes back by itself, usually from the last day or so. Without it, your progress is gone when you remove the game. "
              "What you bought comes back from the store. On an iPhone your progress comes back when you set up a phone from your backup."),
             ("How do I delete my data?",
-             "Uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps, and how to have your record at RevenueCat deleted."),
+             "Want your record at RevenueCat deleted too? Copy your player number in Settings, Privacy first. Then uninstall the game, or clear its storage. The delete-your-data page shows the steps."),
             ("When can I play it?",
              "On Android, now, as a tester: the closed test on Google Play is open. Write to us with the Gmail address you use there, and we send you the link. The iPhone version comes later."),
         ],

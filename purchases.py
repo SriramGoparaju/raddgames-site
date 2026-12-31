@@ -248,7 +248,7 @@ PURCHASES = {
             ("h2", "What you can buy"),
             ("table", ["What", "How you pay", "What you get"], [
                 ["All ships", "One payment, yours to keep.", "All six ships at once. Each of them can also be earned by playing."],
-                ["Credit doubler", "One payment, yours to keep.", "Every run pays its credits twice, without an ad. Missions, keys and score stay the same."],
+                ["Credit doubler", "One payment, yours to keep.", "Every run from then on pays its credits twice, without the ad after the run. Missions, keys and score stay the same."],
             ]),
 
             ("h2", "Ads, only when you ask for one"),
@@ -269,12 +269,12 @@ PURCHASES = {
             ("p", "A key lets you carry on after a defeat, with a full hull. The first time in a run costs one key, the next time two, and so on. You start with three, and earn more by beating motherships and finishing missions."),
 
             ("h2", "Restoring purchases"),
-            ("p", "What you bought comes back by itself on a new installation, or with Restore purchases in Settings."),
+            ("p", "With the same store account, what you bought comes back by itself on a new installation, or with Restore purchases in Settings."),
 
             ("h2", "Your credits, keys, ships and upgrades"),
             ("ul", [
                 ("No cash value.", "Credits, keys, ships and upgrades are game items."),
-                ("Where they are:", "Saved on your phone. With Google's backup on, they come back by themselves, usually from the last day or so."),
+                ("Where they are:", "Saved on your phone. On Android, with Google's backup on, they come back by themselves, usually from the last day or so. Without a backup they are gone when you remove the game."),
             ]),
         ],
     },

@@ -6,7 +6,8 @@
 SUPPORT_EMAIL = "sriramgoparaju99@gmail.com"   # support@<domain> once the domain and Email Routing exist
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.lumiwire.app"
 APP_STORE_URL = ""                             # set on launch day (App Store Connect app id)
-UPDATED = "21 December 2026"                  # "Last updated" on the privacy policy and the terms (vc12)
+UPDATED = "21 December 2026"                  # "Last updated" on the terms (vc12)
+PRIVACY_UPDATED = "31 December 2026"          # privacy: the ad choice in some US states
 DELETE_UPDATED = "4 December 2026"            # the delete page has not changed since
 
 # Ads and purchases arrived with Phase 10 (Alpha versionCode 4, 14 Nov); since vc9 the Shop

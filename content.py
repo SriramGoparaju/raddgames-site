@@ -20,7 +20,7 @@ MOVED = "26 November 2026"                # the day the legal pages moved to rad
 
 # Legal pages revised after the move, to match the apps (approved 1 December 2026: _command-post/projects/legal-updates-2026-12-01.md). The end note on each page says so.
 LEGAL_REVISED = {
-    "inkbloom": {"terms": "1 December 2026", "privacy": "1 December 2026"},
+    "inkbloom": {"terms": "31 December 2026", "privacy": "31 December 2026", "delete-account": "31 December 2026"},   # 31 Dec: eight corrected sentences
     "lumiwire": {"terms": "21 December 2026", "privacy": "21 December 2026", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12)
     "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
     "loopo": {"terms": "28 December 2026", "privacy": "28 December 2026", "delete-account": "28 December 2026"},   # build 17: player ID, Skins and hearts, no So close! offer

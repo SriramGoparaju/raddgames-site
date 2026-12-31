@@ -173,7 +173,7 @@ PURCHASES = {
             ]),
 
             ("h2", "Restoring purchases"),
-            ("p", "Restore purchases is in Settings. It brings back Remove ads on a new phone or after a reinstall. It does not bring back hints or styles: those are saved on your phone, and on Android they come back only if your phone's own backup is switched on and has a copy of them."),
+            ("p", "Restore purchases is in Settings. It brings back Remove ads on a new phone or after a reinstall. It does not bring back hints or styles: those are saved on your phone, and on Android they come back only if your phone's own backup is switched on and has a copy of them. A pack you bought after the last backup, or one that never arrived, is normally added by itself."),
         ],
     },
 

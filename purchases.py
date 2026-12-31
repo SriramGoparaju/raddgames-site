@@ -3,7 +3,7 @@
 One page per game at /<game>/purchases/. Every fact here was read from the game's own code on
 27 November 2026 (Inkbloom: packages/monetize and apps/mobile/src/features; Lumiwire: src/economy,
 src/services/iap.ts, src/state/adRules.ts, read again for vc9 on 4 December 2026; Shapelings: src/config, src/engine/economy;
-Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts; Rocketoon, read on 25 December 2026: src/content; Cauldrop, read on 29 December 2026: src/config/products.ts, src/services/adRules.ts, src/services/save/tools.ts). Prices are not listed:
+Loopo: src/engine/constants.ts, src/services/iap.ts, src/game/adRules.ts; Rocketoon, read on 31 December 2026 for 0.9.0: src/content, src/screens/ShopScreen.tsx, src/economy; Cauldrop, read on 29 December 2026: src/config/products.ts, src/services/adRules.ts, src/services/save/tools.ts). Prices are not listed:
 the stores set them, in each country's currency, and show them before anyone pays.
 
 When a game's shop changes, change its block here, build, push.
@@ -243,11 +243,22 @@ PURCHASES = {
 
     # ------------------------------------------------------------------ Rocketoon
     "rocketoon": {
-        "sells": False,
-        "lede": "There is nothing to buy. Rocketoon is free to play, and this version has no ads and sells nothing.",
+        "lede": "Rocketoon is free to play. No ad starts by itself, and two things can be bought once: all ships, and a credit doubler.",
         "blocks": [
+            ("h2", "What you can buy"),
+            ("table", ["What", "How you pay", "What you get"], [
+                ["All ships", "One payment, yours to keep.", "All six ships at once. Each of them can also be earned by playing."],
+                ["Credit doubler", "One payment, yours to keep.", "Every run from then on pays its credits twice, without the ad after the run. Missions, keys and score stay the same."],
+            ]),
+
+            ("h2", "Ads, only when you ask for one"),
+            ("ul", [
+                ("After a defeat:", "watch an ad to go on, once in each run."),
+                ("After a run:", "watch an ad to get the credits of that run once more."),
+            ]),
+
             ("h2", "Credits"),
-            ("p", "Every run pays credits, and so do missions. You earn all of them by playing. They buy two things:"),
+            ("p", "Every run pays credits, and so do missions. Credits are not for sale. They buy two things:"),
             ("table", ["Spend credits on", "Credits"], [
                 ["A ship: Interceptor, Guardian, Vanguard, Reactor or Harvester", "500, 1,000, 1,500, 2,200 or 2,800"],
                 ["An upgrade, one step up for Repair, Shield, Warp, Multi-fire or Overcharge", "150, 350, 700, then 1,200"],
@@ -257,11 +268,13 @@ PURCHASES = {
             ("h2", "Keys"),
             ("p", "A key lets you carry on after a defeat, with a full hull. The first time in a run costs one key, the next time two, and so on. You start with three, and earn more by beating motherships and finishing missions."),
 
-            ("h2", "Good to know"),
+            ("h2", "Restoring purchases"),
+            ("p", "With the same store account, what you bought comes back by itself on a new installation, or with Restore purchases in Settings."),
+
+            ("h2", "Your credits, keys, ships and upgrades"),
             ("ul", [
                 ("No cash value.", "Credits, keys, ships and upgrades are game items."),
-                ("On your phone only.", "If you uninstall the game, they are gone."),
-                ("If this changes:", "when a later version shows ads or sells something, the privacy policy will say so before that version is released."),
+                ("Where they are:", "Saved on your phone. On Android, with Google's backup on, they come back by themselves, usually from the last day or so. Without a backup they are gone when you remove the game."),
             ]),
         ],
     },

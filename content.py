@@ -23,7 +23,7 @@ LEGAL_REVISED = {
     "inkbloom": {"terms": "31 December 2026", "privacy": "31 December 2026", "delete-account": "31 December 2026"},   # 31 Dec: eight corrected sentences
     "lumiwire": {"terms": "21 December 2026", "privacy": "21 December 2026", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12)
     "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
-    "loopo": {"terms": "28 December 2026", "privacy": "28 December 2026", "delete-account": "28 December 2026"},   # build 17: player ID, Skins and hearts, no So close! offer
+    "loopo": {"terms": "28 December 2026", "privacy": "31 December 2026", "delete-account": "28 December 2026"},   # build 17: player ID, Skins and hearts, no So close! offer
 }
 
 

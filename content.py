@@ -20,10 +20,10 @@ MOVED = "26 November 2026"                # the day the legal pages moved to rad
 
 # Legal pages revised after the move, to match the apps (approved 1 December 2026: _command-post/projects/legal-updates-2026-12-01.md). The end note on each page says so.
 LEGAL_REVISED = {
-    "inkbloom": {"terms": "31 December 2026", "privacy": "31 December 2026", "delete-account": "31 December 2026"},   # 31 Dec: eight corrected sentences
-    "lumiwire": {"terms": "21 December 2026", "privacy": "21 December 2026", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12)
-    "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
-    "loopo": {"terms": "28 December 2026", "privacy": "28 December 2026", "delete-account": "28 December 2026"},   # build 17: player ID, Skins and hearts, no So close! offer
+    "inkbloom": {"terms": "31 December 2026", "privacy": "1 January 2027", "delete-account": "31 December 2026"},   # 31 Dec: eight corrected sentences
+    "lumiwire": {"terms": "21 December 2026", "privacy": "1 January 2027", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12); 1 Jan: the ad choice in some US states
+    "shapelings": {"terms": "3 December 2026", "privacy": "1 January 2027", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4); 1 Jan: the ad choice in some US states
+    "loopo": {"terms": "28 December 2026", "privacy": "31 December 2026", "delete-account": "28 December 2026"},   # build 17: player ID, Skins and hearts, no So close! offer
 }
 
 
@@ -35,7 +35,7 @@ TICKER = ["Six games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One 
 
 HOUSE_RULES = [
     ("No ads in the middle of a puzzle.",
-     "Ads wait for a natural pause, like the end of a level. And every game lets you pay once to switch them off."),
+     "Ads that start by themselves wait for a natural pause, like the end of a level, and you can pay once to switch them off. In Rocketoon no ad starts by itself."),
     ("No sign-up. Not even a tiny one.",
      "No email, no password, no profile picture. Open the game and play."),
     ("Your data, your call.",
@@ -124,7 +124,7 @@ GAMES = [
         "chapters": lw.CHAPTERS,
         "faq": lw.FAQ,
         "delete_label": "Delete your account",
-        "legal_dates": {"privacy": lw.UPDATED, "terms": lw.UPDATED, "delete-account": lw.DELETE_UPDATED},
+        "legal_dates": {"privacy": lw.PRIVACY_UPDATED, "terms": lw.UPDATED, "delete-account": lw.DELETE_UPDATED},
         "shop_live": lw.SHOP_LIVE,
     },
     {
@@ -309,10 +309,10 @@ GAMES = [
             ("Three bosses in every sector", "First the leader, then the commander, then the mothership, each behind a shield. They load their guns where you can see it. Beat the mothership and the next sector begins, a little harder."),
             ("One finger, one special", "Slide to fly. The special fills up while you play. Lift your finger, press, hold still and lift again: it flies. Prefer a button? Choose one in the settings."),
             ("Powers to catch", "Repair, Shield, Warp, Multi-fire and Overcharge. Credits make each of them stronger, for every ship and for good."),
-            ("Six ships, six ways to play", "Start with the dependable Pioneer, then unlock the others with credits. You earn every ship by playing."),
+            ("Six ships, six ways to play", "Start with the dependable Pioneer, then unlock the others with credits. Every ship can be earned by playing."),
             ("Ten regions", "From the Deep frontier through the Asteroid belt and the Frozen orbit to the Dark fleet: every region has its own painted sky and its own obstacles."),
             ("Made to be comfortable", "Switch sound, music, vibration and screen shake on or off, one by one. \"Less motion\" calms the picture."),
-            ("Plays offline", "No account, no sign-up, no ads, nothing to buy. Your game is saved on your phone."),
+            ("Plays offline", "No account, no sign-up. No ad starts by itself. Your game is saved on your phone."),
         ],
         "rules": [
             "Slide your finger to fly. The ship fires by itself.",
@@ -350,21 +350,21 @@ GAMES = [
             ("How do I pause?",
              "Tap the pause button at the top right. Leaving the app pauses the run too, and it goes on only when you tap. If you end a run, you keep everything it earned."),
             ("How do I get the other ships?",
-             "With credits, which you earn in every run and with missions. Nothing in this version costs money."),
+             "With credits, which you earn in every run and with missions. Or get all ships at once in the shop."),
             ("Do I need an account, or the internet?",
-             "Neither. There is no sign-up, and the game plays offline."),
+             "Neither. There is no sign-up, and the game plays offline. Only the ads and the shop need the internet."),
             ("I have a new phone. Can I move my progress?",
-             "On Android, no: your game is saved on your phone only, and we have no copy. On an iPhone, the save can be part of the backup of your phone, if you have switched backups on. "
-             "If you uninstall the game or clear its data, the save is gone."),
+             "On Android, if Google's backup is on in your phone's settings, your progress comes back by itself, usually from the last day or so. Without it, your progress is gone when you remove the game. "
+             "What you bought comes back from the store. On an iPhone your progress comes back when you set up a phone from your backup."),
             ("How do I delete my data?",
-             "Uninstall the game, or clear its storage in the settings of your phone. The delete-your-data page shows the steps."),
+             "Want your record at RevenueCat deleted too? Copy your player number in Settings, Privacy first. Then uninstall the game, or clear its storage. The delete-your-data page shows the steps."),
             ("When can I play it?",
              "On Android, now, as a tester: the closed test on Google Play is open. Write to us with the Gmail address you use there, and we send you the link. The iPhone version comes later."),
         ],
         "delete_label": "Delete your data",
         "legal_dates": {},
         "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
-        "legal_descs": {"privacy": "Rocketoon collects no data about you. What the game saves on your phone, and how to delete it."},
+        "legal_descs": {"privacy": "What Rocketoon saves on your phone, what Google and RevenueCat receive, and how to delete it."},
     },
     {
         # Facts, texts and pictures: the game's repository (potion-routing), store/site/README.md and store/google-play.md.
@@ -452,6 +452,21 @@ GAMES = [
         "delete_label": "Delete your data",
         "legal_dates": {},
         "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
+    },
+]
+
+# Games whose privacy, terms and delete page must be online before the game itself is shown here: the store and the
+# app link to these three addresses. Nothing else on the site names or links them. When the game gets its own pages,
+# its block moves to GAMES ("A new game" in README.md).
+LEGAL_ONLY = [
+    {
+        # Texts: the game's repository (little-hearth), docs/store/site/legal.
+        "slug": "little-hearth",
+        "name": "Little Hearth",
+        "delete_label": "Delete your data",
+        "legal_dates": {},
+        "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
+        "legal_only": True,
     },
 ]
 

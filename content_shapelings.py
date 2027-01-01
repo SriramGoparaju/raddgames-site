@@ -1,7 +1,7 @@
 """The words on the Shapelings website (build.py lays them out)."""
 
 UPDATED = "3 December 2026"          # terms (hints are the one currency, vc4)
-PRIVACY_UPDATED = "31 December 2026"  # privacy: the ad choice in some US states
+PRIVACY_UPDATED = "1 January 2027"  # privacy: the ad choice in some US states
 # The game pages below describe build 11 (25 December 2026, the first public release): 1,320 levels
 # in 22 worlds, a Hard level every tenth, and the Challenge pack (196, open after World 4).
 DELETE_UPDATED = "3 December 2026"

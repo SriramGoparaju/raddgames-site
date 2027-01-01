@@ -20,9 +20,9 @@ MOVED = "26 November 2026"                # the day the legal pages moved to rad
 
 # Legal pages revised after the move, to match the apps (approved 1 December 2026: _command-post/projects/legal-updates-2026-12-01.md). The end note on each page says so.
 LEGAL_REVISED = {
-    "inkbloom": {"terms": "31 December 2026", "privacy": "31 December 2026", "delete-account": "31 December 2026"},   # 31 Dec: eight corrected sentences
-    "lumiwire": {"terms": "21 December 2026", "privacy": "21 December 2026", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12)
-    "shapelings": {"terms": "3 December 2026", "privacy": "3 December 2026", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4)
+    "inkbloom": {"terms": "31 December 2026", "privacy": "1 January 2027", "delete-account": "31 December 2026"},   # 31 Dec: eight corrected sentences
+    "lumiwire": {"terms": "21 December 2026", "privacy": "1 January 2027", "delete-account": "4 December 2026"},   # 21 Dec: Ad breaks by time, Skip with hints for everyone (vc12); 1 Jan: the ad choice in some US states
+    "shapelings": {"terms": "3 December 2026", "privacy": "1 January 2027", "delete-account": "3 December 2026"},   # 3 Dec: hints are the one currency (vc4); 1 Jan: the ad choice in some US states
     "loopo": {"terms": "28 December 2026", "privacy": "31 December 2026", "delete-account": "28 December 2026"},   # build 17: player ID, Skins and hearts, no So close! offer
 }
 
@@ -35,7 +35,7 @@ TICKER = ["Six games", "Zero homework", "No ads mid-puzzle", "No sign-up", "One 
 
 HOUSE_RULES = [
     ("No ads in the middle of a puzzle.",
-     "Ads wait for a natural pause, like the end of a level, and you can pay once to switch them off. In Rocketoon no ad starts by itself."),
+     "Ads that start by themselves wait for a natural pause, like the end of a level, and you can pay once to switch them off. In Rocketoon no ad starts by itself."),
     ("No sign-up. Not even a tiny one.",
      "No email, no password, no profile picture. Open the game and play."),
     ("Your data, your call.",
@@ -124,7 +124,7 @@ GAMES = [
         "chapters": lw.CHAPTERS,
         "faq": lw.FAQ,
         "delete_label": "Delete your account",
-        "legal_dates": {"privacy": lw.UPDATED, "terms": lw.UPDATED, "delete-account": lw.DELETE_UPDATED},
+        "legal_dates": {"privacy": lw.PRIVACY_UPDATED, "terms": lw.UPDATED, "delete-account": lw.DELETE_UPDATED},
         "shop_live": lw.SHOP_LIVE,
     },
     {

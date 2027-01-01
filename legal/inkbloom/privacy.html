@@ -29,8 +29,11 @@
 <p>
   The first time you open Inkbloom it signs you in anonymously through Firebase
   Authentication. This produces a random account identifier. It is not linked to
-  you as a person, and we cannot use it to find out who you are. It exists so your
-  puzzle progress survives a reinstall and can follow you to another device.
+  you as a person, and we cannot use it to find out who you are. The account
+  keeps a copy of your daily puzzles, streak, settings and Ink Drops on our servers.
+  If you link a Google or Apple account, that copy can follow you to another device.
+  Your account also gets a second random number, your Player ID. The You tab shows it,
+  and you can send it to us when you need help. Your leaderboard entries carry it too.
 </p>
 
 <h3>An account you link, if you choose to</h3>
@@ -221,6 +224,24 @@
   "selling" or "sharing", and there you can say no (see "Your choices").
 </p>
 
+<h2>Your phone's own backup</h2>
+<p>
+  On Android, if Google's backup is on in your phone's settings, Android copies your
+  save to your Google account. When you install the app again or move to a new phone,
+  your progress then comes back by itself, usually from the last day or so. The save
+  holds your puzzles, streak, settings, Ink Drops and notes about purchases, your
+  account identifier, your Player ID and your display name. Your sign-in and your
+  answers about ads are not in it, and neither is your email address in copies made
+  after you first open the current version of the app. The copy is in your own Google
+  account; we cannot see it. If you copy your old phone straight to a new one, the save
+  can move with it. On an iPhone it comes back when you set up a phone from your backup.
+</p>
+<p>
+  If your save comes back on a new installation, the game asks our server which Ink
+  Drops were bought under your old account identifier, and our server notes which new
+  identifier came after it. This note stays until one of the two accounts is deleted.
+</p>
+
 <h2>How long we keep it</h2>
 <p>
   Your account and its progress are kept until you ask us to delete them.
@@ -246,7 +267,8 @@
     <strong>Ad privacy choices</strong> in the You tab reopens it at any time. In
     Europe and the UK, a changed answer takes effect at once, for ads, ad measurement
     and analytics alike. In US states that give you a choice, a no counts for the ads
-    the app asks for from then on. It does not change analytics.
+    the app asks for from then on. Usage statistics go on, but
+    without data for ads.
   </li>
   <li>
     <strong>Say no to tracking.</strong> On iPhone and iPad, Apple's tracking

@@ -61,7 +61,7 @@
   "tag": "Rotates onto the page",
   "name": "Minesweeper",
   "vig": "<span class=\"vig\" aria-hidden=\"true\"><span class=\"cell ink\">1</span><span class=\"cell ink\">2</span><span class=\"cell muted\">1</span></span>",
-  "essence": "Clear the field. You never have to guess."
+  "essence": "Clear the field with pure logic."
  },
  {
   "slug": "pipes",

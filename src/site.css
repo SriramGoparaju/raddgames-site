@@ -22,6 +22,7 @@
 [data-game="loopo"]      { --acc: #2A62D6; }
 [data-game="rocketoon"]  { --acc: #FFB01E; }
 [data-game="cauldrop"]   { --acc: #8CDB6A; }
+[data-game="little-hearth"] { --acc: #C87D62; }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }

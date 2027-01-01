@@ -230,14 +230,14 @@ def layout(path, title, desc, body, game=None, nav=None, og="og/radd-games.png",
 '''
 
 
-def emit(path, builder, absolute=False):
+def emit(path, builder, absolute=False, listed=True):
     """path: '' for home, 'loopo/privacy/' for a folder page, '404.html' for a file."""
     CUR["abs"] = absolute
     CUR["depth"] = 0 if path.endswith(".html") else len([p for p in path.split("/") if p])
     page = builder()
     rel = path if path.endswith(".html") else path + "index.html"
     write(rel, layout(path, **page))
-    if page.get("index", True) and not path.endswith(".html"):
+    if listed and page.get("index", True) and not path.endswith(".html"):
         PAGES.append(path)
 
 
@@ -251,9 +251,14 @@ def subnav(g, current):
     s = g["slug"]
     items = [("", "Overview"), ("how-to-play/", "How to play"), ("purchases/", "Purchases"), ("support/", "Support"), ("privacy/", "Privacy"),
              ("terms/", "Terms"), ("delete-account/", delete_label(g))]
+    name = f'{img(s + "/icon", "", lazy=False)}{e(g["name"])}'
+    if g.get("legal_only"):   # no pages of its own yet: three tabs, and the name is no link
+        items, gname = items[-3:], f'<span class="gname">{name}</span>'
+    else:
+        gname = f'<a class="gname" href="{u(s + "/")}">{name}</a>'
     lis = "".join(f'<li><a href="{u(s + "/" + t)}"{CURRENT if t == current else ""}>{e(label)}</a></li>' for t, label in items)
     return f'''<div class="subnav"><div class="wrap">
-  <a class="gname" href="{u(s + "/")}">{img(s + "/icon", "", lazy=False)}{e(g["name"])}</a>
+  {gname}
   <nav class="tabs" aria-label="{e(g["name"])} pages"><ul>{lis}</ul></nav>
   <a class="back" href="{u("")}#games">← All games</a>
 </div></div>'''
@@ -530,7 +535,8 @@ def game_home(g):
 
 
 def prose_page(g, current, inner, title, desc, extra=""):
-    return dict(title=title, desc=desc, game=g["slug"], og=f'og/{g["slug"]}.png',
+    og = "radd-games" if g.get("legal_only") else g["slug"]   # no share card of its own yet
+    return dict(title=title, desc=desc, game=g["slug"], og=f'og/{og}.png',
                 body=f'''{subnav(g, current)}
 <section class="doc"><div class="narrow prose">
 {inner}
@@ -860,6 +866,9 @@ def main():
         emit(f"{s}/support/", support(g))
         for name in ("privacy", "terms", "delete-account"):
             emit(f"{s}/{name}/", legal(g, name))
+    for g in C.LEGAL_ONLY:
+        for name in ("privacy", "terms", "delete-account"):
+            emit(f'{g["slug"]}/{name}/', legal(g, name), listed=False)   # not in the sitemap
     ink = C.BY_SLUG["inkbloom"]
     games = json.loads(read("pages", "inkbloom", "games.json"))
     for i, x in enumerate(games):
@@ -872,7 +881,7 @@ def main():
     emit("404.html", not_found, absolute=True)
     build_misc()
     check_links()
-    print(f"built {len(PAGES) + 1} pages into {OUT}" + (" (preview links)" if PREVIEW else ""))
+    print(f"built {len(PAGES) + 1 + 3 * len(C.LEGAL_ONLY)} pages into {OUT}" + (" (preview links)" if PREVIEW else ""))
 
 
 main()

@@ -128,7 +128,7 @@ PURCHASES = {
             ]),
 
             ("h2", "Restoring purchases"),
-            ("p", "Restore purchases is in the Shop's Offers tab and in Settings. It brings back Remove ads and All premium themes on a new phone or after a reinstall. Your hints, your earned themes and your progress are kept in your cloud save."),
+            ("p", "Restore purchases is in the Shop's Offers tab and in Settings. It brings back Remove ads and All premium themes on a new phone or after a reinstall. After a new installation, your hints, your earned themes and your progress come back only from your phone's own backup, if it is on. Hint packs you bought after that backup usually come back too, by themselves, a few minutes later."),
         ],
     },
 

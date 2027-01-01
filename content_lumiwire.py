@@ -6,9 +6,9 @@
 SUPPORT_EMAIL = "sriramgoparaju99@gmail.com"   # support@<domain> once the domain and Email Routing exist
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.lumiwire.app"
 APP_STORE_URL = ""                             # set on launch day (App Store Connect app id)
-UPDATED = "2 January 2027"                  # "Last updated" on the terms (vc12)
-PRIVACY_UPDATED = "2 January 2027"          # privacy: the ad choice in some US states
-DELETE_UPDATED = "2 January 2027"            # the delete page has not changed since
+UPDATED = "2 January 2027"                  # placeholder until the release day: build 15
+PRIVACY_UPDATED = "2 January 2027"          # placeholder until the release day: build 15
+DELETE_UPDATED = "2 January 2027"            # placeholder until the release day: build 15
 
 # Ads and purchases arrived with Phase 10 (Alpha versionCode 4, 14 Nov); since vc9 the Shop
 # sells hint packs, Remove Ads and All premium themes. False would bring back the
@@ -95,7 +95,7 @@ CHAPTERS = [
     ("Deep Core", 251, 300, "soldered traces"),
     ("Quantum", 301, 350, "bridges"),
     ("Nebula", 351, 400, "vias and wrap-around edges"),
-    ("Cryo Lab", 401, 450, "keyed cells, on boards up to 12×12 that use the full width of the screen"),
+    ("Cryo Lab", 401, 450, "keyed cells, on boards up to 12×12 that use almost the full width of the screen"),
     ("Singularity", 451, 500, "everything together, on the biggest boards"),
     ("Overclock", 501, 550, "fuses, keyed cells and cut traces, with more to work out on every board"),
     ("Dark Fibre", 551, 600, "vias, wrap-around edges and keyed cells"),

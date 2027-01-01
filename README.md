@@ -47,6 +47,7 @@ The build stops if any link or picture in the built pages points at a file that 
 - **New screenshots:** replace `images/<game>/screen-N.png` (same names), build, push. Captions are in `content.py` (`shots`).
 - **A policy changes:** edit `legal/<game>/<page>.html`, update its date, build, push. The same text must be what the store listing links to.
 - **A new game:** add a block to `GAMES` in `content.py`, its accent colour in `src/site.css` (`[data-game="<slug>"]`), `hero_shots` and `card_shots` in its block, pictures in `images/<slug>/`, three files in `legal/<slug>/`, then `python tools/make_brand.py` for its share card.
+- **Only a game's legal pages must be online** (Google asks for the privacy page before it looks at the first file): a block in `LEGAL_ONLY` in `content.py`, its accent colour, `images/<slug>/icon.png` and three files in `legal/<slug>/`. Nothing else on the site names the game. Later its block moves to `GAMES`. Little Hearth is there since 1 January 2027.
 - **A game's shop changes** (a new product, a new price rule, a currency cost): edit its block in `purchases.py`, build, push. Keep it to what the game's code does; prices stay out (the stores set them per country).
 - **The support email:** `SUPPORT_EMAIL` in `content.py`. It appears on every page and in every policy.
 
@@ -67,7 +68,7 @@ drawn by the build from data, so they stay sharp and match the game.
 
 The policies, terms and delete pages were carried over on 26 November 2026 from each game's own site
 (inkbloompuzzles.com, lumiwire-site, shapelings-site, loopo-privacy), word for word. Only the contact address changed.
-Rocketoon's and Cauldrop's were written for this site in their own repositories (`space-shooter` and `potion-routing`, `store/site/legal`), so they have no "this page moved" note (`"legal_moved": False`).
+Rocketoon's, Cauldrop's and Little Hearth's were written for this site in their own repositories (`space-shooter` and `potion-routing`, `store/site/legal`; `little-hearth`, `docs/store/site/legal`), so they have no "this page moved" note (`"legal_moved": False`).
 
 ## The look (redesigned 26 November 2026)
 

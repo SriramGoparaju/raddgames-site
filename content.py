@@ -455,6 +455,21 @@ GAMES = [
     },
 ]
 
+# Games whose privacy, terms and delete page must be online before the game itself is shown here: the store and the
+# app link to these three addresses. Nothing else on the site names or links them. When the game gets its own pages,
+# its block moves to GAMES ("A new game" in README.md).
+LEGAL_ONLY = [
+    {
+        # Texts: the game's repository (little-hearth), docs/store/site/legal.
+        "slug": "little-hearth",
+        "name": "Little Hearth",
+        "delete_label": "Delete your data",
+        "legal_dates": {},
+        "legal_moved": False,   # written for raddgames.com, so no "this page moved" note
+        "legal_only": True,
+    },
+]
+
 BY_SLUG = {g["slug"]: g for g in GAMES}
 
 LEGAL_TITLES = {
